@@ -1,17 +1,33 @@
-import type { ChartMatch, MatchStatus } from "../core/matching/match";
+import type { ChartMatch, InfinitasOnlyMatch, MatchStatus } from "../core/matching/match";
+import type { Difficulty } from "../core/types";
 
-export function Breakdown({ matches }: { matches: ChartMatch[] }) {
-  const select = (status: MatchStatus) => matches.filter((m) => m.status === status);
+interface ListItem {
+  key: string;
+  title: string;
+  difficulty: Difficulty;
+  note: string | null;
+}
+
+export function Breakdown({ matches, infinitasOnly }: { matches: ChartMatch[]; infinitasOnly: InfinitasOnlyMatch[] }) {
+  const select = (status: MatchStatus): ListItem[] =>
+    matches
+      .filter((m) => m.status === status)
+      .map(({ chart, reason }) => ({ key: String(chart.chart_id), title: chart.title, difficulty: chart.difficulty, note: reason }));
   const unplayed = select("unplayed");
+  const acOnly = select("ac-only");
   const excluded = select("excluded");
-  const unavailable = select("unavailable");
-  const missing = select("missing");
+  const infinitas = infinitasOnly.map(({ title, difficulty, lamp }) => ({
+    key: `${title}\t${difficulty}`,
+    title,
+    difficulty,
+    note: lamp === null || lamp === "NO PLAY" ? "未プレイ" : lamp,
+  }));
   const rows = [
     ["計算に使用", "USED", select("used").length],
     ["未プレイ", "UNPLAYED", unplayed.length],
+    ["AC 専用", "AC ONLY", acOnly.length],
     ["除外", "EXCLUDED", excluded.length],
-    ["INFINITAS 未収録", "UNAVAILABLE", unavailable.length],
-    ["CSV にない", "NOT IN CSV", missing.length],
+    ["INFINITAS 専用", "INFINITAS ONLY", infinitas.length],
   ] as const;
 
   return (
@@ -32,47 +48,40 @@ export function Breakdown({ matches }: { matches: ChartMatch[] }) {
       </dl>
       <ChartList
         label="未プレイの譜面"
-        description="CSV に曲はあるものの、まだプレイしていない譜面です。INFINITAS にその譜面がない場合も、ここに含まれます。"
-        matches={unplayed}
+        description="INFINITAS に収録されていて、まだプレイしていない譜面です。CSV に曲がない (曲ごと未プレイの) 譜面も含みます。"
+        items={unplayed}
       />
       <ChartList
-        label="CSV にない譜面"
-        description="INFINITAS の未収録の一覧にない、CSV に曲が見つからない譜面です。新しく収録された曲か、曲名の表記の違いで対応付けられていない可能性があります。"
-        matches={missing}
+        label="INFINITAS 専用の ☆12"
+        description="INFINITAS では ☆12 ですが、ereter.net の難易度表にない譜面です。難易度の値がないため、計算には使いません。"
+        items={infinitas}
       />
       <ChartList
-        label="INFINITAS 未収録の譜面"
-        description="INFINITAS に収録されていない譜面です。計算には使いません。"
-        matches={unavailable}
+        label="AC 専用の譜面"
+        description="ereter.net の難易度表にあり、INFINITAS には ☆12 として収録されていない譜面です。INFINITAS で別のレベルの旧譜面をプレイしていても、計算には使いません。"
+        items={acOnly}
       />
-      <ChartList
-        label="除外した譜面"
-        description="INFINITAS と AC で譜面が違うなどの理由で、計算に使っていません。"
-        matches={excluded}
-      />
-      <p className="note">
-        INFINITAS のスコアデータにはレベルが含まれないため、INFINITAS だけの ☆12 や新曲は検出できず、ここにも表示されません。
-      </p>
+      <ChartList label="除外した譜面" description="個別の理由で計算に使っていない譜面です。" items={excluded} />
     </section>
   );
 }
 
-function ChartList({ label, description, matches }: { label: string; description: string; matches: ChartMatch[] }) {
-  if (matches.length === 0) return null;
+function ChartList({ label, description, items }: { label: string; description: string; items: ListItem[] }) {
+  if (items.length === 0) return null;
   return (
     <details className="chart-list">
       <summary>
-        {label} <span className="count">{matches.length}</span>
+        {label} <span className="count">{items.length}</span>
       </summary>
       <p className="note">{description}</p>
       <ul aria-label={label}>
-        {matches.map(({ chart, reason }) => (
-          <li key={chart.chart_id}>
-            <span className="title">{chart.title}</span>
-            <span className="difficulty" data-difficulty={chart.difficulty}>
-              {chart.difficulty}
+        {items.map(({ key, title, difficulty, note }) => (
+          <li key={key}>
+            <span className="title">{title}</span>
+            <span className="difficulty" data-difficulty={difficulty}>
+              {difficulty}
             </span>
-            {reason && <small className="reason">{reason}</small>}
+            {note && <small className="reason">{note}</small>}
           </li>
         ))}
       </ul>

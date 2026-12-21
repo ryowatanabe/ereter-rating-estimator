@@ -1,5 +1,7 @@
 {
-  "infinitas": [
+  "source": "https://docs.google.com/spreadsheets/d/1kEu06IjLlYAhOYndpmQggaibqFtBRIiG8bI1UAl-BNU/",
+  "data_snapshot": "20261220",
+  "ac_only": [
     {
       "chart_id": 261,
       "title": "Cheer Train",
@@ -48,6 +50,11 @@
     {
       "chart_id": 1028,
       "title": "Be OK",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "chart_id": 1264,
+      "title": "ミッドナイト堕天使",
       "difficulty": "ANOTHER"
     },
     {
@@ -176,6 +183,11 @@
       "difficulty": "ANOTHER"
     },
     {
+      "chart_id": 4693,
+      "title": "Candy Galy",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
       "chart_id": 4789,
       "title": "Push on Beats!～音ゲの国のeX-ストリーマー～",
       "difficulty": "ANOTHER"
@@ -184,6 +196,16 @@
       "chart_id": 4841,
       "title": "Smalt #28598F",
       "difficulty": "ANOTHER"
+    },
+    {
+      "chart_id": 4870,
+      "title": "Umbral",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "chart_id": 5032,
+      "title": "rage against usual",
+      "difficulty": "LEGGENDARIA"
     },
     {
       "chart_id": 5094,
@@ -196,13 +218,33 @@
       "difficulty": "ANOTHER"
     },
     {
+      "chart_id": 5127,
+      "title": "龍王の霊廟(Mausoleum Of The Primal Dragon)",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
       "chart_id": 5145,
       "title": "glacia",
       "difficulty": "ANOTHER"
     },
     {
+      "chart_id": 5184,
+      "title": "MAX 300",
+      "difficulty": "ANOTHER"
+    },
+    {
       "chart_id": 5196,
       "title": "Violet Pulse",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "chart_id": 5255,
+      "title": "ATHER",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "chart_id": 5256,
+      "title": "Dances with Snow Fairies",
       "difficulty": "LEGGENDARIA"
     },
     {
@@ -213,6 +255,11 @@
     {
       "chart_id": 5381,
       "title": "BLUE DRAGON(雷龍RemixIIDX)",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "chart_id": 5382,
+      "title": "CODE:0",
       "difficulty": "LEGGENDARIA"
     },
     {
@@ -236,6 +283,16 @@
       "difficulty": "LEGGENDARIA"
     },
     {
+      "chart_id": 5513,
+      "title": "Miracle 5ympho X",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "chart_id": 5516,
+      "title": "Saturn",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
       "chart_id": 5553,
       "title": "残像ニ繋ガレタ追憶ノHIDEAWAY",
       "difficulty": "ANOTHER"
@@ -251,14 +308,64 @@
       "difficulty": "ANOTHER"
     },
     {
+      "chart_id": 5616,
+      "title": "Lost Souls",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "chart_id": 5622,
+      "title": "海神",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "chart_id": 5623,
+      "title": "紫陽花 -AZISAI-",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
       "chart_id": 5680,
       "title": "Lightspeed",
       "difficulty": "ANOTHER"
     },
     {
+      "chart_id": 5762,
+      "title": "ALBA -黎明-",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "chart_id": 5764,
+      "title": "LIGHTNING STRIKES",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
       "chart_id": 5803,
       "title": "Mid-Corner (Magic Maker)",
       "difficulty": "ANOTHER"
+    },
+    {
+      "chart_id": 5883,
+      "title": "Bow shock!!",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "chart_id": 5885,
+      "title": "CUE CUE RESCUE",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "chart_id": 5886,
+      "title": "Caldwell 99",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "chart_id": 5888,
+      "title": "HYENA",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "chart_id": 5890,
+      "title": "IMPLANTATION",
+      "difficulty": "LEGGENDARIA"
     },
     {
       "chart_id": 5893,
@@ -271,8 +378,38 @@
       "difficulty": "LEGGENDARIA"
     },
     {
+      "chart_id": 5895,
+      "title": "蛇神",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "chart_id": 5980,
+      "title": "#The_Relentless",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "chart_id": 5981,
+      "title": "BRAVE OUT",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "chart_id": 5982,
+      "title": "CaptivAte～浄化～",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "chart_id": 5983,
+      "title": "ChaserXX",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
       "chart_id": 5985,
       "title": "Punch Love 仮面",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "chart_id": 5986,
+      "title": "garden",
       "difficulty": "LEGGENDARIA"
     },
     {
@@ -341,6 +478,21 @@
       "difficulty": "ANOTHER"
     },
     {
+      "chart_id": 6118,
+      "title": "LAB",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "chart_id": 6119,
+      "title": "POLKAMANIA",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "chart_id": 6120,
+      "title": "≡+≡",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
       "chart_id": 6126,
       "title": "Amor∞Fati",
       "difficulty": "ANOTHER"
@@ -356,9 +508,29 @@
       "difficulty": "ANOTHER"
     },
     {
+      "chart_id": 6144,
+      "title": "CoMAAAAAAA",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "chart_id": 6146,
+      "title": "Ember Lights",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
       "chart_id": 6149,
       "title": "FiZZλ_POT!0N",
       "difficulty": "ANOTHER"
+    },
+    {
+      "chart_id": 6150,
+      "title": "Flashes",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "chart_id": 6151,
+      "title": "GENE",
+      "difficulty": "LEGGENDARIA"
     },
     {
       "chart_id": 6160,
@@ -369,6 +541,11 @@
       "chart_id": 6169,
       "title": "HyperTwist",
       "difficulty": "ANOTHER"
+    },
+    {
+      "chart_id": 6170,
+      "title": "INHERITANCE",
+      "difficulty": "LEGGENDARIA"
     },
     {
       "chart_id": 6186,
@@ -396,9 +573,34 @@
       "difficulty": "ANOTHER"
     },
     {
+      "chart_id": 6218,
+      "title": "Submerge Serenade",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "chart_id": 6219,
+      "title": "Super Duper Racers",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "chart_id": 6220,
+      "title": "THE BLACK KNIGHT",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "chart_id": 6224,
+      "title": "Time To Empress",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
       "chart_id": 6227,
       "title": "UNDO THE NIGHT",
       "difficulty": "ANOTHER"
+    },
+    {
+      "chart_id": 6233,
+      "title": "ZED",
+      "difficulty": "LEGGENDARIA"
     },
     {
       "chart_id": 6239,
@@ -481,9 +683,24 @@
       "difficulty": "ANOTHER"
     },
     {
+      "chart_id": 6363,
+      "title": "Raison d'etre～交差する宿命～",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "chart_id": 6364,
+      "title": "Rise'n Beauty",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
       "chart_id": 6370,
       "title": "Smintheus",
       "difficulty": "ANOTHER"
+    },
+    {
+      "chart_id": 6374,
+      "title": "Urban Constellations",
+      "difficulty": "LEGGENDARIA"
     },
     {
       "chart_id": 6386,
@@ -509,6 +726,16 @@
       "chart_id": 6413,
       "title": "断罪のミメシス",
       "difficulty": "ANOTHER"
+    },
+    {
+      "chart_id": 6415,
+      "title": "TOGAKUSHI",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "chart_id": 6417,
+      "title": "Calvados Queen",
+      "difficulty": "LEGGENDARIA"
     },
     {
       "chart_id": 6426,
@@ -563,6 +790,296 @@
     {
       "chart_id": 6534,
       "title": "月下散刄",
+      "difficulty": "ANOTHER"
+    }
+  ],
+  "infinitas_only": [
+    {
+      "title": "GHEL NAGARAJA",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "Holy Snow",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "CaptivAte2～覚醒～",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "title": "DISAPPEAR feat. koyomin",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "ELECTRIC MASSIVE DIVER",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "Votum stellarum -Hommarju Remix-",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "FEEDING FRENZY",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "ALL OK!!",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "セピアの軌跡 ft. 天宮みや(少女フラクタル)",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "title": "3y3s(Long ver.)",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "鬼華-修羅の舞-",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "天泣",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "多極性ニューロンの崩壊による人間の末路",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "見習い天使と星降りの丘",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "concon",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "title": "TSAR BOMBA",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "Remain",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "LIMIT TOPPA REVOLUTION",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "情熱タンデムRUNAWAY",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "ドゥサンコオデッセイ!!",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "光風霽月",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "THE CANNONBALLER",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "title": "東京神話",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "title": "Inner Spirit -GIGA HiTECH MIX-",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "ユミル",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "title": "SEITEN NO TERIYAKI",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "title": "GET READY!!",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "炸裂！イェーガー電光チョップ！！(JAEGER FINAL ATTACK)",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "Beat Juggling Mix",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "title": "Shoot'Em All",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "Mira",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "ToyCube Pf.(RX-Ver.S.P.L.)",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "title": "SIGMA",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "お菓子の王国",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "title": "Like+it!",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "title": "Breakin' Rules",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "Skreaming for Salvation",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "Cosy Catastrophe",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "ジオメトリック∮ティーパーティー",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "Spirit of the Beast",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "キヤロラ衛星の軌跡",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "恋歌疾風！かるたクイーンいろは",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "CALDERA",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "STAY GOLD",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "REFLEXES MANIPULATION",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "onslaught",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "Welcome to the Mosh Pit",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "終末を追う者",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "Fractal",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "YELLOW FROG from Steel Chronicle",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "title": "All is Wrecked",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "Immortal",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "M.D.Injection",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "title": "Stella Sinistra",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "Ludus In Tenebris",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "Chronoxia",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "ポチコの幸せな日常",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "Hollywood Galaxy(DJ NAGAI Remix)",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "If",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "title": "Reflux",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "title": "In Your EyEs",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "Lagrangian Point Ø",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "Come To m1dy",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "Deep tenDon Reflex",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "Euphoric Fragmentation",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "NEPHILIM DELTA",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "Crank It",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "title": "Dynasty",
+      "difficulty": "LEGGENDARIA"
+    },
+    {
+      "title": "PON☆PON☆PARADE",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "スノーホワイト",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "†渚のリベンジΣ脈あり!?バケェ～ション†",
+      "difficulty": "ANOTHER"
+    },
+    {
+      "title": "霖が哭く",
       "difficulty": "ANOTHER"
     }
   ]
