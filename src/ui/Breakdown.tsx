@@ -2,12 +2,13 @@ import type { ChartMatch, MatchStatus } from "../core/matching/match";
 
 export function Breakdown({ matches }: { matches: ChartMatch[] }) {
   const select = (status: MatchStatus) => matches.filter((m) => m.status === status);
+  const unplayed = select("unplayed");
   const excluded = select("excluded");
   const unavailable = select("unavailable");
   const missing = select("missing");
   const rows = [
     ["計算に使用", select("used").length],
-    ["未プレイ", select("unplayed").length],
+    ["未プレイ", unplayed.length],
     ["除外", excluded.length],
     ["INFINITAS 未収録", unavailable.length],
     ["CSV にない", missing.length],
@@ -24,6 +25,11 @@ export function Breakdown({ matches }: { matches: ChartMatch[] }) {
           </div>
         ))}
       </dl>
+      <ChartList
+        label="未プレイの譜面"
+        description="CSV に曲はあるものの、まだプレイしていない譜面です。INFINITAS にその譜面がない場合も、ここに含まれます。"
+        matches={unplayed}
+      />
       <ChartList
         label="CSV にない譜面"
         description="INFINITAS の未収録の一覧にない、CSV に曲が見つからない譜面です。新しく収録された曲か、曲名の表記の違いで対応付けられていない可能性があります。"
