@@ -25,11 +25,12 @@ export function Result({ estimate, fileName, params }: Props) {
   ].filter((note) => note !== false);
 
   return (
-    <section aria-label="推定結果" className="result">
+    <section aria-label="推定結果" className="panel result">
+      <p className="eyebrow">ESTIMATED RATING</p>
       <h2>推定レーティング</h2>
       <p className="rating">{estimate.belowRange ? `${floor} 以下` : estimate.rating.toFixed(2)}</p>
       {!estimate.belowRange && (
-        <p>±{formatError(estimate.absErrorP90)} 程度(9 割の人がこの範囲)</p>
+        <p className="error-range">±{formatError(estimate.absErrorP90)} 程度(9 割の人がこの範囲)</p>
       )}
       <p className="note">計算に使った ☆12: {estimate.playedCount} 譜面</p>
       {notes.length > 0 && (

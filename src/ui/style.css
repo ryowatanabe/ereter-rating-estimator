@@ -1,12 +1,29 @@
+/* 配色は https://ryowatanabe.github.io/iidx-input-visualizer/ に合わせる */
 :root {
-  color-scheme: light dark;
-  --accent: light-dark(#0b62c4, #7db7ff);
-  --muted: light-dark(#5a6270, #a3acba);
-  --line: light-dark(#d5dae2, #3b424e);
-  --error: light-dark(#b3261e, #ffb4ab);
-  --warning-bg: light-dark(#fff4d6, #3d3214);
-  font-family: system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  color-scheme: dark;
+  --bg: #090b12;
+  --text: #edf2fc;
+  --muted: #9fb3c8;
+  --label: #afc3db;
+  --panel: #141d2d;
+  --panel-strong: #18263a;
+  --panel-inset: #0c1422;
+  --line: #334359;
+  --line-strong: #4f718a;
+  --cyan: #64d5e6;
+  --focus: #7ee9fa;
+  --mint: #95f0c4;
+  --button: #24364a;
+  --button-hover: #31516b;
+  --button-line: #5b748c;
+  /* 譜面種別。IIDX の慣例 (HYPER 黄、ANOTHER 赤、LEGGENDARIA 紫) に合わせる */
+  --hyper: #ffd45e;
+  --another: #ff6f7d;
+  --leggendaria: #c99bff;
+  font-family: "Segoe UI", system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif;
   line-height: 1.7;
+  background: var(--bg);
+  color: var(--text);
 }
 
 * {
@@ -14,47 +31,101 @@
 }
 
 body {
-  margin: 0 auto;
-  max-width: 44rem;
-  padding: 1.5rem 1rem;
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% -10%, #233650 0, #0d1320 38%, var(--bg) 72%) no-repeat;
   overflow-wrap: anywhere;
 }
 
-h1 {
-  font-size: 1.5rem;
+.shell {
+  margin: 0 auto;
+  max-width: 52rem;
+  padding: 28px 24px 0;
 }
 
-h2 {
-  font-size: 1.1rem;
+footer.shell {
+  padding-bottom: 48px;
+}
+
+/* 見出し */
+
+.topbar {
+  border-bottom: 1px solid #344154;
+  margin-bottom: 22px;
+  padding-bottom: 19px;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  margin: 0 0 6px;
+}
+
+h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  letter-spacing: 0.02em;
+  line-height: 1.3;
   margin: 0;
 }
 
-section {
-  border: 1px solid var(--line);
-  border-radius: 0.5rem;
-  margin: 1rem 0;
-  padding: 1rem;
+.lead {
+  color: #c6d4e5;
+  margin: 10px 0 0;
 }
+
+h2 {
+  font-size: 19px;
+  margin: 0;
+}
+
+/* パネル */
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px #0003;
+  margin: 0 0 20px;
+  padding: 20px 22px;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* 読み込み */
 
 .drop {
   border-style: dashed;
-  border-width: 2px;
   text-align: center;
 }
 
 .drop.dragging {
-  border-color: var(--accent);
+  background: var(--panel-strong);
+  border-color: var(--focus);
+}
+
+.drop p {
+  margin: 12px 0 0;
 }
 
 .button {
-  background: var(--accent);
-  border-radius: 0.4rem;
-  color: light-dark(#fff, #10151c);
+  background: var(--button);
+  border: 1px solid var(--button-line);
+  border-radius: 10px;
+  color: #e8f6ff;
   cursor: pointer;
   display: inline-block;
-  font-weight: 600;
-  padding: 0.5rem 1.25rem;
+  font-weight: 700;
+  padding: 12px 22px;
   position: relative;
+}
+
+.button:hover {
+  background: var(--button-hover);
 }
 
 /* キーボードで操作できるよう、display: none にはしない */
@@ -66,67 +137,198 @@ section {
   width: 100%;
 }
 
-.button:focus-within {
-  outline: 3px solid var(--accent);
-  outline-offset: 2px;
+.button:focus-within,
+summary:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
 }
 
+/* 推定結果 */
+
 .result {
+  background: var(--panel-strong);
+  border-color: var(--line-strong);
   text-align: center;
 }
 
 .rating {
-  font-size: 3rem;
+  color: var(--mint);
+  font-size: clamp(56px, 12vw, 80px);
   font-variant-numeric: tabular-nums;
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.1;
+  margin: 8px 0 4px;
+}
+
+.error-range {
+  color: var(--label);
+  font-size: 15px;
   margin: 0;
 }
 
+.result .note {
+  margin: 4px 0 0;
+}
+
 .warnings {
-  background: var(--warning-bg);
-  border-radius: 0.4rem;
-  padding: 0.75rem 1rem 0.75rem 2rem;
+  background: #2a2312;
+  border: 1px solid #7a6327;
+  border-radius: 10px;
+  color: #f3dca0;
+  font-size: 14px;
+  margin: 16px 0 0;
+  padding: 10px 16px 10px 32px;
   text-align: left;
 }
 
 .error {
-  border: 1px solid var(--error);
-  border-radius: 0.5rem;
-  color: var(--error);
-  padding: 0.75rem 1rem;
+  background: #2a1419;
+  border: 1px solid #8b3a4a;
+  border-radius: 14px;
+  color: #ffb3bf;
+  margin: 0 0 20px;
+  padding: 14px 20px;
 }
 
-.note,
-footer {
-  color: var(--muted);
-  font-size: 0.875rem;
-}
+/* 譜面の内訳 */
 
-dl {
+.counters {
   display: grid;
-  gap: 0.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  margin: 16px 0;
 }
 
-dt {
+.counter {
+  background: var(--panel-inset);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.counter.used {
+  border-color: var(--line-strong);
+}
+
+.counter dt {
+  color: var(--label);
+  font-size: 13px;
+}
+
+.counter dt::after {
+  color: #62c9e8;
+  content: attr(data-label) / "";
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+}
+
+.counter dd {
+  font-size: 32px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 6px 0 0;
+}
+
+.counter.used dd {
+  color: var(--mint);
+}
+
+.counter dd span {
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 12px;
+  font-weight: 400;
 }
 
-dd {
-  font-weight: 600;
-  margin: 0;
+.chart-list {
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
 }
 
-summary {
+.chart-list summary {
   cursor: pointer;
+  font-weight: 700;
 }
 
-a {
-  color: var(--accent);
+.count {
+  border: 1px solid #52657d;
+  border-radius: 999px;
+  color: var(--label);
+  font-size: 12px;
+  margin-left: 4px;
+  padding: 1px 9px;
+}
+
+.chart-list ul {
+  display: grid;
+  gap: 6px 16px;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* 曲名を左、譜面種別を右にそろえる。長い曲名はバッジの左で折り返す */
+.chart-list li {
+  align-items: baseline;
+  column-gap: 8px;
+  display: grid;
+  font-size: 14px;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.difficulty {
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  justify-self: end;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+  padding: 0 7px;
+}
+
+.difficulty[data-difficulty="HYPER"] {
+  color: var(--hyper);
+}
+
+.difficulty[data-difficulty="ANOTHER"] {
+  color: var(--another);
+}
+
+.difficulty[data-difficulty="LEGGENDARIA"] {
+  color: var(--leggendaria);
+}
+
+.reason {
+  color: var(--muted);
+  grid-column: 1 / -1;
+}
+
+/* フッター */
+
+footer {
+  color: #8194aa;
+  font-size: 12px;
 }
 
 footer ul {
+  margin: 0;
   padding-left: 1.25rem;
+}
+
+a {
+  color: var(--cyan);
+}
+
+@media (max-width: 600px) {
+  .shell {
+    padding: 20px 12px 0;
+  }
+
+  .panel {
+    padding: 16px 14px;
+  }
 }

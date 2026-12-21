@@ -7,21 +7,26 @@ export function Breakdown({ matches }: { matches: ChartMatch[] }) {
   const unavailable = select("unavailable");
   const missing = select("missing");
   const rows = [
-    ["計算に使用", select("used").length],
-    ["未プレイ", unplayed.length],
-    ["除外", excluded.length],
-    ["INFINITAS 未収録", unavailable.length],
-    ["CSV にない", missing.length],
+    ["計算に使用", "USED", select("used").length],
+    ["未プレイ", "UNPLAYED", unplayed.length],
+    ["除外", "EXCLUDED", excluded.length],
+    ["INFINITAS 未収録", "UNAVAILABLE", unavailable.length],
+    ["CSV にない", "NOT IN CSV", missing.length],
   ] as const;
 
   return (
-    <section aria-label="譜面の内訳">
+    <section aria-label="譜面の内訳" className="panel breakdown">
+      <p className="eyebrow">CHART BREAKDOWN</p>
       <h2>☆12 譜面の内訳</h2>
-      <dl>
-        {rows.map(([label, count]) => (
-          <div key={label}>
-            <dt>{label}</dt>
-            <dd>{count} 譜面</dd>
+      <dl className="counters">
+        {rows.map(([label, english, count]) => (
+          <div key={label} className={english === "USED" ? "counter used" : "counter"}>
+            {/* 英字の補助ラベルは飾りなので、CSS で表示して読み上げの文字列に含めない */}
+            <dt data-label={english}>{label}</dt>
+            <dd>
+              {count}
+              <span> 譜面</span>
+            </dd>
           </div>
         ))}
       </dl>
@@ -55,16 +60,19 @@ export function Breakdown({ matches }: { matches: ChartMatch[] }) {
 function ChartList({ label, description, matches }: { label: string; description: string; matches: ChartMatch[] }) {
   if (matches.length === 0) return null;
   return (
-    <details>
+    <details className="chart-list">
       <summary>
-        {label}({matches.length})
+        {label} <span className="count">{matches.length}</span>
       </summary>
       <p className="note">{description}</p>
       <ul aria-label={label}>
         {matches.map(({ chart, reason }) => (
           <li key={chart.chart_id}>
-            {chart.title} <small>[{chart.difficulty}]</small>
-            {reason && <small> {reason}</small>}
+            <span className="title">{chart.title}</span>
+            <span className="difficulty" data-difficulty={chart.difficulty}>
+              {chart.difficulty}
+            </span>
+            {reason && <small className="reason">{reason}</small>}
           </li>
         ))}
       </ul>
