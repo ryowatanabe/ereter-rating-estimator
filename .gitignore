@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.tsbuildinfo
+*.log
+
+# スコアデータには個人情報が含まれるため、コミットしない
+*_dp_score*.csv
+*_sp_score*.csv
