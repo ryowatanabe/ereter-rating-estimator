@@ -45,6 +45,7 @@ data/
   test_vectors.json      分析リポジトリからコピー(テスト専用。配信物に含めない)
   aliases.json           曲名の別名表
   exclusions.json        計算から除外する譜面
+  unavailable.json       INFINITAS 未収録の譜面
 src/
   core/                  React にも DOM にも依存しない純粋な TypeScript
     csv/                 形式の判別、読み込み
@@ -212,9 +213,27 @@ HANDOFF 5.1 は「レベル 12 の行だけを使う」としているが、INFI
 }
 ```
 
-- 上は書式の例。最初は空の配列とし、対象が分かりしだい追加する。
+- 上は書式の例。対象が分かりしだい追加する。
+- 登録済み: `ミッドナイト堕天使`(ANOTHER)。AC では ☆12 だが、INFINITAS では ☆9 の旧譜面のため。
 - 除外した譜面は NO PLAY と同じく計算から除き、プレイ譜面数にも数えない。
 - `title` と `difficulty` は人が読むためのもの。`chart_id` の書き間違いに気付けるよう、`charts` の内容と一致することをテストで確認する。
+
+**`unavailable.json`** — INFINITAS に収録されていない譜面。「CSV にない」譜面を「未収録」と「それ以外」に分けるために使う。
+
+```json
+{
+  "infinitas": [
+    { "chart_id": 261, "title": "Cheer Train", "difficulty": "ANOTHER" }
+  ]
+}
+```
+
+- 全曲をプレイ済みの INFINITAS 版 CSV から、`npm run generate:unavailable -- <CSV>` で作る。CSV に曲がない譜面を未収録とみなす。
+  - 曲が CSV にあれば、その譜面が NO PLAY でも未プレイとして扱い、未収録に含めない。INFINITAS に曲はあるが譜面がない場合(LEGGENDARIA など)は区別できない。
+  - 表記ゆれで対応付けられなかった譜面も未収録に数えてしまうため、生成結果の差分を確認してからコミットする。
+- 初期データは 113 譜面(ANOTHER 93、LEGGENDARIA 17、HYPER 3)。開発者の全曲プレイ済みの CSV から作った。
+- 利用者の CSV に曲があれば、一覧にあってもそちらを優先する。後から INFINITAS に追加された譜面のプレイ記録を捨てないため。
+- `exclusions.json` と同じく `charts` との一致をテストで確認し、除外との重複も禁止する。
 
 パラメータの更新で `charts` から消えた曲が設定に残っていないかも、テストで確認する。
 
@@ -227,7 +246,10 @@ HANDOFF 5.1 は「レベル 12 の行だけを使う」としているが、INFI
 | 使用 | 対応する曲があり、NO PLAY 以外 | 使う |
 | 未プレイ | 対応する曲があり、NO PLAY | 使わない |
 | 除外 | `exclusions.json` にある | 使わない |
-| CSV にない | 未プレイ、INFINITAS に未収録、または表記ゆれ | 使わない |
+| INFINITAS 未収録 | CSV に曲がなく、`unavailable.json` にある | 使わない |
+| CSV にない | CSV に曲がなく、`unavailable.json` にもない(新しく収録された曲、表記ゆれ、利用者が未プレイの曲) | 使わない |
+
+分類は上の行ほど優先する(除外 > 曲が CSV にある > 未収録)。
 
 INFINITAS に譜面自体がない場合も CSV では NO PLAY になるため、「未プレイ」と区別できない。
 
@@ -250,7 +272,7 @@ HANDOFF 5.2〜5.4 のとおりに実装する。特に注意する点:
 1. **入力**: ファイル選択とドラッグ&ドロップ。CSV を外部に送信しないことを明記する。
 2. **推定結果**: レーティング(小数 2 桁)と誤差の目安(`±0.15 程度(9 割の人がこの範囲)`。`abs_error_p90` を使う)。below_range のときは「0.5 以下」とし、± は表示しない。
 3. **注意書き**: 該当するものだけ表示する。文言は HANDOFF 6 に従う(below_range / above_range / few_charts)。
-4. **譜面の内訳**: 5.4 の分類ごとの数と、「CSV にない」「除外」の一覧(折りたたみ)。INFINITAS 限定の ☆12 や新曲は検出できないことも書く。
+4. **譜面の内訳**: 5.4 の分類ごとの数と、「CSV にない」「INFINITAS 未収録」「除外」の一覧(折りたたみ)。INFINITAS 限定の ☆12 や新曲は検出できないことも書く。
 5. **データについて**: データの時点(`data_snapshot`)、出典(ereter.net)、ereter.net の公式ツールではないこと、INFINITAS の実際の収録曲での精度は未検証であること。
 
 エラーは、原因と次にすることを日本語で示す。
@@ -292,5 +314,6 @@ CI(GitHub Actions)では、型検査・lint・テスト・ビルドを行い、`
 ## 11. 残っている課題
 
 - INFINITAS と AC で譜面が違う曲の一覧(`exclusions.json` に追加する)
+- INFINITAS に新しく収録された譜面の、`unavailable.json` からの削除
 - 未プレイの曲の表記ゆれ。CSV にはプレイ済みの曲しか載らないため、見つかりしだい別名表に追加する
 - INFINITAS の実際の収録曲での精度の検証(分析リポジトリ側の作業)

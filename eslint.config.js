@@ -9,6 +9,10 @@ export default defineConfig([
   tseslint.configs.recommended,
   reactHooks.configs.flat.recommended,
   {
+    files: ["scripts/**"],
+    languageOptions: { globals: { console: "readonly", process: "readonly" } },
+  },
+  {
     // core は画面から独立させる (docs/design.md 3)
     files: ["src/core/**"],
     rules: {

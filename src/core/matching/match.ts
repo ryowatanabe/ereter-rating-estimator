@@ -6,13 +6,16 @@ export interface MatchSettings {
   /** 譜面表の曲名 → CSV の曲名 */
   aliases: Readonly<Record<string, string>>;
   exclusions: readonly { chart_id: number; title: string; difficulty: string; reason: string }[];
+  /** INFINITAS に収録されていない譜面。CSV に曲があれば、そちらを優先する */
+  unavailable: readonly { chart_id: number; title: string; difficulty: string }[];
 }
 
 /**
  * used: 計算に使う / unplayed: NO PLAY / excluded: 設定で除外 /
- * missing: CSV に曲がない (未プレイ・未収録・表記ゆれ)
+ * unavailable: CSV に曲がなく、未収録の一覧にある /
+ * missing: CSV に曲がなく、未収録の一覧にもない (新曲・表記ゆれなど)
  */
-export type MatchStatus = "used" | "unplayed" | "excluded" | "missing";
+export type MatchStatus = "used" | "unplayed" | "excluded" | "unavailable" | "missing";
 
 export interface ChartMatch {
   chart: RatingChart;
@@ -33,13 +36,18 @@ export function matchCharts(
 ): ChartMatch[] {
   const findSong = createSongFinder(charts, songs, settings.aliases);
   const reasons = new Map(settings.exclusions.map((e) => [e.chart_id, e.reason]));
+  const unavailable = new Set(settings.unavailable.map((e) => e.chart_id));
   return charts.map((chart) => {
     const lamp = findSong(chart.title)?.charts[chart.difficulty].lamp ?? null;
     const reason = reasons.get(chart.chart_id) ?? null;
-    const status =
-      reason !== null ? "excluded" : lamp === null ? "missing" : lamp === "NO PLAY" ? "unplayed" : "used";
-    return { chart, status, lamp, reason };
+    return { chart, status: classify(lamp, reason !== null, unavailable.has(chart.chart_id)), lamp, reason };
   });
+}
+
+function classify(lamp: Lamp | null, excluded: boolean, unavailable: boolean): MatchStatus {
+  if (excluded) return "excluded";
+  if (lamp === null) return unavailable ? "unavailable" : "missing";
+  return lamp === "NO PLAY" ? "unplayed" : "used";
 }
 
 /** 計算に使う譜面だけを、推定の入力の形にする */

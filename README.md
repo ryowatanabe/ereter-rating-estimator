@@ -38,6 +38,14 @@ npm run build      # 型検査とビルド
 
   `chart_id`、`title`、`difficulty` は `data/rating_params.json` の `charts` に合わせます(上は書式の例です)。
 
+- `data/unavailable.json`: INFINITAS に収録されていない譜面です。全曲をプレイ済みの INFINITAS 版 CSV から、次のコマンドで作り直せます。
+
+  ```sh
+  npm run generate:unavailable -- <INFINITAS 版のスコアデータ CSV>
+  ```
+
+  CSV に曲がない譜面を未収録とみなすため、曲名の表記ゆれも未収録に数えてしまいます。差分を確認してからコミットしてください。
+
 設定の誤りは `npm test` で検出します。
 
 ### 推定パラメータの更新
