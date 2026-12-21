@@ -82,9 +82,27 @@ describe("画面", () => {
 
     const breakdown = await screen.findByRole("region", { name: "譜面の内訳" });
     const list = within(breakdown).getByRole("list", { name: "未プレイの譜面" });
-    expect(within(list).getAllByRole("listitem").map((e) => e.textContent)).toEqual([
-      `${unplayed!.title} [${unplayed!.difficulty}]`,
-    ]);
+    const items = within(list).getAllByRole("listitem");
+    expect(items).toHaveLength(1);
+    expect(items[0]!.textContent).toContain(unplayed!.title);
+  });
+
+  it("譜面の一覧では、譜面種別ごとに色分けするバッジを付ける", async () => {
+    // HYPER・ANOTHER・LEGGENDARIA を 1 譜面ずつ NO PLAY にする
+    const picks = (["HYPER", "ANOTHER", "LEGGENDARIA"] as const).map(
+      (d) => params.charts.find((c) => c.difficulty === d)!,
+    );
+    await upload(file(csvFromLamps(picks.map((c): [number, number] => [c.chart_id, 0]))));
+
+    const list = await screen.findByRole("list", { name: "未プレイの譜面" });
+    for (const c of picks) {
+      const item = within(list)
+        .getAllByRole("listitem")
+        .find((e) => e.textContent!.includes(c.title) && e.textContent!.includes(c.difficulty))!;
+      const badge = item.querySelector("[data-difficulty]");
+      expect(badge?.getAttribute("data-difficulty"), c.title).toBe(c.difficulty);
+      expect(badge?.textContent).toBe(c.difficulty);
+    }
   });
 
   it("CSV にない譜面を一覧に出し、内訳の合計が譜面表と一致する", async () => {

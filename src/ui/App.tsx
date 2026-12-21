@@ -45,6 +45,7 @@ export function App({ settings = defaultSettings }: { settings?: MatchSettings }
   return (
     <>
       <main
+        className="shell"
         onDragOver={(e) => {
           e.preventDefault();
           setDragging(true);
@@ -52,12 +53,15 @@ export function App({ settings = defaultSettings }: { settings?: MatchSettings }
         onDragLeave={() => setDragging(false)}
         onDrop={onDrop}
       >
-        <h1>ereter レーティング推定</h1>
-        <p>
-          beatmania IIDX INFINITAS の DP スコアデータから、ereter.net の DP ☆12 レーティングを推定します。
-        </p>
+        <header className="topbar">
+          <p className="eyebrow">BEATMANIA IIDX INFINITAS / DP ☆12</p>
+          <h1>ereter レーティング推定</h1>
+          <p className="lead">
+            INFINITAS の DP スコアデータから、ereter.net の DP ☆12 レーティングを推定します。
+          </p>
+        </header>
 
-        <section className={dragging ? "drop dragging" : "drop"} aria-label="スコアデータの読み込み">
+        <section className={dragging ? "panel drop dragging" : "panel drop"} aria-label="スコアデータの読み込み">
           <label className="button">
             CSV ファイルを選ぶ
             <input
@@ -91,7 +95,7 @@ export function App({ settings = defaultSettings }: { settings?: MatchSettings }
         {state.kind === "done" && <Breakdown matches={state.evaluation.matches} />}
       </main>
 
-      <footer>
+      <footer className="shell">
         <ul>
           <li>
             推定には <a href="https://ereter.net/">ereter.net</a> の公開データ({dataMonth}時点)を使っています。
