@@ -3,7 +3,8 @@ import { CsvError } from "../core/csv/parse";
 import { evaluateCsv, type Evaluation } from "../core/evaluate";
 import { Breakdown } from "./Breakdown";
 import { Result } from "./Result";
-import { matchSettings, params } from "./settings";
+import type { MatchSettings } from "../core/matching/match";
+import { matchSettings as defaultSettings, params } from "./settings";
 
 type State =
   | { kind: "idle" }
@@ -13,9 +14,9 @@ type State =
 const NO_CHARTS_MESSAGE =
   "計算に使える ☆12 のプレイ記録が見つかりません。DP のスコアデータか確認してください。";
 
-async function load(file: File): Promise<State> {
+async function load(file: File, settings: MatchSettings): Promise<State> {
   try {
-    const evaluation = evaluateCsv(params, matchSettings, await file.text());
+    const evaluation = evaluateCsv(params, settings, await file.text());
     return { kind: "done", fileName: file.name, evaluation };
   } catch (e) {
     if (e instanceof CsvError) return { kind: "error", message: e.message };
@@ -24,12 +25,13 @@ async function load(file: File): Promise<State> {
   }
 }
 
-export function App() {
+/** settings は別名表と除外の設定。テストで差し替えるためだけに受け取る */
+export function App({ settings = defaultSettings }: { settings?: MatchSettings }) {
   const [state, setState] = useState<State>({ kind: "idle" });
   const [dragging, setDragging] = useState(false);
 
   const open = async (file: File | undefined) => {
-    if (file) setState(await load(file));
+    if (file) setState(await load(file, settings));
   };
   const onDrop = (e: DragEvent) => {
     e.preventDefault();
