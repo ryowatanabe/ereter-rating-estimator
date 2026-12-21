@@ -1,0 +1,104 @@
+import { useState, type DragEvent } from "react";
+import { CsvError } from "../core/csv/parse";
+import { evaluateCsv, type Evaluation } from "../core/evaluate";
+import { Breakdown } from "./Breakdown";
+import { Result } from "./Result";
+import { matchSettings, params } from "./settings";
+
+type State =
+  | { kind: "idle" }
+  | { kind: "error"; message: string }
+  | { kind: "done"; fileName: string; evaluation: Evaluation };
+
+const NO_CHARTS_MESSAGE =
+  "計算に使える ☆12 のプレイ記録が見つかりません。DP のスコアデータか確認してください。";
+
+async function load(file: File): Promise<State> {
+  try {
+    const evaluation = evaluateCsv(params, matchSettings, await file.text());
+    return { kind: "done", fileName: file.name, evaluation };
+  } catch (e) {
+    if (e instanceof CsvError) return { kind: "error", message: e.message };
+    console.error(e);
+    return { kind: "error", message: "ファイルを読み込めませんでした。もう一度選び直してください。" };
+  }
+}
+
+export function App() {
+  const [state, setState] = useState<State>({ kind: "idle" });
+  const [dragging, setDragging] = useState(false);
+
+  const open = async (file: File | undefined) => {
+    if (file) setState(await load(file));
+  };
+  const onDrop = (e: DragEvent) => {
+    e.preventDefault();
+    setDragging(false);
+    void open(e.dataTransfer.files[0]);
+  };
+
+  const snapshot = params.data_snapshot;
+  const dataMonth = `${snapshot.slice(0, 4)}年${Number(snapshot.slice(4, 6))}月`;
+
+  return (
+    <>
+      <main
+        onDragOver={(e) => {
+          e.preventDefault();
+          setDragging(true);
+        }}
+        onDragLeave={() => setDragging(false)}
+        onDrop={onDrop}
+      >
+        <h1>ereter レーティング推定</h1>
+        <p>
+          beatmania IIDX INFINITAS の DP スコアデータから、ereter.net の DP ☆12 レーティングを推定します。
+        </p>
+
+        <section className={dragging ? "drop dragging" : "drop"} aria-label="スコアデータの読み込み">
+          <label className="button">
+            CSV ファイルを選ぶ
+            <input
+              type="file"
+              accept=".csv,text/csv"
+              onChange={(e) => {
+                void open(e.target.files?.[0]);
+                e.target.value = ""; // 同じファイルを選び直しても読み込めるようにする
+              }}
+            />
+          </label>
+          <p>
+            INFINITAS 公式サイトの <strong>DP</strong> のスコアデータ CSV を選ぶか、ここにドロップしてください。
+          </p>
+          <p className="note">ファイルはこのブラウザの中だけで処理します。外部への送信や保存はしません。</p>
+        </section>
+
+        {state.kind === "error" && (
+          <p role="alert" className="error">
+            {state.message}
+          </p>
+        )}
+        {state.kind === "done" &&
+          (state.evaluation.estimate ? (
+            <Result estimate={state.evaluation.estimate} fileName={state.fileName} params={params} />
+          ) : (
+            <p role="alert" className="error">
+              {NO_CHARTS_MESSAGE}
+            </p>
+          ))}
+        {state.kind === "done" && <Breakdown matches={state.evaluation.matches} />}
+      </main>
+
+      <footer>
+        <ul>
+          <li>
+            推定には <a href="https://ereter.net/">ereter.net</a> の公開データ({dataMonth}時点)を使っています。
+            それより新しい曲は計算に含まれません。
+          </li>
+          <li>ereter.net の公式ツールではありません。計算式を再現したものではなく、統計的な推定です。</li>
+          <li>INFINITAS の実際の収録曲での精度は、まだ検証していません。</li>
+        </ul>
+      </footer>
+    </>
+  );
+}
