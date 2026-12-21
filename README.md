@@ -3,6 +3,8 @@
 beatmania IIDX INFINITAS の DP スコアデータ CSV から、[ereter.net](https://ereter.net/) の DP ☆12 レーティング(Clear ability)を推定する Web アプリです。
 ereter.net に登録できない九段以下や INFINITAS のプレイヤーが、自分のレーティングの目安を知るために使えます。
 
+**公開ページ: https://ryowatanabe.github.io/ereter-rating-estimator/**
+
 - CSV はブラウザの中だけで処理し、送信も保存もしません。
 - AC 版の CSV には、まだ対応していません。
 - ereter.net の公式ツールではありません。計算式は公開されていないため、統計的に推定しています。
