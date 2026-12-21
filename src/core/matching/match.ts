@@ -1,25 +1,35 @@
 import type { LampEntry } from "../rating/features";
 import type { RatingChart } from "../rating/params";
-import { LAMPS, type Lamp, type SongRecord } from "../types";
+import { LAMPS, type Difficulty, type Lamp, type SongRecord } from "../types";
+import { createTitleFinder } from "./titles";
+
+interface ChartRef {
+  chart_id: number;
+  title: string;
+  difficulty: string;
+}
 
 export interface MatchSettings {
   /** 譜面表の曲名 → CSV の曲名 */
   aliases: Readonly<Record<string, string>>;
-  exclusions: readonly { chart_id: number; title: string; difficulty: string; reason: string }[];
-  /** INFINITAS に収録されていない譜面。CSV に曲があれば、そちらを優先する */
-  unavailable: readonly { chart_id: number; title: string; difficulty: string }[];
+  /** 計算から除く譜面 (開発者が個別に設定する) */
+  exclusions: readonly (ChartRef & { reason: string })[];
+  /** INFINITAS に ☆12 として収録されていない譜面表の譜面 (data/infinitas_charts.json) */
+  acOnly: readonly ChartRef[];
+  /** 譜面表にない INFINITAS の ☆12 (曲名は CSV の表記) */
+  infinitasOnly: readonly { title: string; difficulty: string }[];
 }
 
 /**
- * used: 計算に使う / unplayed: NO PLAY / excluded: 設定で除外 /
- * unavailable: CSV に曲がなく、未収録の一覧にある /
- * missing: CSV に曲がなく、未収録の一覧にもない (新曲・表記ゆれなど)
+ * used: 計算に使う / unplayed: 未プレイ (CSV に曲がない場合を含む) /
+ * ac-only: INFINITAS に ☆12 として収録されていない / excluded: 設定で除外
  */
-export type MatchStatus = "used" | "unplayed" | "excluded" | "unavailable" | "missing";
+export type MatchStatus = "used" | "unplayed" | "ac-only" | "excluded";
 
 export interface ChartMatch {
   chart: RatingChart;
   status: MatchStatus;
+  /** CSV のランプ。CSV に曲がなければ null */
   lamp: Lamp | null;
   /** 除外の理由 */
   reason: string | null;
@@ -34,20 +44,26 @@ export function matchCharts(
   songs: readonly SongRecord[],
   settings: MatchSettings,
 ): ChartMatch[] {
-  const findSong = createSongFinder(charts, songs, settings.aliases);
+  const findSong = createTitleFinder(
+    songs,
+    (s) => s.title,
+    charts.map((c) => c.title),
+    settings.aliases,
+  );
   const reasons = new Map(settings.exclusions.map((e) => [e.chart_id, e.reason]));
-  const unavailable = new Set(settings.unavailable.map((e) => e.chart_id));
+  const acOnly = new Set(settings.acOnly.map((e) => e.chart_id));
   return charts.map((chart) => {
     const lamp = findSong(chart.title)?.charts[chart.difficulty].lamp ?? null;
     const reason = reasons.get(chart.chart_id) ?? null;
-    return { chart, status: classify(lamp, reason !== null, unavailable.has(chart.chart_id)), lamp, reason };
+    return { chart, status: classify(lamp, reason !== null, acOnly.has(chart.chart_id)), lamp, reason };
   });
 }
 
-function classify(lamp: Lamp | null, excluded: boolean, unavailable: boolean): MatchStatus {
+/** 除外 > AC 専用 > ランプ の順に決める。AC 専用は、CSV にランプがあっても (INFINITAS の旧譜面などのため) 使わない */
+function classify(lamp: Lamp | null, excluded: boolean, acOnly: boolean): MatchStatus {
   if (excluded) return "excluded";
-  if (lamp === null) return unavailable ? "unavailable" : "missing";
-  return lamp === "NO PLAY" ? "unplayed" : "used";
+  if (acOnly) return "ac-only";
+  return lamp === null || lamp === "NO PLAY" ? "unplayed" : "used";
 }
 
 /** 計算に使う譜面だけを、推定の入力の形にする */
@@ -57,31 +73,26 @@ export function toLampEntries(matches: readonly ChartMatch[]): LampEntry[] {
   );
 }
 
-function createSongFinder(
-  charts: readonly RatingChart[],
-  songs: readonly SongRecord[],
-  aliases: MatchSettings["aliases"],
-): (title: string) => SongRecord | undefined {
-  const byTitle = new Map(songs.map((s) => [s.title, s]));
-  const findExact = (title: string) => {
-    const alias = Object.hasOwn(aliases, title) ? aliases[title] : undefined;
-    return (alias === undefined ? undefined : byTitle.get(alias)) ?? byTitle.get(title);
-  };
-
-  // 大文字・小文字だけが違う別の曲があるため、対応が決まった曲は正規化での候補から外す
-  const taken = new Set(charts.map((c) => findExact(c.title)));
-  const byNormalized = Map.groupBy(
-    songs.filter((s) => !taken.has(s)),
-    (s) => normalizeTitle(s.title),
-  );
-  return (title) => {
-    const exact = findExact(title);
-    if (exact) return exact;
-    const candidates = byNormalized.get(normalizeTitle(title)) ?? [];
-    return candidates.length === 1 ? candidates[0] : undefined;
-  };
+export interface InfinitasOnlyMatch {
+  title: string;
+  difficulty: Difficulty;
+  /** CSV のランプ。CSV に曲がなければ null */
+  lamp: Lamp | null;
 }
 
-function normalizeTitle(title: string): string {
-  return title.normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase();
+/** INFINITAS 専用の ☆12 について、CSV のランプを探す (推定には使わない) */
+export function matchInfinitasOnly(
+  entries: MatchSettings["infinitasOnly"],
+  songs: readonly SongRecord[],
+): InfinitasOnlyMatch[] {
+  const findSong = createTitleFinder(
+    songs,
+    (s) => s.title,
+    entries.map((e) => e.title),
+    {},
+  );
+  return entries.map(({ title, difficulty }) => {
+    const d = difficulty as Difficulty;
+    return { title, difficulty: d, lamp: findSong(title)?.charts[d]?.lamp ?? null };
+  });
 }

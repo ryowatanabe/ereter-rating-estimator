@@ -92,7 +92,7 @@ export function App({ settings = defaultSettings }: { settings?: MatchSettings }
               {NO_CHARTS_MESSAGE}
             </p>
           ))}
-        {state.kind === "done" && <Breakdown matches={state.evaluation.matches} />}
+        {state.kind === "done" && <Breakdown matches={state.evaluation.matches} infinitasOnly={state.evaluation.infinitasOnly} />}
       </main>
 
       <footer className="shell">

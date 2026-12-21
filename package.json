@@ -14,7 +14,7 @@
     "test": "vitest run",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "generate:unavailable": "node scripts/generate-unavailable.mjs"
+    "generate:infinitas-charts": "node scripts/generate-infinitas-charts.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

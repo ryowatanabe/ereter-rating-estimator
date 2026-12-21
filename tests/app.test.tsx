@@ -3,8 +3,7 @@ import { cleanup, fireEvent, render, screen, within } from "@testing-library/rea
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import aliases from "../data/aliases.json";
-import exclusions from "../data/exclusions.json";
-import unavailable from "../data/unavailable.json";
+import infinitasCharts from "../data/infinitas_charts.json";
 import { LAMPS } from "../src/core/types";
 import { App } from "../src/ui/App";
 import { matchSettings } from "../src/ui/settings";
@@ -33,9 +32,9 @@ const upload = (f: File) => userEvent.upload(screen.getByLabelText(/CSV ファ�
 afterEach(cleanup);
 
 describe("画面", () => {
-  // 参照実装と比べるため、除外と未収録の設定を空にする (除外した譜面は計算から外れ、検証ベクトルと食い違う)
+  // 参照実装と比べるため、除外と AC 専用の設定を空にする (計算から外れる譜面があると、検証ベクトルと食い違う)
   beforeEach(() => {
-    render(<App settings={{ ...matchSettings, exclusions: [], unavailable: [] }} />);
+    render(<App settings={{ ...matchSettings, exclusions: [], acOnly: [] }} />);
   });
 
   it("CSV を選ぶと、参照実装と同じ推定値・誤差・譜面数を表示する", async () => {
@@ -73,18 +72,19 @@ describe("画面", () => {
     expect((await screen.findByRole("list", { name: "注意" })).textContent).toContain("上位 1%");
   });
 
-  it("CSV に曲があり NO PLAY の譜面を「未プレイの譜面」の一覧に出す", async () => {
+  it("CSV に曲があり NO PLAY の譜面を「未プレイの譜面」の一覧に出し、プレイ済みの譜面は出さない", async () => {
     // ☆12 の譜面が 1 つだけの曲を 2 曲選び、片方をプレイ済み、もう片方を NO PLAY にする
-    // (同じ曲の別の ☆12 譜面があると、それも未プレイに数えられるため)
     const single = params.charts.filter((c) => params.charts.filter((d) => d.title === c.title).length === 1);
     const [played, unplayed] = single;
     await upload(file(csvFromLamps([[played!.chart_id, 4], [unplayed!.chart_id, 0]])));
 
     const breakdown = await screen.findByRole("region", { name: "譜面の内訳" });
     const list = within(breakdown).getByRole("list", { name: "未プレイの譜面" });
-    const items = within(list).getAllByRole("listitem");
-    expect(items).toHaveLength(1);
-    expect(items[0]!.textContent).toContain(unplayed!.title);
+    const titles = within(list).getAllByRole("listitem").map((e) => e.querySelector(".title")!.textContent);
+    expect(titles).toContain(unplayed!.title);
+    expect(titles).not.toContain(played!.title);
+    // 計算から外す設定が空なので、プレイ済みの 1 譜面以外はすべて未プレイになる
+    expect(titles).toHaveLength(params.charts.length - 1);
   });
 
   it("譜面の一覧では、譜面種別ごとに色分けするバッジを付ける", async () => {
@@ -105,15 +105,23 @@ describe("画面", () => {
     }
   });
 
-  it("CSV にない譜面を一覧に出し、内訳の合計が譜面表と一致する", async () => {
-    const [a, b] = params.charts;
+  it("CSV に曲がない譜面は未プレイに数え、譜面表の譜面の内訳の合計が譜面表と一致する", async () => {
+    const [a, b] = params.charts.filter((c, _, all) => all.filter((d) => d.title === c.title).length === 1);
     await upload(file(csvFromLamps([[a!.chart_id, 4]])));
     const breakdown = await screen.findByRole("region", { name: "譜面の内訳" });
-    const missing = within(breakdown).getByRole("list", { name: "CSV にない譜面" });
-    expect(missing.textContent).toContain(b!.title);
-    const counts = within(breakdown).getAllByRole("definition").map((e) => parseInt(e.textContent!, 10));
-    expect(counts.reduce((x, y) => x + y, 0)).toBe(params.charts.length);
-    expect(counts[0]).toBe(1);
+    expect(within(breakdown).getByRole("list", { name: "未プレイの譜面" }).textContent).toContain(b!.title);
+
+    const counts = Object.fromEntries(
+      within(breakdown)
+        .getAllByRole("term")
+        .map((t) => [t.textContent, parseInt(t.nextElementSibling!.textContent!, 10)]),
+    );
+    // INFINITAS 専用は譜面表の外の譜面なので、合計から除く
+    const chartTotal = Object.entries(counts)
+      .filter(([label]) => label !== "INFINITAS 専用")
+      .reduce((sum, [, count]) => sum + count, 0);
+    expect(chartTotal).toBe(params.charts.length);
+    expect(counts).toMatchObject({ 計算に使用: 1, "AC 専用": 0, 除外: 0 });
   });
 
   it("使える譜面がなければ推定値を出さない", async () => {
@@ -144,42 +152,70 @@ describe("画面", () => {
   });
 });
 
+describe("除外の設定", () => {
+  const target = params.charts.find((c) => c.difficulty === "ANOTHER")!;
+  beforeEach(() => {
+    const exclusions = [{ chart_id: target.chart_id, title: target.title, difficulty: target.difficulty, reason: "テスト用の理由" }];
+    render(<App settings={{ ...matchSettings, exclusions, acOnly: [] }} />);
+  });
+
+  it("除外の設定にある譜面は、プレイ済みでも計算に使わず一覧に理由を出す", async () => {
+    // 検証ベクトルのランプを使い、除外する譜面は必ずプレイ済み (CLEAR) にする
+    const lamps = vector(/θ=7\.0, 譜面の 100%/).lamps.map(
+      ([id, code]): [number, number] => [id, id === target.chart_id ? 4 : code],
+    );
+    await upload(file(csvFromLamps(lamps)));
+
+    const used = lamps.filter(([id, code]) => code > 0 && id !== target.chart_id).length;
+    const result = await screen.findByRole("region", { name: "推定結果" });
+    expect(result.textContent).toContain(`${used} 譜面`);
+
+    const list = screen.getByRole("list", { name: "除外した譜面" });
+    expect(list.textContent).toContain(target.title);
+    expect(list.textContent).toContain("テスト用の理由");
+  });
+});
+
 describe("本番の設定", () => {
   beforeEach(() => {
     render(<App />);
   });
 
-  it("除外の設定にある譜面は、プレイ済みでも計算に使わず一覧に理由を出す", async () => {
-    const excluded = new Set(exclusions.infinitas.map((e) => e.chart_id));
-    expect(excluded.size).toBeGreaterThan(0);
-    // 検証ベクトルのランプを使い、除外する譜面は必ずプレイ済み (CLEAR) にする
+  it("AC 専用の譜面は、CSV にランプがあっても計算に使わず「AC 専用」の一覧に出す", async () => {
+    const acOnly = new Set(infinitasCharts.ac_only.map((e) => e.chart_id));
+    const [first] = infinitasCharts.ac_only;
+    // 検証ベクトルのランプを使い、AC 専用の譜面は必ずプレイ済み (CLEAR) にする
     const lamps = vector(/θ=7\.0, 譜面の 100%/).lamps.map(
-      ([id, code]): [number, number] => [id, excluded.has(id) ? 4 : code],
+      ([id, code]): [number, number] => [id, acOnly.has(id) ? 4 : code],
     );
     await upload(file(csvFromLamps(lamps)));
 
-    const used = lamps.filter(([id, code]) => code > 0 && !excluded.has(id)).length;
+    const used = lamps.filter(([id, code]) => code > 0 && !acOnly.has(id)).length;
     const result = await screen.findByRole("region", { name: "推定結果" });
     expect(result.textContent).toContain(`${used} 譜面`);
-
-    const breakdown = screen.getByRole("region", { name: "譜面の内訳" });
-    const list = within(breakdown).getByRole("list", { name: "除外した譜面" });
-    for (const e of exclusions.infinitas) {
-      expect(list.textContent).toContain(e.title);
-      expect(list.textContent).toContain(e.reason);
-    }
+    expect(screen.getByRole("list", { name: "AC 専用の譜面" }).textContent).toContain(first!.title);
   });
 
-  it("CSV に曲がない未収録の譜面は「未収録」に分け、「CSV にない」には含めない", async () => {
-    const [first] = unavailable.infinitas;
-    const played = params.charts.find((c) => !unavailable.infinitas.some((u) => u.chart_id === c.chart_id))!;
-    await upload(file(csvFromLamps([[played.chart_id, 4]])));
+  it("INFINITAS 専用の ☆12 は、CSV のランプ付きで一覧に出す", async () => {
+    const [played, unplayed] = infinitasCharts.infinitas_only.filter(
+      (e, _, all) => all.filter((x) => x.title === e.title).length === 1,
+    );
+    const anyChart = params.charts[0]!;
+    await upload(
+      file(
+        infinitasCsv([
+          infinitasRow(aliasOf[anyChart.title] ?? anyChart.title, { [anyChart.difficulty]: "CLEAR" }),
+          infinitasRow(played!.title, { [played!.difficulty]: "HARD CLEAR" }),
+        ]),
+      ),
+    );
 
-    const breakdown = await screen.findByRole("region", { name: "譜面の内訳" });
-    const terms = within(breakdown).getAllByRole("term").map((e) => e.textContent);
-    const counts = within(breakdown).getAllByRole("definition").map((e) => parseInt(e.textContent!, 10));
-    expect(counts[terms.indexOf("INFINITAS 未収録")]).toBe(unavailable.infinitas.length);
-    expect(within(breakdown).getByRole("list", { name: "INFINITAS 未収録の譜面" }).textContent).toContain(first!.title);
-    expect(within(breakdown).getByRole("list", { name: "CSV にない譜面" }).textContent).not.toContain(first!.title);
+    const list = await screen.findByRole("list", { name: "INFINITAS 専用の ☆12" });
+    const item = (title: string) => within(list).getAllByRole("listitem").find((e) => e.textContent!.includes(title))!;
+    expect(item(played!.title).textContent).toContain("HARD CLEAR");
+    expect(item(unplayed!.title).textContent).toContain("未プレイ");
+    const counts = within(screen.getByRole("region", { name: "譜面の内訳" })).getAllByRole("term");
+    const infCount = counts.find((t) => t.textContent === "INFINITAS 専用")!.nextElementSibling!.textContent!;
+    expect(parseInt(infCount, 10)).toBe(infinitasCharts.infinitas_only.length);
   });
 });

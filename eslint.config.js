@@ -10,7 +10,7 @@ export default defineConfig([
   reactHooks.configs.flat.recommended,
   {
     files: ["scripts/**"],
-    languageOptions: { globals: { console: "readonly", process: "readonly" } },
+    languageOptions: { globals: { console: "readonly", fetch: "readonly", process: "readonly" } },
   },
   {
     // core は画面から独立させる (docs/design.md 3)

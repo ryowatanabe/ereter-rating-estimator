@@ -27,10 +27,10 @@ npm run build      # 型検査とビルド
 
 **スコアデータには個人情報が含まれるため、コミットしないでください。** テストには合成データを使います。
 
-### 曲名の別名と除外の設定
+### 曲名の別名と譜面の設定
 
 - `data/aliases.json`: `charts` の曲名と CSV の曲名の表記が違うときに、`"charts の曲名": "CSV の曲名"` を追加します。
-- `data/exclusions.json`: INFINITAS と AC で譜面が違うなど、計算に使わない譜面を追加します。
+- `data/exclusions.json`: 個別の理由で計算に使わない譜面を追加します(現在は登録なし)。
 
   ```json
   { "chart_id": 1515, "title": "Kailua", "difficulty": "ANOTHER", "reason": "AC と譜面が異なる" }
@@ -38,13 +38,14 @@ npm run build      # 型検査とビルド
 
   `chart_id`、`title`、`difficulty` は `data/rating_params.json` の `charts` に合わせます(上は書式の例です)。
 
-- `data/unavailable.json`: INFINITAS に収録されていない譜面です。全曲をプレイ済みの INFINITAS 版 CSV から、次のコマンドで作り直せます。
+- `data/infinitas_charts.json`: AC 専用の譜面(INFINITAS に ☆12 として収録されていない譜面)と、INFINITAS 専用の ☆12 です。INFINITAS の ☆9 以上の全譜面を管理するスプレッドシートを正として、次のコマンドで作り直せます。
 
   ```sh
-  npm run generate:unavailable -- <INFINITAS 版のスコアデータ CSV>
+  npm run generate:infinitas-charts            # スプレッドシートを取得する
+  npm run generate:infinitas-charts -- <CSV>   # 保存したスプレッドシートの CSV を使う
   ```
 
-  CSV に曲がない譜面を未収録とみなすため、曲名の表記ゆれも未収録に数えてしまいます。差分を確認してからコミットしてください。
+  シートの曲名が `charts` や INFINITAS の CSV と違うときは、`data/sheet_aliases.json` に追加します。警告と差分を確認してからコミットしてください。
 
 設定の誤りは `npm test` で検出します。
 
