@@ -22,13 +22,14 @@ export function Breakdown({ matches, infinitasOnly }: { matches: ChartMatch[]; i
     difficulty,
     note: lamp === null || lamp === "NO PLAY" ? "未プレイ" : lamp,
   }));
-  const rows = [
+  const rows: [label: string, english: string, count: number][] = [
     ["計算に使用", "USED", select("used").length],
     ["未プレイ", "UNPLAYED", unplayed.length],
     ["AC 専用", "AC ONLY", acOnly.length],
-    ["除外", "EXCLUDED", excluded.length],
+    // 個別の除外は普段は登録がないため、あるときだけ出す
+    ...(excluded.length > 0 ? [["除外", "EXCLUDED", excluded.length] as [string, string, number]] : []),
     ["INFINITAS 専用", "INFINITAS ONLY", infinitas.length],
-  ] as const;
+  ];
 
   return (
     <section aria-label="譜面の内訳" className="panel breakdown">
