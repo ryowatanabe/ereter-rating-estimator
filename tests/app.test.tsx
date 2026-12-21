@@ -3,8 +3,10 @@ import { cleanup, fireEvent, render, screen, within } from "@testing-library/rea
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import aliases from "../data/aliases.json";
+import exclusions from "../data/exclusions.json";
 import { LAMPS } from "../src/core/types";
 import { App } from "../src/ui/App";
+import { matchSettings } from "../src/ui/settings";
 import { AC_HEADER, infinitasCsv, infinitasRow, loadParams, loadVectors } from "./helpers";
 
 const params = loadParams();
@@ -27,12 +29,14 @@ const vector = (description: RegExp) => vectors.find((v) => description.test(v.d
 const file = (text: string, name = "C-0000_dp_score.csv") => new File([text], name, { type: "text/csv" });
 const upload = (f: File) => userEvent.upload(screen.getByLabelText(/CSV ファイルを選ぶ/), f);
 
-beforeEach(() => {
-  render(<App />);
-});
 afterEach(cleanup);
 
 describe("画面", () => {
+  // 参照実装と比べるため、除外の設定を空にする (除外した譜面は計算から外れ、検証ベクトルと食い違う)
+  beforeEach(() => {
+    render(<App settings={{ ...matchSettings, exclusions: [] }} />);
+  });
+
   it("CSV を選ぶと、参照実装と同じ推定値・誤差・譜面数を表示する", async () => {
     const { lamps, expected } = vector(/θ=7\.0, 譜面の 100%/);
     await upload(file(csvFromLamps(lamps)));
@@ -104,5 +108,32 @@ describe("画面", () => {
     const footer = screen.getByRole("contentinfo");
     expect(footer.textContent).toContain(`${s.slice(0, 4)}年${Number(s.slice(4, 6))}月`);
     expect(within(footer).getByRole("link", { name: "ereter.net" })).toBeTruthy();
+  });
+});
+
+describe("本番の設定", () => {
+  beforeEach(() => {
+    render(<App />);
+  });
+
+  it("除外の設定にある譜面は、プレイ済みでも計算に使わず一覧に理由を出す", async () => {
+    const excluded = new Set(exclusions.infinitas.map((e) => e.chart_id));
+    expect(excluded.size).toBeGreaterThan(0);
+    // 検証ベクトルのランプを使い、除外する譜面は必ずプレイ済み (CLEAR) にする
+    const lamps = vector(/θ=7\.0, 譜面の 100%/).lamps.map(
+      ([id, code]): [number, number] => [id, excluded.has(id) ? 4 : code],
+    );
+    await upload(file(csvFromLamps(lamps)));
+
+    const used = lamps.filter(([id, code]) => code > 0 && !excluded.has(id)).length;
+    const result = await screen.findByRole("region", { name: "推定結果" });
+    expect(result.textContent).toContain(`${used} 譜面`);
+
+    const breakdown = screen.getByRole("region", { name: "譜面の内訳" });
+    const list = within(breakdown).getByRole("list", { name: "除外した譜面" });
+    for (const e of exclusions.infinitas) {
+      expect(list.textContent).toContain(e.title);
+      expect(list.textContent).toContain(e.reason);
+    }
   });
 });
