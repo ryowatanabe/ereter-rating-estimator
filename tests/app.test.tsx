@@ -121,7 +121,9 @@ describe("画面", () => {
       .filter(([label]) => label !== "INFINITAS 専用")
       .reduce((sum, [, count]) => sum + count, 0);
     expect(chartTotal).toBe(params.charts.length);
-    expect(counts).toMatchObject({ 計算に使用: 1, "AC 専用": 0, 除外: 0 });
+    expect(counts).toMatchObject({ 計算に使用: 1, "AC 専用": 0 });
+    // 除外が 0 のときは内訳に出さない
+    expect(counts).not.toHaveProperty("除外");
   });
 
   it("使える譜面がなければ推定値を出さない", async () => {
@@ -173,6 +175,10 @@ describe("除外の設定", () => {
     const list = screen.getByRole("list", { name: "除外した譜面" });
     expect(list.textContent).toContain(target.title);
     expect(list.textContent).toContain("テスト用の理由");
+
+    const breakdown = screen.getByRole("region", { name: "譜面の内訳" });
+    const term = within(breakdown).getAllByRole("term").find((t) => t.textContent === "除外");
+    expect(term?.nextElementSibling?.textContent).toBe("1 譜面");
   });
 });
 
