@@ -73,6 +73,20 @@ describe("画面", () => {
     expect((await screen.findByRole("list", { name: "注意" })).textContent).toContain("上位 1%");
   });
 
+  it("CSV に曲があり NO PLAY の譜面を「未プレイの譜面」の一覧に出す", async () => {
+    // ☆12 の譜面が 1 つだけの曲を 2 曲選び、片方をプレイ済み、もう片方を NO PLAY にする
+    // (同じ曲の別の ☆12 譜面があると、それも未プレイに数えられるため)
+    const single = params.charts.filter((c) => params.charts.filter((d) => d.title === c.title).length === 1);
+    const [played, unplayed] = single;
+    await upload(file(csvFromLamps([[played!.chart_id, 4], [unplayed!.chart_id, 0]])));
+
+    const breakdown = await screen.findByRole("region", { name: "譜面の内訳" });
+    const list = within(breakdown).getByRole("list", { name: "未プレイの譜面" });
+    expect(within(list).getAllByRole("listitem").map((e) => e.textContent)).toEqual([
+      `${unplayed!.title} [${unplayed!.difficulty}]`,
+    ]);
+  });
+
   it("CSV にない譜面を一覧に出し、内訳の合計が譜面表と一致する", async () => {
     const [a, b] = params.charts;
     await upload(file(csvFromLamps([[a!.chart_id, 4]])));
