@@ -1,0 +1,3 @@
+[submodule "ereter-dp12-analysis"]
+	path = ereter-dp12-analysis
+	url = git@github.com:ryowatanabe/ereter-dp12-analysis
