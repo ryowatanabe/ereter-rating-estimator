@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import aliases from "../data/aliases.json";
 import exclusions from "../data/exclusions.json";
+import unavailable from "../data/unavailable.json";
 import { LAMPS } from "../src/core/types";
 import { App } from "../src/ui/App";
 import { matchSettings } from "../src/ui/settings";
@@ -32,9 +33,9 @@ const upload = (f: File) => userEvent.upload(screen.getByLabelText(/CSV ファ�
 afterEach(cleanup);
 
 describe("画面", () => {
-  // 参照実装と比べるため、除外の設定を空にする (除外した譜面は計算から外れ、検証ベクトルと食い違う)
+  // 参照実装と比べるため、除外と未収録の設定を空にする (除外した譜面は計算から外れ、検証ベクトルと食い違う)
   beforeEach(() => {
-    render(<App settings={{ ...matchSettings, exclusions: [] }} />);
+    render(<App settings={{ ...matchSettings, exclusions: [], unavailable: [] }} />);
   });
 
   it("CSV を選ぶと、参照実装と同じ推定値・誤差・譜面数を表示する", async () => {
@@ -135,5 +136,18 @@ describe("本番の設定", () => {
       expect(list.textContent).toContain(e.title);
       expect(list.textContent).toContain(e.reason);
     }
+  });
+
+  it("CSV に曲がない未収録の譜面は「未収録」に分け、「CSV にない」には含めない", async () => {
+    const [first] = unavailable.infinitas;
+    const played = params.charts.find((c) => !unavailable.infinitas.some((u) => u.chart_id === c.chart_id))!;
+    await upload(file(csvFromLamps([[played.chart_id, 4]])));
+
+    const breakdown = await screen.findByRole("region", { name: "譜面の内訳" });
+    const terms = within(breakdown).getAllByRole("term").map((e) => e.textContent);
+    const counts = within(breakdown).getAllByRole("definition").map((e) => parseInt(e.textContent!, 10));
+    expect(counts[terms.indexOf("INFINITAS 未収録")]).toBe(unavailable.infinitas.length);
+    expect(within(breakdown).getByRole("list", { name: "INFINITAS 未収録の譜面" }).textContent).toContain(first!.title);
+    expect(within(breakdown).getByRole("list", { name: "CSV にない譜面" }).textContent).not.toContain(first!.title);
   });
 });

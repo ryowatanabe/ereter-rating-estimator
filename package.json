@@ -13,7 +13,8 @@
     "lint": "eslint .",
     "test": "vitest run",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "generate:unavailable": "node scripts/generate-unavailable.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
