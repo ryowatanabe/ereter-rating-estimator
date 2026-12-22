@@ -4,7 +4,6 @@ import { rankLamps, type RankedLamp } from "../core/ranking/lamps";
 import type { Gauge } from "../core/rating/params";
 import type { Lamp } from "../core/types";
 import { DifficultyBadge, LampBadge } from "./badges";
-import type { UnofficialLevelLookup } from "./settings";
 
 const COUNTS = [10, 15, 20, 25, 30];
 const DEFAULT_COUNT = 20;
@@ -14,10 +13,9 @@ const GAUGE_LAMPS: Record<Gauge, Lamp> = { ec: "EASY CLEAR", hc: "HARD CLEAR", e
 interface Props {
   matches: ChartMatch[];
   threshold: Record<Gauge, number>;
-  unofficialLevels: UnofficialLevelLookup;
 }
 
-export function Highlights({ matches, threshold, unofficialLevels }: Props) {
+export function Highlights({ matches, threshold }: Props) {
   const [count, setCount] = useState(DEFAULT_COUNT);
   const { unearned, earned } = useMemo(() => rankLamps(matches, threshold), [matches, threshold]);
 
@@ -44,14 +42,12 @@ export function Highlights({ matches, threshold, unofficialLevels }: Props) {
         entries={unearned.slice(0, count)}
         lampHeader="目標"
         showCurrent
-        unofficialLevels={unofficialLevels}
       />
       <LampList
         label="会心のランプ"
         description="獲得したランプのうち、難易度が高いものです。"
         entries={earned.slice(0, count)}
         lampHeader="獲得ランプ"
-        unofficialLevels={unofficialLevels}
       />
     </section>
   );
@@ -65,10 +61,9 @@ interface LampListProps {
   lampHeader: string;
   /** 現在のランプの列を出す */
   showCurrent?: boolean;
-  unofficialLevels: UnofficialLevelLookup;
 }
 
-function LampList({ label, description, entries, lampHeader, showCurrent = false, unofficialLevels }: LampListProps) {
+function LampList({ label, description, entries, lampHeader, showCurrent = false }: LampListProps) {
   return (
     <details className="chart-list" open>
       <summary>{label}</summary>
@@ -85,9 +80,6 @@ function LampList({ label, description, entries, lampHeader, showCurrent = false
               <th scope="col">{lampHeader}</th>
               <th scope="col" className="level-header">
                 難易度
-              </th>
-              <th scope="col" className="level-header">
-                非公式
               </th>
             </tr>
           </thead>
@@ -107,7 +99,6 @@ function LampList({ label, description, entries, lampHeader, showCurrent = false
                   <LampBadge lamp={GAUGE_LAMPS[gauge]} />
                 </td>
                 <td className="level">{level.toFixed(2)}</td>
-                <td className="level">{unofficialLevels.ofChart(chart.chart_id)?.toFixed(1) ?? "—"}</td>
               </tr>
             ))}
           </tbody>

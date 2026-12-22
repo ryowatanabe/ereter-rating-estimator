@@ -90,11 +90,7 @@ export function App({ settings = defaultSettings }: { settings?: MatchSettings }
           (state.evaluation.estimate ? (
             <>
               <Result estimate={state.evaluation.estimate} fileName={state.fileName} params={params} />
-              <Highlights
-                matches={state.evaluation.matches}
-                threshold={params.features.gauge_threshold}
-                unofficialLevels={unofficialLevels}
-              />
+              <Highlights matches={state.evaluation.matches} threshold={params.features.gauge_threshold} />
             </>
           ) : (
             <p role="alert" className="error">
