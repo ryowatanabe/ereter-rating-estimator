@@ -380,6 +380,22 @@ describe("本番の設定", () => {
     expect(link.closest("li")!.textContent).toContain(`${s.slice(0, 4)}年${Number(s.slice(4, 6))}月`);
   });
 
+  it("一覧は、内訳の数と同じ順に並べる", async () => {
+    // 除外の一覧も出るように、プレイ済みの 1 譜面を除外する
+    const [excluded, used] = params.charts.filter((c) => !infinitasCharts.ac_only.some((a) => a.chart_id === c.chart_id));
+    cleanup();
+    render(<App settings={{ ...matchSettings, exclusions: [{ ...excluded!, reason: "テスト" }] }} />);
+    await upload(file(csvFromLamps([[excluded!.chart_id, 4], [used!.chart_id, 4]])));
+
+    const breakdown = await screen.findByRole("region", { name: "譜面の内訳" });
+    expect(within(breakdown).getAllByRole("term").map((e) => e.textContent)).toEqual([
+      "計算に使用", "未プレイ", "AC 専用", "INFINITAS 専用", "除外",
+    ]);
+    expect(within(breakdown).getAllByRole("table").map((e) => e.getAttribute("aria-label"))).toEqual([
+      "計算に使用した譜面", "未プレイの譜面", "AC 専用の譜面", "INFINITAS 専用の ☆12", "除外した譜面",
+    ]);
+  });
+
   it("ランプの背景色は互いに違い、文字色とのコントラスト比は 4.5 以上", () => {
     const css = readFileSync("src/ui/style.css", "utf8");
     const luminance = (hex: string) => {
