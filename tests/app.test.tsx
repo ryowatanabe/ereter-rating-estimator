@@ -30,6 +30,10 @@ const vector = (description: RegExp) => vectors.find((v) => description.test(v.d
 const file = (text: string, name = "C-0000_dp_score.csv") => new File([text], name, { type: "text/csv" });
 const upload = (f: File) => userEvent.upload(screen.getByLabelText(/CSV ファイルを選ぶ/), f);
 
+/** 譜面の一覧 (表) の、見出しを除く行 */
+const rowsOf = (table: HTMLElement) => [...table.querySelectorAll<HTMLElement>("tbody tr")];
+const titlesOf = (table: HTMLElement) => rowsOf(table).map((e) => e.querySelector(".title")!.textContent);
+
 afterEach(cleanup);
 
 describe("画面", () => {
@@ -52,7 +56,7 @@ describe("画面", () => {
   it("ドラッグ&ドロップでも読み込める", async () => {
     const { lamps, expected } = vector(/θ=4\.0/);
     fireEvent.drop(screen.getByRole("main"), { dataTransfer: { files: [file(csvFromLamps(lamps))] } });
-    expect(await screen.findByText(expected.rating.toFixed(2))).toBeTruthy();
+    expect(within(await screen.findByRole("region", { name: "推定結果" })).getByText(expected.rating.toFixed(2))).toBeTruthy();
   });
 
   it("下限より弱い入力では「0.5 以下」とし、± を表示しない", async () => {
@@ -80,8 +84,8 @@ describe("画面", () => {
     await upload(file(csvFromLamps([[played!.chart_id, 4], [unplayed!.chart_id, 0]])));
 
     const breakdown = await screen.findByRole("region", { name: "譜面の内訳" });
-    const list = within(breakdown).getByRole("list", { name: "未プレイの譜面" });
-    const titles = within(list).getAllByRole("listitem").map((e) => e.querySelector(".title")!.textContent);
+    const list = within(breakdown).getByRole("table", { name: "未プレイの譜面" });
+    const titles = rowsOf(list).map((e) => e.querySelector(".title")!.textContent);
     expect(titles).toContain(unplayed!.title);
     expect(titles).not.toContain(played!.title);
     // 計算から外す設定が空なので、プレイ済みの 1 譜面以外はすべて未プレイになる
@@ -94,7 +98,7 @@ describe("画面", () => {
     await upload(file(csvFromLamps(LAMPS.map((_, code): [number, number] => [single[code]!.chart_id, code]))));
 
     const breakdown = await screen.findByRole("region", { name: "譜面の内訳" });
-    const items = within(within(breakdown).getByRole("list", { name: "計算に使用した譜面" })).getAllByRole("listitem");
+    const items = rowsOf(within(breakdown).getByRole("table", { name: "計算に使用した譜面" }));
     const shown = Object.fromEntries(
       items.map((e) => {
         const badge = e.querySelector<HTMLElement>("[data-lamp]")!;
@@ -107,10 +111,64 @@ describe("画面", () => {
     );
   });
 
+  it("計算に使用した譜面に ereter の難易度を出し、難易度・曲名・クリアランプで並べ替えられる", async () => {
+    const single = params.charts.filter((c) => params.charts.filter((d) => d.title === c.title).length === 1);
+    // 難易度の並びと曲名の並び、ランプの並びが互いに違うように選ぶ
+    const picked = LAMPS.slice(1).map((_, i) => ({ chart: single[i * 37]!, code: ((i * 3) % 7) + 1 }));
+    await upload(file(csvFromLamps(picked.map(({ chart, code }): [number, number] => [chart.chart_id, code]))));
+
+    const table = await screen.findByRole("table", { name: "計算に使用した譜面" });
+    for (const row of rowsOf(table)) {
+      const { chart } = picked.find((x) => x.chart.title === row.querySelector(".title")!.textContent)!;
+      const levels = [...row.querySelectorAll(".level")].map((e) => e.textContent);
+      expect(levels, chart.title).toEqual([chart.ec, chart.hc, chart.exh].map((v) => v.toFixed(2)));
+    }
+
+    const collator = new Intl.Collator("ja", { numeric: true });
+    type Picked = (typeof picked)[number];
+    const orders: Record<string, (a: Picked, b: Picked) => number> = {
+      EC: (a, b) => a.chart.ec - b.chart.ec,
+      HC: (a, b) => a.chart.hc - b.chart.hc,
+      EXH: (a, b) => a.chart.exh - b.chart.exh,
+      曲名: (a, b) => collator.compare(a.chart.title, b.chart.title),
+      クリア: (a, b) => a.code - b.code,
+    };
+    const sorted = (name: string) => [...picked].sort(orders[name]).map((x) => x.chart.title);
+    const header = (name: string) => within(table).getByRole("columnheader", { name });
+
+    // 最初は EC の昇順
+    expect(titlesOf(table)).toEqual(sorted("EC"));
+    expect(header("EC").getAttribute("aria-sort")).toBe("ascending");
+
+    for (const name of ["HC", "EXH", "曲名", "クリア", "EC"]) {
+      await userEvent.click(within(table).getByRole("button", { name }));
+      expect(titlesOf(table), name).toEqual(sorted(name));
+      expect(header(name).getAttribute("aria-sort")).toBe("ascending");
+      expect(table.querySelectorAll("[aria-sort]")).toHaveLength(1);
+      // もう一度押すと降順
+      await userEvent.click(within(table).getByRole("button", { name }));
+      expect(titlesOf(table), `${name} 降順`).toEqual(sorted(name).reverse());
+      expect(header(name).getAttribute("aria-sort")).toBe("descending");
+    }
+  });
+
+  it("クリアランプが同じ譜面は、昇順でも降順でも曲名順に並べる", async () => {
+    const single = params.charts.filter((c) => params.charts.filter((d) => d.title === c.title).length === 1);
+    const picked = [single[0]!, single[50]!, single[100]!, single[150]!];
+    await upload(file(csvFromLamps(picked.map((c, i): [number, number] => [c.chart_id, i === 3 ? 5 : 4]))));
+    const table = await screen.findByRole("table", { name: "計算に使用した譜面" });
+    const clear = picked.slice(0, 3).map((c) => c.title).sort(new Intl.Collator("ja", { numeric: true }).compare);
+
+    await userEvent.click(within(table).getByRole("button", { name: "クリア" }));
+    expect(titlesOf(table)).toEqual([...clear, picked[3]!.title]);
+    await userEvent.click(within(table).getByRole("button", { name: "クリア" }));
+    expect(titlesOf(table)).toEqual([picked[3]!.title, ...clear]);
+  });
+
   it("計算に使用した譜面がなければ、その一覧を出さない", async () => {
     await upload(file(csvFromLamps([[params.charts[0]!.chart_id, 0]])));
     const breakdown = await screen.findByRole("region", { name: "譜面の内訳" });
-    expect(within(breakdown).queryByRole("list", { name: "計算に使用した譜面" })).toBeNull();
+    expect(within(breakdown).queryByRole("table", { name: "計算に使用した譜面" })).toBeNull();
   });
 
   it("譜面の一覧では、譜面種別ごとに色分けするバッジを付ける", async () => {
@@ -120,10 +178,9 @@ describe("画面", () => {
     );
     await upload(file(csvFromLamps(picks.map((c): [number, number] => [c.chart_id, 0]))));
 
-    const list = await screen.findByRole("list", { name: "未プレイの譜面" });
+    const list = await screen.findByRole("table", { name: "未プレイの譜面" });
     for (const c of picks) {
-      const item = within(list)
-        .getAllByRole("listitem")
+      const item = rowsOf(list)
         .find((e) => e.textContent!.includes(c.title) && e.textContent!.includes(c.difficulty))!;
       const badge = item.querySelector("[data-difficulty]");
       expect(badge?.getAttribute("data-difficulty"), c.title).toBe(c.difficulty);
@@ -135,7 +192,7 @@ describe("画面", () => {
     const [a, b] = params.charts.filter((c, _, all) => all.filter((d) => d.title === c.title).length === 1);
     await upload(file(csvFromLamps([[a!.chart_id, 4]])));
     const breakdown = await screen.findByRole("region", { name: "譜面の内訳" });
-    expect(within(breakdown).getByRole("list", { name: "未プレイの譜面" }).textContent).toContain(b!.title);
+    expect(within(breakdown).getByRole("table", { name: "未プレイの譜面" }).textContent).toContain(b!.title);
 
     const counts = Object.fromEntries(
       within(breakdown)
@@ -198,7 +255,7 @@ describe("除外の設定", () => {
     const result = await screen.findByRole("region", { name: "推定結果" });
     expect(result.textContent).toContain(`${used} 譜面`);
 
-    const list = screen.getByRole("list", { name: "除外した譜面" });
+    const list = screen.getByRole("table", { name: "除外した譜面" });
     expect(list.textContent).toContain(target.title);
     expect(list.textContent).toContain("テスト用の理由");
 
@@ -225,7 +282,7 @@ describe("本番の設定", () => {
     const used = lamps.filter(([id, code]) => code > 0 && !acOnly.has(id)).length;
     const result = await screen.findByRole("region", { name: "推定結果" });
     expect(result.textContent).toContain(`${used} 譜面`);
-    expect(screen.getByRole("list", { name: "AC 専用の譜面" }).textContent).toContain(first!.title);
+    expect(screen.getByRole("table", { name: "AC 専用の譜面" }).textContent).toContain(first!.title);
   });
 
   it("INFINITAS 専用の ☆12 は、CSV のランプ付きで一覧に出す", async () => {
@@ -242,8 +299,8 @@ describe("本番の設定", () => {
       ),
     );
 
-    const list = await screen.findByRole("list", { name: "INFINITAS 専用の ☆12" });
-    const item = (title: string) => within(list).getAllByRole("listitem").find((e) => e.textContent!.includes(title))!;
+    const list = await screen.findByRole("table", { name: "INFINITAS 専用の ☆12" });
+    const item = (title: string) => rowsOf(list).find((e) => e.textContent!.includes(title))!;
     expect(item(played!.title).textContent).toContain("H-CLEAR");
     expect(item(unplayed!.title).textContent).toContain("NO PLAY");
     const counts = within(screen.getByRole("region", { name: "譜面の内訳" })).getAllByRole("term");
@@ -261,10 +318,9 @@ describe("本番の設定", () => {
     const missing = singles[LAMPS.length]!;
     await upload(file(infinitasCsv(assigned.map((e) => infinitasRow(e.title, { [e.difficulty]: e.lamp })))));
 
-    const list = await screen.findByRole("list", { name: "INFINITAS 専用の ☆12" });
+    const list = await screen.findByRole("table", { name: "INFINITAS 専用の ☆12" });
     const status = (title: string) =>
-      within(list)
-        .getAllByRole("listitem")
+      rowsOf(list)
         .find((e) => e.querySelector(".title")!.textContent === title)!
         .querySelector<HTMLElement>("[data-lamp]")!;
     for (const { title, lamp, label } of assigned) {
@@ -273,6 +329,18 @@ describe("本番の設定", () => {
     }
     expect(status(missing.title).dataset.lamp).toBe("NO PLAY");
     expect(status(missing.title).textContent).toBe("NO PLAY");
+  });
+
+  it("一覧ごとに、値のある列だけを出す", async () => {
+    const chart = params.charts.find((c) => !infinitasCharts.ac_only.some((a) => a.chart_id === c.chart_id))!;
+    await upload(file(csvFromLamps([[chart.chart_id, 4]])));
+    const columns = async (name: string) =>
+      [...(await screen.findByRole("table", { name })).querySelectorAll("thead th")].map((e) => e.textContent);
+    expect(await columns("計算に使用した譜面")).toEqual(["曲名", "譜面", "クリア", "EC", "HC", "EXH"]);
+    expect(await columns("未プレイの譜面")).toEqual(["曲名", "譜面", "EC", "HC", "EXH"]);
+    expect(await columns("AC 専用の譜面")).toEqual(["曲名", "譜面", "EC", "HC", "EXH"]);
+    // ereter の難易度表にないため、難易度の列はない
+    expect(await columns("INFINITAS 専用の ☆12")).toEqual(["曲名", "譜面", "クリア"]);
   });
 
   it("ランプの背景色は互いに違い、文字色とのコントラスト比は 4.5 以上", () => {

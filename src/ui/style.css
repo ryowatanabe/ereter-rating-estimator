@@ -33,6 +33,7 @@
 body {
   margin: 0;
   min-height: 100vh;
+  min-width: 640px; /* 譜面の一覧の列が収まる幅 */
   background: radial-gradient(circle at 50% -10%, #233650 0, #0d1320 38%, var(--bg) 72%) no-repeat;
   overflow-wrap: anywhere;
 }
@@ -139,6 +140,7 @@ h2 {
 
 .button:focus-within,
 summary:focus-visible,
+th button:focus-visible,
 a:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
@@ -261,29 +263,91 @@ a:focus-visible {
   padding: 1px 9px;
 }
 
-.chart-list ul {
-  display: grid;
-  gap: 6px 16px;
-  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.chart-list table {
+  border-collapse: collapse;
+  font-size: 14px;
+  width: 100%;
 }
 
-/* 曲名を左、譜面種別を右にそろえる。長い曲名はバッジの左で折り返す */
-.chart-list li {
-  align-content: start;
-  align-items: baseline;
-  column-gap: 8px;
-  display: grid;
-  font-size: 14px;
-  grid-template-columns: minmax(0, 1fr) auto;
+.chart-list th,
+.chart-list td {
+  border-bottom: 1px solid var(--line);
+  padding: 4px 6px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* 長い一覧でも並べ替えられるよう、見出しを画面の上に残す */
+.chart-list thead th {
+  background: var(--panel);
+  color: var(--label);
+  font-size: 12px;
+  position: sticky;
+  top: 0;
+}
+
+.chart-list th button {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  padding: 4px 0;
+}
+
+.chart-list th button:hover,
+.chart-list th[aria-sort] {
+  color: var(--cyan);
+}
+
+/* 幅が変わらないよう、並べ替えていない列にも矢印の場所を取る */
+.chart-list th button::after {
+  content: "▲" / "";
+  font-size: 9px;
+  margin-left: 4px;
+  visibility: hidden;
+}
+
+.chart-list th[aria-sort] button::after {
+  visibility: visible;
+}
+
+.chart-list th[aria-sort="descending"] button::after {
+  content: "▼" / "";
+}
+
+.chart-list td.title {
+  white-space: normal;
+  width: 100%;
+}
+
+.chart-list .level,
+.chart-list .level-header {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* 数値と見出しの右端がそろうよう、矢印は左に置く */
+.chart-list .level-header button {
+  align-items: center;
+  display: inline-flex;
+  flex-direction: row-reverse;
+}
+
+.chart-list .level-header button::after {
+  margin: 0 4px 0 0;
+}
+
+.chart-list td.reason {
+  color: var(--muted);
+  white-space: normal;
+  min-width: 10rem;
 }
 
 .difficulty {
   border: 1px solid currentColor;
+  display: inline-block;
   border-radius: 999px;
-  justify-self: end;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -303,18 +367,12 @@ a:focus-visible {
   color: var(--leggendaria);
 }
 
-.reason {
-  color: var(--muted);
-  grid-column: 1 / -1;
-}
-
 /* クリア状況。背景を IIDX のクリアランプの色に合わせ、文字は背景ごとに読みやすい方 (白か濃紺) にする */
 .lamp {
   border-radius: 4px;
   font-size: 10px;
   font-weight: 700;
-  grid-column: 1 / -1;
-  justify-self: start;
+  display: inline-block;
   letter-spacing: 0.06em;
   line-height: 1.7;
   min-width: 5.5rem;
