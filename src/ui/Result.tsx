@@ -7,11 +7,6 @@ interface Props {
   params: RatingParams;
 }
 
-/** 誤差を小さく見せないよう、小数 2 桁に切り上げる (1e-9 は 2 進小数の端数で余分に上がるのを防ぐため) */
-function formatError(value: number): string {
-  return (Math.ceil(value * 100 - 1e-9) / 100).toFixed(2);
-}
-
 export function Result({ estimate, fileName, params }: Props) {
   const { floor } = params.output;
   const notes = [
@@ -29,10 +24,6 @@ export function Result({ estimate, fileName, params }: Props) {
       <p className="eyebrow">ESTIMATED RATING</p>
       <h2>推定レーティング</h2>
       <p className="rating">{estimate.belowRange ? `${floor} 以下` : estimate.rating.toFixed(2)}</p>
-      {!estimate.belowRange && (
-        <p className="error-range">±{formatError(estimate.absErrorP90)} 程度(9 割の人がこの範囲)</p>
-      )}
-      <p className="note">計算に使った ☆12: {estimate.playedCount} 譜面</p>
       {notes.length > 0 && (
         <ul aria-label="注意" className="warnings">
           {notes.map((note) => (

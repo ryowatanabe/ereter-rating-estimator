@@ -164,16 +164,6 @@ a:focus-visible {
   margin: 8px 0 4px;
 }
 
-.error-range {
-  color: var(--label);
-  font-size: 15px;
-  margin: 0;
-}
-
-.result .note {
-  margin: 4px 0 0;
-}
-
 .warnings {
   background: #2a2312;
   border: 1px solid #7a6327;

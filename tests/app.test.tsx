@@ -43,14 +43,13 @@ describe("画面", () => {
     render(<App settings={{ ...matchSettings, exclusions: [], acOnly: [] }} />);
   });
 
-  it("CSV を選ぶと、参照実装と同じ推定値・誤差・譜面数を表示する", async () => {
+  it("CSV を選ぶと、参照実装と同じ推定値を表示し、誤差の範囲と計算に使った譜面数は表示しない", async () => {
     const { lamps, expected } = vector(/θ=7\.0, 譜面の 100%/);
     await upload(file(csvFromLamps(lamps)));
     const result = await screen.findByRole("region", { name: "推定結果" });
     expect(within(result).getByText(expected.rating.toFixed(2))).toBeTruthy();
-    expect(expected.abs_error_p90).toBe(0.145);
-    expect(result.textContent).toContain("±0.15 程度"); // 誤差を小さく見せないよう切り上げる
-    expect(result.textContent).toContain(`${expected.n_played} 譜面`);
+    expect(result.textContent).not.toContain("±");
+    expect(result.textContent).not.toContain(`${expected.n_played} 譜面`);
     expect(screen.queryByRole("list", { name: "注意" })).toBeNull();
   });
 
@@ -60,11 +59,10 @@ describe("画面", () => {
     expect(within(await screen.findByRole("region", { name: "推定結果" })).getByText(expected.rating.toFixed(2))).toBeTruthy();
   });
 
-  it("下限より弱い入力では「0.5 以下」とし、± を表示しない", async () => {
+  it("下限より弱い入力では「0.5 以下」と表示する", async () => {
     await upload(file(csvFromLamps(vector(/θ=-3\.0/).lamps)));
     const result = await screen.findByRole("region", { name: "推定結果" });
     expect(result.textContent).toContain("0.5 以下");
-    expect(result.textContent).not.toContain("±");
     expect(screen.getByRole("list", { name: "注意" }).textContent).toContain("下限(0.5)付近");
   });
 
@@ -261,8 +259,7 @@ describe("除外の設定", () => {
     await upload(file(csvFromLamps(lamps)));
 
     const used = lamps.filter(([id, code]) => code > 0 && id !== target.chart_id).length;
-    const result = await screen.findByRole("region", { name: "推定結果" });
-    expect(result.textContent).toContain(`${used} 譜面`);
+    expect(rowsOf(await screen.findByRole("table", { name: "計算に使用した譜面" }))).toHaveLength(used);
 
     const list = screen.getByRole("table", { name: "除外した譜面" });
     expect(list.textContent).toContain(target.title);
@@ -289,8 +286,7 @@ describe("本番の設定", () => {
     await upload(file(csvFromLamps(lamps)));
 
     const used = lamps.filter(([id, code]) => code > 0 && !acOnly.has(id)).length;
-    const result = await screen.findByRole("region", { name: "推定結果" });
-    expect(result.textContent).toContain(`${used} 譜面`);
+    expect(rowsOf(await screen.findByRole("table", { name: "計算に使用した譜面" }))).toHaveLength(used);
     expect(screen.getByRole("table", { name: "AC 専用の譜面" }).textContent).toContain(first!.title);
   });
 
