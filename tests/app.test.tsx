@@ -407,7 +407,6 @@ describe("本番の設定", () => {
     const section = await screen.findByRole("region", { name: "課題ランプと会心のランプ" });
     const cells = (name: string) =>
       rowsOf(within(section).getByRole("table", { name })).map((row) => [...row.querySelectorAll("td")].map((e) => e.textContent));
-    const unofficialOf = (id: number) => unofficialLevels.charts.find((c) => c.chart_id === id)!.level.toFixed(1);
     const goals = charts
       .flatMap((c) => [
         ...(code.get(c.chart_id) === 5 ? [] : [{ c, label: "E-CLEAR", level: c.ec }, { c, label: "H-CLEAR", level: c.hc }]),
@@ -415,13 +414,18 @@ describe("本番の設定", () => {
       ])
       .sort((a, b) => a.level - b.level || a.c.chart_id - b.c.chart_id)
       .map(({ c, label, level }) => [
-        c.title, c.difficulty, { 5: "H-CLEAR", 1: "FAILED", 0: "NO PLAY" }[code.get(c.chart_id)!], label, level.toFixed(2), unofficialOf(c.chart_id),
+        c.title, c.difficulty, { 5: "H-CLEAR", 1: "FAILED", 0: "NO PLAY" }[code.get(c.chart_id)!], label, level.toFixed(2),
       ]);
     const bests = charts
       .slice(0, 40)
       .flatMap((c) => [{ c, label: "E-CLEAR", level: c.ec }, { c, label: "H-CLEAR", level: c.hc }])
       .sort((a, b) => b.level - a.level || a.c.chart_id - b.c.chart_id)
-      .map(({ c, label, level }) => [c.title, c.difficulty, label, level.toFixed(2), unofficialOf(c.chart_id)]);
+      .map(({ c, label, level }) => [c.title, c.difficulty, label, level.toFixed(2)]);
+
+    const columns = (name: string) =>
+      [...within(section).getByRole("table", { name }).querySelectorAll("thead th")].map((e) => e.textContent);
+    expect(columns("課題ランプ")).toEqual(["曲名", "譜面", "現在", "目標", "難易度"]);
+    expect(columns("会心のランプ")).toEqual(["曲名", "譜面", "獲得ランプ", "難易度"]);
 
     // 最初は 20 件
     expect(cells("課題ランプ")).toEqual(goals.slice(0, 20));
