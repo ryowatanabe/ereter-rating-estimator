@@ -446,14 +446,14 @@ describe("本番の設定", () => {
     expect(within(section).getByRole("table", { name: "課題ランプ" })).toBeTruthy();
   });
 
-  describe("難易度別の獲得状況", () => {
+  describe("ereter 難易度別の獲得状況", () => {
     const names = { ec: "E-CLEAR", hc: "H-CLEAR", exh: "EXH-CLEAR" };
     const load = async () => {
       // INFINITAS にある譜面へ、すべてのランプを順に割り当てる
       const charts = params.charts.filter((c) => !infinitasCharts.ac_only.some((a) => a.chart_id === c.chart_id));
       const code = new Map(charts.map((c, i): [number, number] => [c.chart_id, i % 8]));
       await upload(file(csvFromLamps([...code])));
-      const section = await screen.findByRole("region", { name: "難易度別の獲得状況" });
+      const section = await screen.findByRole("region", { name: "ereter 難易度別の獲得状況" });
       /** 難易度帯 (下限) ごとに [E, H, EXH の獲得済み, E, H, EXH の未獲得] を数える */
       const expected = (step: number) => {
         const bands = new Map<number, number[]>();
@@ -474,7 +474,7 @@ describe("本番の設定", () => {
     it("難易度帯ごとに、割合に応じた幅の積み上げ棒と獲得率を出し、刻みを変えられる", async () => {
       const { section, expected } = await load();
       const check = (step: number) => {
-        const rows = rowsOf(within(section).getByRole("table", { name: "難易度別の獲得率" }));
+        const rows = rowsOf(within(section).getByRole("table", { name: "ereter 難易度別の獲得率" }));
         expect(rows).toHaveLength(expected(step).length);
         expected(step).forEach(([from, counts], i) => {
           const total = counts.reduce((a, b) => a + b);
@@ -503,7 +503,7 @@ describe("本番の設定", () => {
         ...Object.values(names).map((n) => `獲得済み ${n}`),
         ...Object.values(names).map((n) => `未獲得 ${n}`),
       ]);
-      const rows = rowsOf(within(section).getByRole("table", { name: "難易度別の件数" }));
+      const rows = rowsOf(within(section).getByRole("table", { name: "ereter 難易度別の件数" }));
       expect(rows.map((r) => [...r.children].map((e) => e.textContent))).toEqual(
         expected(1).map(([from, counts]) => [label(from, 1), ...counts.map(String)]),
       );
@@ -511,7 +511,7 @@ describe("本番の設定", () => {
 
     it("棒に触れると、その難易度帯の内訳を出し、離れると消す", async () => {
       const { section, expected } = await load();
-      const bar = rowsOf(within(section).getByRole("table", { name: "難易度別の獲得率" }))[3]!.querySelector(".bar")!;
+      const bar = rowsOf(within(section).getByRole("table", { name: "ereter 難易度別の獲得率" }))[3]!.querySelector(".bar")!;
       expect(within(section).queryByRole("tooltip")).toBeNull();
       fireEvent.pointerEnter(bar);
       const [from, counts] = expected(1)[3]!;
@@ -521,6 +521,54 @@ describe("本番の設定", () => {
       fireEvent.pointerLeave(bar);
       expect(within(section).queryByRole("tooltip")).toBeNull();
     });
+  });
+
+  it("非公式難易度別に、クリアランプの割合を積み上げ棒と表で出す", async () => {
+    // INFINITAS にある譜面と INFINITAS 専用の譜面に、すべてのランプを順に割り当てる
+    const charts = params.charts.filter((c) => !infinitasCharts.ac_only.some((a) => a.chart_id === c.chart_id));
+    const csv = new Map<string, Record<string, string>>();
+    const byLevel = new Map<number, number[]>();
+    const add = (title: string, difficulty: string, level: number | undefined, code: number) => {
+      csv.set(title, { ...csv.get(title), [difficulty]: LAMPS[code]! });
+      if (level === undefined) return; // 値のない譜面は数えない
+      const counts = byLevel.get(level) ?? LAMPS.map(() => 0);
+      counts[code]! += 1;
+      byLevel.set(level, counts);
+    };
+    charts.forEach((c, i) => {
+      add(aliasOf[c.title] ?? c.title, c.difficulty, unofficialLevels.charts.find((u) => u.chart_id === c.chart_id)?.level, i % 8);
+    });
+    infinitasCharts.infinitas_only.forEach((e, i) => {
+      const found = unofficialLevels.infinitas_only.find((u) => u.title === e.title && u.difficulty === e.difficulty);
+      add(e.title, e.difficulty, found?.level, (i + 3) % 8);
+    });
+    await upload(file(infinitasCsv([...csv].map(([title, slots]) => infinitasRow(title, slots)))));
+
+    const section = await screen.findByRole("region", { name: "非公式難易度別のランプ状況" });
+    // 難易度の高い順。ランプは良いものから並べる
+    const expected = [...byLevel].sort((a, b) => b[0] - a[0]).map(([level, counts]) => ({ level, counts: counts.toReversed() }));
+    expect(expected.map((e) => e.level)).toEqual([12.7, 12.6, 12.5, 12.4, 12.3, 12.2, 12.1, 12, 11.8, 11.6, 11.4]);
+    const lamps = LAMPS.toReversed();
+    const labels = ["F-COMBO", "EXH-CLEAR", "H-CLEAR", "CLEAR", "E-CLEAR", "A-CLEAR", "FAILED", "NO PLAY"];
+    const legend = within(section).getByRole("list", { name: "凡例" });
+    expect(within(legend).getAllByRole("listitem").map((e) => e.textContent)).toEqual(labels);
+
+    const rows = rowsOf(within(section).getByRole("table", { name: "非公式難易度別の割合" }));
+    expect(rows).toHaveLength(expected.length);
+    expected.forEach(({ level, counts }, i) => {
+      const total = counts.reduce((a, b) => a + b);
+      const cleared = counts.slice(0, 5).reduce((a, b) => a + b); // E-CLEAR 以上
+      expect(rows[i]!.querySelector("th")!.textContent).toBe(level.toFixed(1));
+      expect(rows[i]!.querySelector(".level")!.textContent).toBe(`${cleared} / ${total} (${Math.floor((cleared / total) * 100)}%)`);
+      const segments = [...rows[i]!.querySelectorAll<HTMLElement>("[data-segment]")];
+      expect(segments.map((e) => [e.dataset.segment, Number(e.style.flexGrow)])).toEqual(
+        lamps.map((lamp, j) => [lamp, counts[j]]).filter(([, n]) => n !== 0),
+      );
+    });
+    const table = rowsOf(within(section).getByRole("table", { name: "非公式難易度別の件数" }));
+    expect(table.map((r) => [...r.children].map((e) => e.textContent))).toEqual(
+      expected.map(({ level, counts }) => [level.toFixed(1), ...counts.map(String)]),
+    );
   });
 
   it("ランプの背景色は互いに違い、文字色とのコントラスト比は 4.5 以上", () => {

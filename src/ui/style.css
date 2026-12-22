@@ -216,7 +216,7 @@ a:focus-visible {
   padding: 3px 6px;
 }
 
-/* 難易度別の獲得状況 */
+/* 難易度別の獲得状況・ランプ状況 */
 
 /* 獲得済みはクリアランプの色。未獲得は同じ系統の暗い色に斜線を重ねる。
    6 色は、色覚の違いがあっても互いに見分けられることを確かめて選んだ */
@@ -254,7 +254,6 @@ a:focus-visible {
   font-size: 12px;
   gap: 2px 18px;
   grid-auto-flow: column;
-  grid-template-rows: repeat(3, auto);
   justify-content: start;
   list-style: none;
   margin: 0;
@@ -367,6 +366,16 @@ a:focus-visible {
 
 .tooltip b {
   color: var(--text);
+}
+
+/* ランプ 8 種類の列が、ページの最小幅に収まるようにする */
+.chart-list .counts th,
+.chart-list .counts td {
+  padding: 4px;
+}
+
+.chart-list .counts thead th {
+  font-size: 10px;
 }
 
 .chart-list .line {
@@ -560,41 +569,49 @@ a:focus-visible {
   text-align: center;
 }
 
+[data-fill="NO PLAY"],
 .lamp[data-lamp="NO PLAY"] {
   background: #3a4657;
   color: #dbe4f0;
 }
 
+[data-fill="FAILED"],
 .lamp[data-lamp="FAILED"] {
   background: #a32a2a;
   color: #ffffff;
 }
 
+[data-fill="ASSIST CLEAR"],
 .lamp[data-lamp="ASSIST CLEAR"] {
   background: #8a4fc4;
   color: #ffffff;
 }
 
+[data-fill="EASY CLEAR"],
 .lamp[data-lamp="EASY CLEAR"] {
   background: #4fc963;
   color: #0b1220;
 }
 
+[data-fill="CLEAR"],
 .lamp[data-lamp="CLEAR"] {
   background: #2566cc;
   color: #ffffff;
 }
 
+[data-fill="HARD CLEAR"],
 .lamp[data-lamp="HARD CLEAR"] {
   background: #ffffff;
   color: #0b1220;
 }
 
+[data-fill="EX HARD CLEAR"],
 .lamp[data-lamp="EX HARD CLEAR"] {
   background: #ffd91f;
   color: #0b1220;
 }
 
+[data-fill="FULLCOMBO CLEAR"],
 .lamp[data-lamp="FULLCOMBO CLEAR"] {
   background: #4fe3ea;
   color: #0b1220;
