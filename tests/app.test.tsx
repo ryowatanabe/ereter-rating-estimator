@@ -446,6 +446,83 @@ describe("本番の設定", () => {
     expect(within(section).getByRole("table", { name: "課題ランプ" })).toBeTruthy();
   });
 
+  describe("難易度別の獲得状況", () => {
+    const names = { ec: "E-CLEAR", hc: "H-CLEAR", exh: "EXH-CLEAR" };
+    const load = async () => {
+      // INFINITAS にある譜面へ、すべてのランプを順に割り当てる
+      const charts = params.charts.filter((c) => !infinitasCharts.ac_only.some((a) => a.chart_id === c.chart_id));
+      const code = new Map(charts.map((c, i): [number, number] => [c.chart_id, i % 8]));
+      await upload(file(csvFromLamps([...code])));
+      const section = await screen.findByRole("region", { name: "難易度別の獲得状況" });
+      /** 難易度帯 (下限) ごとに [E, H, EXH の獲得済み, E, H, EXH の未獲得] を数える */
+      const expected = (step: number) => {
+        const bands = new Map<number, number[]>();
+        for (const c of charts) {
+          (["ec", "hc", "exh"] as const).forEach((g, i) => {
+            const from = Math.floor(Number(c[g].toFixed(2)) / step + 1e-9) * step;
+            const counts = bands.get(from) ?? [0, 0, 0, 0, 0, 0];
+            counts[code.get(c.chart_id)! >= [3, 5, 6][i]! ? i : i + 3]! += 1;
+            bands.set(from, counts);
+          });
+        }
+        return [...bands].sort((a, b) => a[0] - b[0]);
+      };
+      return { section, expected };
+    };
+    const label = (from: number, step: number) => `${from.toFixed(2)}〜${(from + step - 0.01).toFixed(2)}`;
+
+    it("難易度帯ごとに、割合に応じた幅の積み上げ棒と獲得率を出し、刻みを変えられる", async () => {
+      const { section, expected } = await load();
+      const check = (step: number) => {
+        const rows = rowsOf(within(section).getByRole("table", { name: "難易度別の獲得率" }));
+        expect(rows).toHaveLength(expected(step).length);
+        expected(step).forEach(([from, counts], i) => {
+          const total = counts.reduce((a, b) => a + b);
+          const earned = counts[0]! + counts[1]! + counts[2]!;
+          expect(rows[i]!.querySelector("th")!.textContent).toBe(label(from, step));
+          expect(rows[i]!.querySelector(".level")!.textContent).toBe(`${earned} / ${total} (${Math.floor((earned / total) * 100)}%)`);
+          // 0 件の区分は描かない
+          const segments = [...rows[i]!.querySelectorAll<HTMLElement>("[data-segment]")];
+          const keys = ["earned-ec", "earned-hc", "earned-exh", "unearned-ec", "unearned-hc", "unearned-exh"];
+          expect(segments.map((e) => [e.dataset.segment, Number(e.style.flexGrow)])).toEqual(
+            keys.map((k, j) => [k, counts[j]]).filter(([, n]) => n !== 0),
+          );
+        });
+      };
+      check(1);
+      await userEvent.selectOptions(within(section).getByRole("combobox", { name: "刻み" }), "0.5");
+      check(0.5);
+      await userEvent.selectOptions(within(section).getByRole("combobox", { name: "刻み" }), "1");
+      check(1);
+    });
+
+    it("凡例と、件数の表を出す", async () => {
+      const { section, expected } = await load();
+      const legend = within(section).getByRole("list", { name: "凡例" });
+      expect(within(legend).getAllByRole("listitem").map((e) => e.textContent)).toEqual([
+        ...Object.values(names).map((n) => `獲得済み ${n}`),
+        ...Object.values(names).map((n) => `未獲得 ${n}`),
+      ]);
+      const rows = rowsOf(within(section).getByRole("table", { name: "難易度別の件数" }));
+      expect(rows.map((r) => [...r.children].map((e) => e.textContent))).toEqual(
+        expected(1).map(([from, counts]) => [label(from, 1), ...counts.map(String)]),
+      );
+    });
+
+    it("棒に触れると、その難易度帯の内訳を出し、離れると消す", async () => {
+      const { section, expected } = await load();
+      const bar = rowsOf(within(section).getByRole("table", { name: "難易度別の獲得率" }))[3]!.querySelector(".bar")!;
+      expect(within(section).queryByRole("tooltip")).toBeNull();
+      fireEvent.pointerEnter(bar);
+      const [from, counts] = expected(1)[3]!;
+      const tip = within(section).getByRole("tooltip");
+      expect(tip.textContent).toContain(label(from, 1));
+      expect([...tip.querySelectorAll("b")].map((e) => Number(e.textContent))).toEqual(counts);
+      fireEvent.pointerLeave(bar);
+      expect(within(section).queryByRole("tooltip")).toBeNull();
+    });
+  });
+
   it("ランプの背景色は互いに違い、文字色とのコントラスト比は 4.5 以上", () => {
     const css = readFileSync("src/ui/style.css", "utf8");
     const luminance = (hex: string) => {

@@ -2,13 +2,10 @@ import { useMemo, useState } from "react";
 import type { ChartMatch } from "../core/matching/match";
 import { rankLamps, type RankedLamp } from "../core/ranking/lamps";
 import type { Gauge } from "../core/rating/params";
-import type { Lamp } from "../core/types";
-import { DifficultyBadge, LampBadge } from "./badges";
+import { DifficultyBadge, GAUGE_LAMPS, LampBadge } from "./badges";
 
 const COUNTS = [10, 15, 20, 25, 30];
 const DEFAULT_COUNT = 20;
-
-const GAUGE_LAMPS: Record<Gauge, Lamp> = { ec: "EASY CLEAR", hc: "HARD CLEAR", exh: "EX HARD CLEAR" };
 
 interface Props {
   matches: ChartMatch[];

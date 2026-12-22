@@ -2,6 +2,7 @@ import { useState, type DragEvent } from "react";
 import { CsvError } from "../core/csv/parse";
 import { evaluateCsv, type Evaluation } from "../core/evaluate";
 import { Breakdown } from "./Breakdown";
+import { Distribution } from "./Distribution";
 import { Highlights } from "./Highlights";
 import { Result } from "./Result";
 import type { MatchSettings } from "../core/matching/match";
@@ -90,6 +91,7 @@ export function App({ settings = defaultSettings }: { settings?: MatchSettings }
           (state.evaluation.estimate ? (
             <>
               <Result estimate={state.evaluation.estimate} fileName={state.fileName} params={params} />
+              <Distribution matches={state.evaluation.matches} threshold={params.features.gauge_threshold} />
               <Highlights matches={state.evaluation.matches} threshold={params.features.gauge_threshold} />
             </>
           ) : (
