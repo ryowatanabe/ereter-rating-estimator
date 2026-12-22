@@ -98,7 +98,7 @@ export function App({ settings = defaultSettings }: { settings?: MatchSettings }
                 clearThreshold={params.features.gauge_threshold.ec}
                 unofficialLevels={unofficialLevels}
               />
-              <Highlights matches={state.evaluation.matches} estimate={state.evaluation.estimate} params={params} />
+              <Highlights matches={state.evaluation.matches} threshold={params.features.gauge_threshold} />
             </>
           ) : (
             <p role="alert" className="error">

@@ -206,20 +206,6 @@ a:focus-visible {
   padding: 3px 6px;
 }
 
-ul.note {
-  margin: 0 0 14px;
-  padding-left: 1.25rem;
-}
-
-.probability .reference {
-  border: 1px solid #52657d;
-  border-radius: 4px;
-  color: var(--muted);
-  font-size: 10px;
-  margin-right: 6px;
-  padding: 1px 4px;
-}
-
 /* 難易度別の獲得状況・ランプ状況 */
 
 /* 獲得済みはクリアランプの色。未獲得は同じ系統の暗い色に斜線を重ねる。
