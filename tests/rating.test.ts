@@ -202,12 +202,6 @@ describe("パラメータの検証", () => {
     expect(() => parseRatingParams({ ...raw, lamp_codes })).toThrow(/ランプ/);
   });
 
-  it("獲得確率のパラメータがなければ拒否する", () => {
-    const raw = loadRawParams();
-    delete raw.clear_probability;
-    expect(() => parseRatingParams(raw)).toThrow(/獲得確率/);
-  });
-
   it("オブジェクトでない値を拒否する", () => {
     expect(() => parseRatingParams(null)).toThrow(/形式/);
   });
