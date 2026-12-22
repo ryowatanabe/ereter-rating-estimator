@@ -32,7 +32,8 @@ interface Props {
 export function Distribution({ matches, threshold }: Props) {
   const [step, setStep] = useState(STEPS[0]!);
   const [active, setActive] = useState<number | null>(null);
-  const bands = useMemo(() => countByLevel(matches, threshold, step), [matches, threshold, step]);
+  // 難易度の高い帯を上に置く
+  const bands = useMemo(() => countByLevel(matches, threshold, step).toReversed(), [matches, threshold, step]);
 
   return (
     <section aria-label="難易度別の獲得状況" className="panel">

@@ -465,7 +465,7 @@ describe("本番の設定", () => {
             bands.set(from, counts);
           });
         }
-        return [...bands].sort((a, b) => a[0] - b[0]);
+        return [...bands].sort((a, b) => b[0] - a[0]); // 難易度の高い帯が上
       };
       return { section, expected };
     };
