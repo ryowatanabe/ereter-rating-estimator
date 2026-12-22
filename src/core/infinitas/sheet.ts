@@ -1,3 +1,4 @@
+import { parseCsv } from "../csv/rfc4180";
 import { createTitleFinder } from "../matching/titles";
 import type { RatingChart } from "../rating/params";
 import { DIFFICULTIES, type Difficulty } from "../types";
@@ -89,34 +90,4 @@ export function buildInfinitasCharts(
     }
   }
   return { acOnly: acOnly.sort((a, b) => a.chart_id - b.chart_id), infinitasOnly, warnings };
-}
-
-/** RFC 4180 の CSV を読む (引用符で囲まれた項目の中のカンマ・改行・"" に対応) */
-function parseCsv(text: string): string[][] {
-  const rows: string[][] = [];
-  let row: string[] = [];
-  let cell = "";
-  let quoted = false;
-  for (let i = 0; i < text.length; i++) {
-    const ch = text[i]!;
-    if (quoted) {
-      if (ch !== '"') cell += ch;
-      else if (text[i + 1] === '"') {
-        cell += '"';
-        i++;
-      } else quoted = false;
-    } else if (ch === '"') quoted = true;
-    else if (ch === ",") {
-      row.push(cell);
-      cell = "";
-    } else if (ch === "\n" || ch === "\r") {
-      if (ch === "\r" && text[i + 1] === "\n") i++;
-      row.push(cell);
-      rows.push(row);
-      row = [];
-      cell = "";
-    } else cell += ch;
-  }
-  if (cell !== "" || row.length > 0) rows.push([...row, cell]);
-  return rows;
 }

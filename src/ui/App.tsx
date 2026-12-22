@@ -4,7 +4,7 @@ import { evaluateCsv, type Evaluation } from "../core/evaluate";
 import { Breakdown } from "./Breakdown";
 import { Result } from "./Result";
 import type { MatchSettings } from "../core/matching/match";
-import { matchSettings as defaultSettings, params } from "./settings";
+import { matchSettings as defaultSettings, params, unofficialLevels } from "./settings";
 
 type State =
   | { kind: "idle" }
@@ -25,6 +25,9 @@ async function load(file: File, settings: MatchSettings): Promise<State> {
   }
 }
 
+/** YYYYMMDD を「2026年12月」の形にする */
+const formatMonth = (snapshot: string) => `${snapshot.slice(0, 4)}年${Number(snapshot.slice(4, 6))}月`;
+
 /** settings は別名表と除外の設定。テストで差し替えるためだけに受け取る */
 export function App({ settings = defaultSettings }: { settings?: MatchSettings }) {
   const [state, setState] = useState<State>({ kind: "idle" });
@@ -39,8 +42,6 @@ export function App({ settings = defaultSettings }: { settings?: MatchSettings }
     void open(e.dataTransfer.files[0]);
   };
 
-  const snapshot = params.data_snapshot;
-  const dataMonth = `${snapshot.slice(0, 4)}年${Number(snapshot.slice(4, 6))}月`;
 
   return (
     <>
@@ -92,14 +93,24 @@ export function App({ settings = defaultSettings }: { settings?: MatchSettings }
               {NO_CHARTS_MESSAGE}
             </p>
           ))}
-        {state.kind === "done" && <Breakdown matches={state.evaluation.matches} infinitasOnly={state.evaluation.infinitasOnly} />}
+        {state.kind === "done" && (
+          <Breakdown
+            matches={state.evaluation.matches}
+            infinitasOnly={state.evaluation.infinitasOnly}
+            unofficialLevels={unofficialLevels}
+          />
+        )}
       </main>
 
       <footer className="shell">
         <ul>
           <li>
-            推定には <a href="https://ereter.net/">ereter.net</a> の公開データ({dataMonth}時点)を使っています。
+            推定には <a href="https://ereter.net/">ereter.net</a> の公開データ({formatMonth(params.data_snapshot)}時点)を使っています。
             それより新しい曲は計算に含まれません。
+          </li>
+          <li>
+            一覧の非公式難易度は <a href={unofficialLevels.source}>beatmania IIDX DP 非公式難易度表 (SNJ@KMZS)</a>{" "}
+            のデータ({formatMonth(unofficialLevels.snapshot)}時点)です。推定には使っていません。
           </li>
           <li>ereter.net の公式ツールではありません。計算式を再現したものではなく、統計的な推定です。</li>
           <li>INFINITAS の実際の収録曲での精度は、まだ検証していません。</li>

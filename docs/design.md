@@ -47,13 +47,17 @@ data/
   exclusions.json        計算から除外する譜面
   infinitas_charts.json  AC 専用・INFINITAS 専用の譜面(スプレッドシートから生成)
   sheet_aliases.json     スプレッドシートの曲名の別名表
+  unofficial_levels.json   非公式難易度(スクレイパーの CSV から生成)
+  unofficial_aliases.json  非公式難易度表の曲名の別名表
 scripts/
   generate-infinitas-charts.mjs  infinitas_charts.json を作る
+  generate-unofficial-levels.mjs  unofficial_levels.json を作る
 src/
   core/                  React にも DOM にも依存しない純粋な TypeScript
     csv/                 形式の判別、読み込み
     infinitas/           スプレッドシートの読み込み、AC 専用・INFINITAS 専用の判定
     matching/            曲名の対応付け、除外
+    unofficial/          非公式難易度表の読み込み、対応付け
     rating/              特徴量、モデル予測、出力ルール
   ui/                    React の画面
 tests/
@@ -244,6 +248,18 @@ HANDOFF 5.1 は「レベル 12 の行だけを使う」としているが、INFI
 - 初期データは `ac_only` 158 譜面、`infinitas_only` 72 譜面(シートは 2,992 譜面、うち ☆12 は 677)。
 - `ac_only` は `exclusions.json` と同じく `charts` との一致をテストで確認し、除外との重複も禁止する。`infinitas_only` は `charts` にないことを確認する。
 
+**`unofficial_levels.json`** — [非公式難易度表](https://zasa.sakura.ne.jp/dp/rank.php)(SNJ@KMZS)の値。一覧の表示にだけ使い、推定には使わない。
+
+- `npm run generate:unofficial-levels` で作る。[スクレイパー](https://github.com/ryowatanabe/iidx-dp-unofficial-difficulty-scraper)の main にある `unofficial_difficulty.csv` を取得する。先にスクレイパーのデータを更新しておく。
+- 値は非公式難易度表を正とする。ereter.net にも非公式難易度が載っているが、AC から削除された曲がなく、新曲の反映も遅れるため、値には使わない。
+- 曲名は、譜面種別ごとに 5.2 と同じ照合(別名 → 完全一致 → 正規化一致)で対応付ける。非公式難易度表では、譜面が変わった曲の旧譜面などに版名が付くため、同じ曲でも譜面種別によって曲名が違う(`State Of The Art` の ANOTHER は `State Of The Art (SINO)`、LEGGENDARIA は `State Of The Art`)。
+  - `charts` の譜面は、非公式難易度表の公式レベルが ☆12 の譜面にだけ対応付ける。INFINITAS 専用の譜面は ☆12 を優先し、なければほかのレベルの譜面を使って警告する(`CALDERA` ANOTHER は AC では ☆11)。
+  - 同じ曲名・譜面種別の譜面が 2 つ以上あれば、どれも使わずに警告する。
+- `unofficial_aliases.json`(`charts` か `infinitas_only` の曲名 → 非公式難易度表の曲名)には、照合できない 33 曲を登録している。
+- 検算として、同じ `chart_id` で ereter.net に載っている非公式難易度と比べ、違えば警告する。別名の登録間違いのほか、ereter.net への反映の遅れでも出る。
+- 見つからない譜面は一覧で表示する。INFINITAS 専用には、AC に譜面がないため載っていないものが多い。
+- 初期データ(2026-12-09 時点)は `charts` の 763 譜面すべてと、INFINITAS 専用の 72 譜面中 19 譜面。警告は `Gimme a Big Beat(青龍 Remix)`(12.2、ereter.net では 12.1)と `CALDERA` の 2 件。
+
 パラメータの更新で `charts` から消えた曲が設定に残っていないかも、テストで確認する。
 
 ### 5.4 対応付けの結果
@@ -284,8 +300,8 @@ HANDOFF 5.2〜5.4 のとおりに実装する。特に注意する点:
 1. **入力**: ファイル選択とドラッグ&ドロップ。CSV を外部に送信しないことを明記する。
 2. **推定結果**: レーティング(小数 2 桁)と誤差の目安(`±0.15 程度(9 割の人がこの範囲)`。`abs_error_p90` を使う)。below_range のときは「0.5 以下」とし、± は表示しない。
 3. **注意書き**: 該当するものだけ表示する。文言は HANDOFF 6 に従う(below_range / above_range / few_charts)。
-4. **譜面の内訳**: 5.4 の分類ごとの数(除外は 1 譜面以上あるときだけ)と INFINITAS 専用の ☆12 の数、「計算に使用した譜面」(CSV のランプ付き)「未プレイ」「INFINITAS 専用の ☆12」(CSV のランプ付き)「AC 専用」「除外」の一覧(折りたたみ)。INFINITAS 専用以外には ereter の難易度(EC / HC / EXH、小数 2 桁)を出す。見出しを押すと、難易度・曲名・クリアランプで並べ替える(もう一度押すと逆順。値が同じなら曲名順)。最初は EC の昇順、難易度のない一覧は曲名順。
-5. **データについて**: データの時点(`data_snapshot`)、出典(ereter.net)、ereter.net の公式ツールではないこと、INFINITAS の実際の収録曲での精度は未検証であること。
+4. **譜面の内訳**: 5.4 の分類ごとの数(除外は 1 譜面以上あるときだけ)と INFINITAS 専用の ☆12 の数、「計算に使用した譜面」(CSV のランプ付き)「未プレイ」「INFINITAS 専用の ☆12」(CSV のランプ付き)「AC 専用」「除外」の一覧(折りたたみ)。すべての一覧に非公式難易度(小数 1 桁。ない譜面は「—」)を、INFINITAS 専用以外には ereter の難易度(EC / HC / EXH、小数 2 桁)も出す。見出しを押すと、難易度・曲名・クリアランプで並べ替える(もう一度押すと逆順。値が同じなら曲名順、値のない譜面は常に最後)。最初は EC の昇順、INFINITAS 専用は曲名順。
+5. **データについて**: データの時点(`data_snapshot`)、出典(ereter.net と非公式難易度表)、ereter.net の公式ツールではないこと、INFINITAS の実際の収録曲での精度は未検証であること。
 
 エラーは、原因と次にすることを日本語で示す。
 
@@ -327,5 +343,6 @@ CI(GitHub Actions)では、型検査・lint・テスト・ビルドを行い、`
 ## 11. 残っている課題
 
 - INFINITAS の収録曲の追加・削除への追従。スプレッドシートの更新後に `npm run generate:infinitas-charts` で作り直す
+- 非公式難易度の更新への追従。スクレイパーのデータの更新後と、`rating_params.json`・`infinitas_charts.json` の更新後に `npm run generate:unofficial-levels` で作り直す
 - 未プレイの曲の表記ゆれ。CSV にはプレイ済みの曲しか載らないため、見つかりしだい別名表に追加する
 - INFINITAS の実際の収録曲での精度の検証(分析リポジトリ側の作業)
