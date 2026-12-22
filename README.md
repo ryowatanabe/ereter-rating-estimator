@@ -47,6 +47,14 @@ npm run build      # 型検査とビルド
 
   シートの曲名が `charts` や INFINITAS の CSV と違うときは、`data/sheet_aliases.json` に追加します。警告と差分を確認してからコミットしてください。
 
+- `data/unofficial_levels.json`: 一覧に表示する非公式難易度です。[スクレイパー](https://github.com/ryowatanabe/iidx-dp-unofficial-difficulty-scraper)のデータを更新して main に反映した後、次のコマンドで作り直します。`rating_params.json` や `infinitas_charts.json` を更新したときも実行してください。
+
+  ```sh
+  npm run generate:unofficial-levels
+  ```
+
+  非公式難易度表の曲名の表記が違うときは、`data/unofficial_aliases.json` に追加します。「見つからない譜面」と警告、差分を確認してからコミットしてください。
+
 設定の誤りは `npm test` で検出します。
 
 ### 推定パラメータの更新
@@ -56,4 +64,4 @@ npm run build      # 型検査とビルド
 ## ライセンス
 
 コードは [MIT ライセンス](LICENSE)です。
-`data/rating_params.json` と `data/test_vectors.json` は対象外です。`rating_params.json` は [ereter.net](https://ereter.net/) の公開データから作成しています。
+`data/rating_params.json`、`data/test_vectors.json`、`data/unofficial_levels.json` は対象外です。`rating_params.json` は [ereter.net](https://ereter.net/) の公開データから、`unofficial_levels.json` は [beatmania IIDX DP 非公式難易度表](https://zasa.sakura.ne.jp/dp/rank.php)(SNJ@KMZS)から作成しています。

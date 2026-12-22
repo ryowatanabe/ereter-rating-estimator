@@ -1,0 +1,4682 @@
+{
+  "source": "https://zasa.sakura.ne.jp/dp/rank.php",
+  "source_commit": "https://github.com/ryowatanabe/iidx-dp-unofficial-difficulty-scraper/commit/66d9a245568e31af5165b5b7e45e43e8be69537e",
+  "data_snapshot": "20261209",
+  "charts": [
+    {
+      "chart_id": 1515,
+      "title": "Kailua",
+      "difficulty": "ANOTHER",
+      "level": 11.6
+    },
+    {
+      "chart_id": 3518,
+      "title": "op.31 叙情",
+      "difficulty": "ANOTHER",
+      "level": 11.6
+    },
+    {
+      "chart_id": 5827,
+      "title": "The Onlyonez",
+      "difficulty": "ANOTHER",
+      "level": 11.6
+    },
+    {
+      "chart_id": 3848,
+      "title": "Afterimage d'automne",
+      "difficulty": "ANOTHER",
+      "level": 11.8
+    },
+    {
+      "chart_id": 2109,
+      "title": "BRAINSTORM",
+      "difficulty": "ANOTHER",
+      "level": 11.8
+    },
+    {
+      "chart_id": 906,
+      "title": "Candy Galy",
+      "difficulty": "ANOTHER",
+      "level": 11.8
+    },
+    {
+      "chart_id": 210,
+      "title": "Colors (radio edit)",
+      "difficulty": "ANOTHER",
+      "level": 11.8
+    },
+    {
+      "chart_id": 5885,
+      "title": "CUE CUE RESCUE",
+      "difficulty": "LEGGENDARIA",
+      "level": 11.8
+    },
+    {
+      "chart_id": 610,
+      "title": "FAKE TIME",
+      "difficulty": "HYPER",
+      "level": 11.8
+    },
+    {
+      "chart_id": 921,
+      "title": "Fascination MAXX",
+      "difficulty": "ANOTHER",
+      "level": 11.8
+    },
+    {
+      "chart_id": 4852,
+      "title": "Fire Beat",
+      "difficulty": "ANOTHER",
+      "level": 11.8
+    },
+    {
+      "chart_id": 1195,
+      "title": "Go Beyond!!",
+      "difficulty": "ANOTHER",
+      "level": 11.8
+    },
+    {
+      "chart_id": 1914,
+      "title": "Liberation",
+      "difficulty": "ANOTHER",
+      "level": 11.8
+    },
+    {
+      "chart_id": 840,
+      "title": "MINT",
+      "difficulty": "ANOTHER",
+      "level": 11.8
+    },
+    {
+      "chart_id": 2735,
+      "title": "NINJA IS DEAD IIDX ver.",
+      "difficulty": "ANOTHER",
+      "level": 11.8
+    },
+    {
+      "chart_id": 1085,
+      "title": "oratio",
+      "difficulty": "ANOTHER",
+      "level": 11.8
+    },
+    {
+      "chart_id": 4481,
+      "title": "Parvati",
+      "difficulty": "ANOTHER",
+      "level": 11.8
+    },
+    {
+      "chart_id": 3935,
+      "title": "Primitive Vibes",
+      "difficulty": "ANOTHER",
+      "level": 11.8
+    },
+    {
+      "chart_id": 3362,
+      "title": "RED ZONE",
+      "difficulty": "LEGGENDARIA",
+      "level": 11.8
+    },
+    {
+      "chart_id": 1399,
+      "title": "Red. by Full Metal Jacket",
+      "difficulty": "ANOTHER",
+      "level": 11.8
+    },
+    {
+      "chart_id": 1962,
+      "title": "rumrum triplets",
+      "difficulty": "ANOTHER",
+      "level": 11.8
+    },
+    {
+      "chart_id": 288,
+      "title": "Spica",
+      "difficulty": "ANOTHER",
+      "level": 11.8
+    },
+    {
+      "chart_id": 5476,
+      "title": "Sword of Vengeance",
+      "difficulty": "ANOTHER",
+      "level": 11.8
+    },
+    {
+      "chart_id": 5397,
+      "title": "《PL|RAYER》",
+      "difficulty": "ANOTHER",
+      "level": 11.8
+    },
+    {
+      "chart_id": 3131,
+      "title": "九尾狐夜行",
+      "difficulty": "ANOTHER",
+      "level": 11.8
+    },
+    {
+      "chart_id": 2567,
+      "title": "夏色DIARY - L.E.D.-G STYLE MIX -",
+      "difficulty": "ANOTHER",
+      "level": 11.8
+    },
+    {
+      "chart_id": 5752,
+      "title": "灼熱 Lost Summer Dayz",
+      "difficulty": "ANOTHER",
+      "level": 11.8
+    },
+    {
+      "chart_id": 2855,
+      "title": "紫陽花 -AZISAI-",
+      "difficulty": "ANOTHER",
+      "level": 11.8
+    },
+    {
+      "chart_id": 5200,
+      "title": "#CMFLG",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 2617,
+      "title": "199024club -Re:BounceKiller-",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 1156,
+      "title": "3y3s",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 5580,
+      "title": "ACT0",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 1022,
+      "title": "Anisakis -somatic mutation type\"Forza\"-",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 3493,
+      "title": "Antigravity",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 2635,
+      "title": "Battle Train -IIDX Edition-",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 1475,
+      "title": "Broken",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 3716,
+      "title": "Carry Me Away",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 5595,
+      "title": "CODE:2",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 805,
+      "title": "Concertino in Blue",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 3463,
+      "title": "Eine Haube ～聖地の果てにあるもの～",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 2140,
+      "title": "Elektrick U-Phoria",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 3368,
+      "title": "encounter",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 61,
+      "title": "era (nostalmix)",
+      "difficulty": "HYPER",
+      "level": 12
+    },
+    {
+      "chart_id": 1348,
+      "title": "Evans",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 823,
+      "title": "Ganymede",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 524,
+      "title": "GHOST REVIVAL",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 2972,
+      "title": "HADES",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 5674,
+      "title": "Here We Go Now",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 2705,
+      "title": "Highcharge Divolt",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 1920,
+      "title": "Little Star",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 352,
+      "title": "murmur twins",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 3393,
+      "title": "Persephone",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 6046,
+      "title": "RALLY '25",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 3399,
+      "title": "Raspberry Railgun",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 3020,
+      "title": "Rave Cannon",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 235,
+      "title": "route 80s",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 4411,
+      "title": "Rubrum Piano",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 736,
+      "title": "SCREAM SQUAD",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 1566,
+      "title": "Session 9 -Chronicles-",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 5418,
+      "title": "Sirius",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 972,
+      "title": "smile",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 975,
+      "title": "snow storm",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 1572,
+      "title": "SPECIAL SUMMER CAMPAIGN!",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 291,
+      "title": "stoic",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 240,
+      "title": "Summer Vacation(CU mix)",
+      "difficulty": "HYPER",
+      "level": 12
+    },
+    {
+      "chart_id": 2516,
+      "title": "The Least 100sec",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 3092,
+      "title": "TOGAKUSHI",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 1127,
+      "title": "TROOPERS",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 2528,
+      "title": "We're so Happy (P*Light Remix) IIDX ver.",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 1794,
+      "title": "yellow head joe",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 2534,
+      "title": "ZZ",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 6387,
+      "title": "かわいいだけじゃだめですか？",
+      "difficulty": "LEGGENDARIA",
+      "level": 12
+    },
+    {
+      "chart_id": 5734,
+      "title": "スパークリング☆彡ハイパーチューン！！",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 2052,
+      "title": "トリカゴノ鳳凰",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 4450,
+      "title": "バッド・スイーツ、バッド・ドリーム",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 1264,
+      "title": "ミッドナイト堕天使",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 3158,
+      "title": "凛として咲く花の如く",
+      "difficulty": "LEGGENDARIA",
+      "level": 12
+    },
+    {
+      "chart_id": 2077,
+      "title": "即席！脳直★ミュージックシステム",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 1809,
+      "title": "子供の落書き帳",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 1830,
+      "title": "恋する☆宇宙戦争っ！！",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 5553,
+      "title": "残像ニ繋ガレタ追憶ノHIDEAWAY",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 3992,
+      "title": "深淵に捧ぐレクイエム",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 3125,
+      "title": "火影",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 3174,
+      "title": "童話回廊",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 4893,
+      "title": "雪上断火",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 5403,
+      "title": "電光",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "chart_id": 481,
+      "title": "1st Samurai",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 4025,
+      "title": "AKASHIC BREAK",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 3213,
+      "title": "Arca",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 5255,
+      "title": "ATHER",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.1
+    },
+    {
+      "chart_id": 2918,
+      "title": "BabeL ～Grand Story～",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 1028,
+      "title": "Be OK",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 4225,
+      "title": "BIGソムタム",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 591,
+      "title": "BLOCKS",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 5981,
+      "title": "BRAVE OUT",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.1
+    },
+    {
+      "chart_id": 2644,
+      "title": "chaos eater -IIDX edition-",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 6426,
+      "title": "Citroforte",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 2121,
+      "title": "Close the World feat.a☆ru",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 5272,
+      "title": "Dahlia",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 4423,
+      "title": "Dawn Saga",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 6432,
+      "title": "Deathstalker",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 1045,
+      "title": "Do it!! Do it!!",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 1333,
+      "title": "DOMINION",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 3673,
+      "title": "Drastic Dramatic",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 62,
+      "title": "era (nostalmix)",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 114,
+      "title": "era (step mix)",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 1680,
+      "title": "fffff",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 1881,
+      "title": "FLOWER",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 2963,
+      "title": "FUZIN RIZIN",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 1357,
+      "title": "GALGALIM",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 3820,
+      "title": "GENE",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 618,
+      "title": "gigadelic",
+      "difficulty": "HYPER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 4868,
+      "title": "GIGANT",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.1
+    },
+    {
+      "chart_id": 6342,
+      "title": "Gimme a Big Beat(青龍 Remix)",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 1360,
+      "title": "GOLDEN CROSS",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 2408,
+      "title": "Gravigazer",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 6450,
+      "title": "History of dj TAKA - single style collection -",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 1698,
+      "title": "Infinite cave",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 941,
+      "title": "INORI",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 3439,
+      "title": "Invitation from Mr.C",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 5305,
+      "title": "JUSTICE/GUILTY feat. Nana Takahashi & 709sec.",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 944,
+      "title": "KAMAITACHI",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 430,
+      "title": "lower world",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 3734,
+      "title": "Macho Monky",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 6031,
+      "title": "Makin' It",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 4929,
+      "title": "Meissa",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 5803,
+      "title": "Mid-Corner (Magic Maker)",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 6358,
+      "title": "Mighty Beat Monsterz",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 3712,
+      "title": "New Castle Legions",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 3823,
+      "title": "Night! Night! Night!",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 5088,
+      "title": "ONE AND ONLY",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 4707,
+      "title": "One for All",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 3767,
+      "title": "ONIGOROSHI",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 5190,
+      "title": "OTOKOZAKA",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 6468,
+      "title": "OTOROSHI",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 3402,
+      "title": "Papilio ulysses",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 4077,
+      "title": "POODLE",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.1
+    },
+    {
+      "chart_id": 5985,
+      "title": "Punch Love 仮面",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.1
+    },
+    {
+      "chart_id": 163,
+      "title": "QQQ",
+      "difficulty": "HYPER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 2241,
+      "title": "rainbow guitar weeps",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 4055,
+      "title": "Rave Patroller",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 2468,
+      "title": "Rave*it!! Rave*it!!",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 1557,
+      "title": "SABER WING",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 1563,
+      "title": "sakura storm",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 968,
+      "title": "Sense 2007",
+      "difficulty": "HYPER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 5934,
+      "title": "SISYPHUS",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 140,
+      "title": "starmine",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 3077,
+      "title": "Summerlights(IIDX Edition)",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 3953,
+      "title": "T-REX vs Velociraptor (In the Far east euphoria)",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 1584,
+      "title": "THE BLACK KNIGHT",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 2010,
+      "title": "True Blue",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 2272,
+      "title": "Unicorn tail",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 4312,
+      "title": "Vitrum",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 2031,
+      "title": "ΕΛΠΙΣ",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 2040,
+      "title": "カジノファイヤーことみちゃん",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 4556,
+      "title": "スーパー戦湯ババンバーン",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 1142,
+      "title": "ミラージュ・レジデンス",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 1635,
+      "title": "旅人リラン",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 381,
+      "title": "桜",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 3835,
+      "title": "泰東ノ翠霞",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 2071,
+      "title": "狂イ咲ケ焔ノ華",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 4746,
+      "title": "禊",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 887,
+      "title": "華蝶風雪",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 302,
+      "title": "革命",
+      "difficulty": "HYPER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 1623,
+      "title": "黒髪乱れし修羅となりて",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 2531,
+      "title": "Ｘ↑Ｘ↓",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "chart_id": 3484,
+      "title": "255",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 5882,
+      "title": "A MINSTREL ～ ver. short-scape ～",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.2
+    },
+    {
+      "chart_id": 2090,
+      "title": "Adularia",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 5206,
+      "title": "Always We Trust In You",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 1653,
+      "title": "BLACK.by X-Cross Fade",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 5381,
+      "title": "BLUE DRAGON(雷龍RemixIIDX)",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.2
+    },
+    {
+      "chart_id": 5632,
+      "title": "Bring The Fire",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 2376,
+      "title": "cinder",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 1183,
+      "title": "Colorful Cookie",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 808,
+      "title": "CONTRACT",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 1866,
+      "title": "DAY DREAM",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 2660,
+      "title": "Devil's Gear",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 5124,
+      "title": "dica dica",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 6016,
+      "title": "Disco Killer Music Lover",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 4108,
+      "title": "Double Dribble",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 108,
+      "title": "DXY!",
+      "difficulty": "HYPER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 1345,
+      "title": "eRAseRmOToRpHAntOM",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 3731,
+      "title": "EVANESCENT",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 611,
+      "title": "FAKE TIME",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 2156,
+      "title": "Feel The Beat",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.2
+    },
+    {
+      "chart_id": 4140,
+      "title": "Friction[!]Function",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 5287,
+      "title": "GAME ON",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 4460,
+      "title": "Ganymede",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.2
+    },
+    {
+      "chart_id": 696,
+      "title": "garden",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 5293,
+      "title": "Ghost Pulse",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 3653,
+      "title": "GIGA THRASH",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 619,
+      "title": "gigadelic",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 6444,
+      "title": "gigadelic (WILD STYLE)",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 4597,
+      "title": "GiGaGaHell",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 5145,
+      "title": "glacia",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 3713,
+      "title": "GRID KNIGHT",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.2
+    },
+    {
+      "chart_id": 5060,
+      "title": "Hat Surprise (Season 2)",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 1893,
+      "title": "Hollywood Galaxy",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 2168,
+      "title": "I will be back -オレは帰ってきた-",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 533,
+      "title": "Innocent Walls",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 2180,
+      "title": "INSOMNIA",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 1911,
+      "title": "JOMANDA",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 5511,
+      "title": "KING",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.2
+    },
+    {
+      "chart_id": 6177,
+      "title": "King of Tribe",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 3425,
+      "title": "Kung-fu Empire",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.2
+    },
+    {
+      "chart_id": 3563,
+      "title": "L.F.O",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 536,
+      "title": "Love Is Eternity",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 5218,
+      "title": "MAX 360",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 4205,
+      "title": "Megalara Garuda",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 2732,
+      "title": "Nightmare before oversleep",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 1722,
+      "title": "NNRT",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 547,
+      "title": "No.13",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 4000,
+      "title": "one or eight",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.2
+    },
+    {
+      "chart_id": 5045,
+      "title": "Peaktime Booster",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 6199,
+      "title": "Plazma",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.2
+    },
+    {
+      "chart_id": 2235,
+      "title": "PUNISHER",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 2253,
+      "title": "RIZING YOU UP",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 3658,
+      "title": "RUGGED ASH",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.2
+    },
+    {
+      "chart_id": 5707,
+      "title": "Satellite Burst",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 5760,
+      "title": "Scripted Connection⇒ H mix",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.2
+    },
+    {
+      "chart_id": 969,
+      "title": "Sense 2007",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 5815,
+      "title": "Seven Times Four",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 2492,
+      "title": "Shooting Fireball",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 4841,
+      "title": "Smalt #28598F",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 1761,
+      "title": "Snake Stick",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 2498,
+      "title": "Sounds Of Summer",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 2501,
+      "title": "SpaceLand☆TOYBOX",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 5091,
+      "title": "Super Freak",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 3080,
+      "title": "Super Rush",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 143,
+      "title": "SWEET LAB",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 1986,
+      "title": "SYNC-ANTHEM",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 5824,
+      "title": "T.R.O.L.L.",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 3303,
+      "title": "The Chase",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 4564,
+      "title": "the trigger of innocence",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.2
+    },
+    {
+      "chart_id": 6373,
+      "title": "THUNDERSTRIKE",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 6224,
+      "title": "Time To Empress",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.2
+    },
+    {
+      "chart_id": 984,
+      "title": "TRANOID",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 3860,
+      "title": "Trill auf G",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 861,
+      "title": "tripping contact(teranoid&MC Natsack Remix)",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 3962,
+      "title": "TRIUMPH",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 5716,
+      "title": "u gotta beat",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 4870,
+      "title": "Umbral",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.2
+    },
+    {
+      "chart_id": 3813,
+      "title": "Wanna Party?",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.2
+    },
+    {
+      "chart_id": 1788,
+      "title": "WONDER WALKER",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 3312,
+      "title": "Xperanza",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 4562,
+      "title": "Ypsilon",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.2
+    },
+    {
+      "chart_id": 2900,
+      "title": "〆",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 5988,
+      "title": "グッバイ宣言",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.2
+    },
+    {
+      "chart_id": 5031,
+      "title": "ハイテックトキオ",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.2
+    },
+    {
+      "chart_id": 5589,
+      "title": "今宵、ロマンス横丁。",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 3143,
+      "title": "刃図羅",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 6534,
+      "title": "月下散刄",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 5424,
+      "title": "灼熱Beach Side Bunny (かめりあ's \"Summertime D'n'B\" Remix)",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 5991,
+      "title": "神っぽいな",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.2
+    },
+    {
+      "chart_id": 5169,
+      "title": "神のシナリオ",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 5421,
+      "title": "終焔のClaudia",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 2309,
+      "title": "轟け！恋のビーンボール！！",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 2061,
+      "title": "音楽",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 2570,
+      "title": "鬼天",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "chart_id": 5773,
+      "title": "1116",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 5203,
+      "title": "24h Endurance Race",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 576,
+      "title": "AA",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 3195,
+      "title": "AA -rebuild-",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 4722,
+      "title": "Aftermath",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 4734,
+      "title": "ALTERNATOR",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 3342,
+      "title": "Amazing Mirage",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.3
+    },
+    {
+      "chart_id": 3515,
+      "title": "ANCHOR",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 2096,
+      "title": "Ancient Scapes",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 4570,
+      "title": "Angel's Ladder",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 6315,
+      "title": "Any％",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 2626,
+      "title": "AO-1",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 5898,
+      "title": "Aqvion",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 4346,
+      "title": "Arabian Rave Night",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.3
+    },
+    {
+      "chart_id": 4402,
+      "title": "ASIAN VIRTUAL REALITIES (MELTING TOGETHER IN DAZZLING DARKNESS)",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 4902,
+      "title": "B.O.D.Y.",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 3812,
+      "title": "B4U(BEMANI FOR YOU MIX)",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.3
+    },
+    {
+      "chart_id": 2344,
+      "title": "Beat Radiance",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.3
+    },
+    {
+      "chart_id": 5154,
+      "title": "BIGWAVERS",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 6138,
+      "title": "BitRacer",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 5544,
+      "title": "BLAZING_LAZER",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 2638,
+      "title": "Blue Spring Express",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 2356,
+      "title": "Broken Sword",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 5125,
+      "title": "Burning Flame",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.3
+    },
+    {
+      "chart_id": 5886,
+      "title": "Caldwell 99",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.3
+    },
+    {
+      "chart_id": 6417,
+      "title": "Calvados Queen",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.3
+    },
+    {
+      "chart_id": 3664,
+      "title": "Catch Our Fire!",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 2942,
+      "title": "Caterpillar",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 5641,
+      "title": "COSMIC V3LOCITY",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 5604,
+      "title": "Cult Invitation",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 1481,
+      "title": "Dances with Snow Fairies",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 4187,
+      "title": "Dans la nuit de l'eternite",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 2131,
+      "title": "DARK LEGACY",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 3240,
+      "title": "DEADHEAT",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 2386,
+      "title": "Despair of ELFERIA",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 1869,
+      "title": "Devilz Staircase",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 5791,
+      "title": "DIVINE JUDGEMENT",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 4582,
+      "title": "Don't believe the hype",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 2951,
+      "title": "DORNWALD ～Junge～",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 6307,
+      "title": "Dusk Endir",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 4237,
+      "title": "Empire of Fury",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 5662,
+      "title": "EX-MASSIVE FIGHTER",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 1351,
+      "title": "EXUSIA",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 5907,
+      "title": "EYE OF THE HEAVEN",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 1674,
+      "title": "F",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 4591,
+      "title": "Fegrix",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 5284,
+      "title": "frequent",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 6022,
+      "title": "From Human Blood",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 224,
+      "title": "G2",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 1354,
+      "title": "G59",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 1887,
+      "title": "GAIA",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 615,
+      "title": "GENOCIDE",
+      "difficulty": "HYPER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 3842,
+      "title": "GO OVER WITH GLARE -ROOTAGE 26-",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 2699,
+      "title": "Godspeed",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 5614,
+      "title": "GUILTY",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.3
+    },
+    {
+      "chart_id": 1689,
+      "title": "HAERETICUS",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 3773,
+      "title": "HARD BRAIN",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 6169,
+      "title": "HyperTwist",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 5016,
+      "title": "I",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 1060,
+      "title": "ICARUS",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 3487,
+      "title": "Illusionary Waterlily",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 709,
+      "title": "INAZUMA",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 4435,
+      "title": "innocent revolver",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 2186,
+      "title": "invoker",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 3667,
+      "title": "KILL EACH OTHER",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 5130,
+      "title": "kors k's How to make OTOGE CORE 「LONG」",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 6174,
+      "title": "KYAMISAMA ONEGAI!",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.3
+    },
+    {
+      "chart_id": 948,
+      "title": "LASER CRUSTER",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 4087,
+      "title": "LASER CRUSTER (IGNITE REMIX)",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 2202,
+      "title": "Last Dance",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 3845,
+      "title": "Lethal Weapon",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 4013,
+      "title": "LIGHTNING STRIKES",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 6354,
+      "title": "Limelight",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 6186,
+      "title": "Lisa-RICCIA",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 4609,
+      "title": "LIVE DRIVING!! feat. 花たん",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 4070,
+      "title": "Lords Of The Roundtable",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 4073,
+      "title": "Matt Silver",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 5184,
+      "title": "MAX 300",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 5461,
+      "title": "MAXIMUM CHEAT GIRL",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 5513,
+      "title": "Miracle 5ympho X",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.3
+    },
+    {
+      "chart_id": 4768,
+      "title": "NEW GENERATION -もう、お前しか見えない-",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.3
+    },
+    {
+      "chart_id": 2453,
+      "title": "Night sky",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 3384,
+      "title": "NITROUS CANNON",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 4935,
+      "title": "No Border",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 6361,
+      "title": "OMEGA",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 5063,
+      "title": "Ou Legends",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 5439,
+      "title": "Out of Control",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 5925,
+      "title": "Pinky Happy Crazy",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 1941,
+      "title": "Plan 8",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 6119,
+      "title": "POLKAMANIA",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.3
+    },
+    {
+      "chart_id": 4633,
+      "title": "Purple Perplex",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 4789,
+      "title": "Push on Beats!～音ゲの国のeX-ストリーマー～",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 3014,
+      "title": "Quakes",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 3017,
+      "title": "RAIN",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 3414,
+      "title": "Rampage",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 3691,
+      "title": "Red. by Jack Trance",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 6049,
+      "title": "Regina vespaE",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 5607,
+      "title": "Resonant",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 456,
+      "title": "RISLIM -Remix-",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 5809,
+      "title": "Roar of Chronos",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 3794,
+      "title": "ruin of opals",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 1100,
+      "title": "satellite020712 from \"CODED ARMS\"",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 4046,
+      "title": "SCREW // owo // SCREW",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 3490,
+      "title": "Slipstream",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 3068,
+      "title": "Snakey Kung-fu",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 1977,
+      "title": "Sol Cosine Job 2",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 4414,
+      "title": "SOLID STATE SQUAD -RISEN RELIC REMIX-",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 6061,
+      "title": "Space Battleship S4TO",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 646,
+      "title": "Sphere",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 3180,
+      "title": "State Of The Art",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 5509,
+      "title": "Stereo Beasts",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 2792,
+      "title": "StrayedCatz",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 5227,
+      "title": "Stylus",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 3956,
+      "title": "TECHNO Style Essentials",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 4965,
+      "title": "TECHNOPHOBIA",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 3599,
+      "title": "THE DAY OF JUBILATIONS",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 2519,
+      "title": "TIEFSEE",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 4432,
+      "title": "Tiempo Loco",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 4710,
+      "title": "TOMAHAWK",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 4645,
+      "title": "Triple Cross",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 6227,
+      "title": "UNDO THE NIGHT",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 5442,
+      "title": "Vermilion Carol",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 4123,
+      "title": "Vinculum stellarum",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 3797,
+      "title": "Visterhv",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 3863,
+      "title": "voltississimo",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 5491,
+      "title": "Xb10r",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 1614,
+      "title": "ZETA～素数の世界と超越者～",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 6492,
+      "title": "ΛИ0MΛLY",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 2537,
+      "title": "それは花火のような恋",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 5172,
+      "title": "ぞうしょく！？マイデンティティ",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 2049,
+      "title": "たまゆら",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 2034,
+      "title": "アストライアの双皿",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 6270,
+      "title": "クレッシェンド",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 2046,
+      "title": "シュレーディンガーの猫",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 2297,
+      "title": "バンブーソード・ガール",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 6094,
+      "title": "ビビッド ☆+*。キラキライム",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 5893,
+      "title": "フォニイ",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.3
+    },
+    {
+      "chart_id": 6278,
+      "title": "ベンガル vs. アムール Battle",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 6282,
+      "title": "ラブコメトキドキシリアス",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 2564,
+      "title": "リリーゼと炎龍レーヴァテイン",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 4804,
+      "title": "世界の果てに約束の凱歌を -ReUnion-",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 2068,
+      "title": "仮想空間の旅人たち",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.3
+    },
+    {
+      "chart_id": 2591,
+      "title": "千年ノ理",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 6410,
+      "title": "寝起きヤシの木",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.3
+    },
+    {
+      "chart_id": 5118,
+      "title": "恋愛＝精度×認識力",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 3725,
+      "title": "抱きしめてモナムール",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 6528,
+      "title": "斎戒",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 5894,
+      "title": "新宝島",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.3
+    },
+    {
+      "chart_id": 5550,
+      "title": "未完成ノ蒸氣驅動乙女",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 4330,
+      "title": "水鏡の異界",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 2300,
+      "title": "海神",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 3333,
+      "title": "神謳 -RESONANCE-",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 5520,
+      "title": "華蝶風雪",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.3
+    },
+    {
+      "chart_id": 4034,
+      "title": "華麗なる大犬円舞曲",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 2600,
+      "title": "超青少年ノ為ノ超多幸ナ超古典的超舞曲",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 3670,
+      "title": "金野火織の金色提言",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 573,
+      "title": "雪月花",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 1013,
+      "title": "電人、暁に斃れる。",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 5583,
+      "title": "電腦都市",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 303,
+      "title": "革命",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 4345,
+      "title": "魔法のかくれんぼ",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "chart_id": 3343,
+      "title": "龍と少女とデコヒーレンス",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.3
+    },
+    {
+      "chart_id": 5995,
+      "title": "2 Be Continued",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 4792,
+      "title": "2 Beasts Unchained",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 6311,
+      "title": "27th style",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.4
+    },
+    {
+      "chart_id": 5025,
+      "title": "[ ]DENTITY",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 250,
+      "title": "A",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 4828,
+      "title": "ABSOLUTE EVIL",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 3814,
+      "title": "AIR RAID FROM THA UNDAGROUND",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.4
+    },
+    {
+      "chart_id": 5762,
+      "title": "ALBA -黎明-",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.4
+    },
+    {
+      "chart_id": 3165,
+      "title": "Apocalypse",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 4137,
+      "title": "Artist",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 6129,
+      "title": "Astra Blaze",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 4105,
+      "title": "BEAT PRISONER",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 6135,
+      "title": "Begin",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 4463,
+      "title": "BLACK or WHITE?",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 3365,
+      "title": "Boomy and The Boost",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 5883,
+      "title": "Bow shock!!",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.4
+    },
+    {
+      "chart_id": 4693,
+      "title": "Candy Galy",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.4
+    },
+    {
+      "chart_id": 5982,
+      "title": "CaptivAte～浄化～",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.4
+    },
+    {
+      "chart_id": 5148,
+      "title": "Chaotoxin",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 6239,
+      "title": "chaplet -IIDX re:build-",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 5983,
+      "title": "ChaserXX",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.4
+    },
+    {
+      "chart_id": 261,
+      "title": "Cheer Train",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 2122,
+      "title": "Close the World feat.a☆ru",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.4
+    },
+    {
+      "chart_id": 2383,
+      "title": "Cosmic Cat",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.4
+    },
+    {
+      "chart_id": 4523,
+      "title": "COSMIC RAY",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 3533,
+      "title": "dAuntl3ss",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 6429,
+      "title": "DEADRABBIT!!",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 3349,
+      "title": "DEATH†ZIGOQ ～怒りの高速爆走野郎～",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 5644,
+      "title": "destination",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 6321,
+      "title": "Digitized Ocean",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 5653,
+      "title": "Drop Syndicate",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 3442,
+      "title": "DropZ-Line-",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 4544,
+      "title": "DUAL STRIKER",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 2675,
+      "title": "Dynamite",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 2389,
+      "title": "EBONY & IVORY",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 6146,
+      "title": "Ember Lights",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.4
+    },
+    {
+      "chart_id": 2393,
+      "title": "entelecheia",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 2399,
+      "title": "fallen leaves -IIDX edition-",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 2402,
+      "title": "FANTASTIC THREE",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 5910,
+      "title": "Flamingo",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 5794,
+      "title": "FlyAway",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 4813,
+      "title": "Flying Castle",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 1054,
+      "title": "four pieces of heaven",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 5986,
+      "title": "garden",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.4
+    },
+    {
+      "chart_id": 6151,
+      "title": "GENE",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.4
+    },
+    {
+      "chart_id": 5464,
+      "title": "Glitch N Ride",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 2966,
+      "title": "Go Ahead!!",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 4855,
+      "title": "GRAVITON",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 6160,
+      "title": "HEROES",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 65,
+      "title": "Holic",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 5833,
+      "title": "hora de verdad",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 2171,
+      "title": "Idola",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 4506,
+      "title": "Ignis†Irae",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 5890,
+      "title": "IMPLANTATION",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.4
+    },
+    {
+      "chart_id": 6170,
+      "title": "INHERITANCE",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.4
+    },
+    {
+      "chart_id": 2187,
+      "title": "invoker",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.4
+    },
+    {
+      "chart_id": 6348,
+      "title": "Iridescent Memories",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 418,
+      "title": "Karma",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 6118,
+      "title": "LAB",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.4
+    },
+    {
+      "chart_id": 4111,
+      "title": "Level 2",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 4532,
+      "title": "Level 3",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 5094,
+      "title": "Level 4",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 3569,
+      "title": "Level One",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 3475,
+      "title": "Life Is A Game ft.DD\"ナカタ\"Metal",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 5680,
+      "title": "Lightspeed",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 4535,
+      "title": "LOCUS OF THE TRAVEL",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 3676,
+      "title": "LOST TECHNOLOGIE",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 5048,
+      "title": "LOUDER ROLLING THUNDER",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 2723,
+      "title": "M4K3 1T B0UNC3",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 5800,
+      "title": "MARLIN",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 5479,
+      "title": "Million Dollar",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 439,
+      "title": "moon_child",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 1932,
+      "title": "neu",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 5689,
+      "title": "NOIXIA",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 5514,
+      "title": "O/D*20",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.4
+    },
+    {
+      "chart_id": 550,
+      "title": "One More Lovely",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 4178,
+      "title": "ORCA",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 3005,
+      "title": "OTENAMI Hurricane",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 3700,
+      "title": "Painful Fate",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 4780,
+      "title": "PLASMA SOUL NIGHT feat. Nana Takahashi / 709sec.",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 2756,
+      "title": "POSSESSION",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 1953,
+      "title": "Proof of the existence",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 1734,
+      "title": "quaver♪",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 5032,
+      "title": "rage against usual",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.4
+    },
+    {
+      "chart_id": 1396,
+      "title": "Raison d'etre～交差する宿命～",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 2762,
+      "title": "refrain",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 5019,
+      "title": "RINNE",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 6364,
+      "title": "Rise'n Beauty",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.4
+    },
+    {
+      "chart_id": 6205,
+      "title": "RIZING-GAMERS.",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 2483,
+      "title": "Say YEEEAHH",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 4807,
+      "title": "Scripted Connection⇒ A mix",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.4
+    },
+    {
+      "chart_id": 4172,
+      "title": "Secrets",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.4
+    },
+    {
+      "chart_id": 4755,
+      "title": "Silver Bullet",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 3065,
+      "title": "Sky High",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 6370,
+      "title": "Smintheus",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 5317,
+      "title": "SOLAR ECLIPSE",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 1411,
+      "title": "SOLID STATE SQUAD",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 3159,
+      "title": "STARLIGHT DANCEHALL",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.4
+    },
+    {
+      "chart_id": 6219,
+      "title": "Super Duper Racers",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.4
+    },
+    {
+      "chart_id": 6489,
+      "title": "TEKNO KEISER",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 3959,
+      "title": "THE BRAVE MUST DIE",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 5115,
+      "title": "The Clown of 24stairs",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 3162,
+      "title": "THE DEEP STRIKER",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.4
+    },
+    {
+      "chart_id": 5562,
+      "title": "The Last Apocalypse",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 4366,
+      "title": "THE PEERLESS UNDER HEAVEN",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 1773,
+      "title": "The Sampling Paradise",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 4457,
+      "title": "thunder HOUSE NATION Remix",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.4
+    },
+    {
+      "chart_id": 2004,
+      "title": "Timepiece phase II (CN Ver.)",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 1782,
+      "title": "Todestrieb",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 2522,
+      "title": "TOXIC VIBRATION",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 2810,
+      "title": "Triple Counter",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 3839,
+      "title": "Twelfth Style",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.4
+    },
+    {
+      "chart_id": 3512,
+      "title": "Ubertreffen",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.4
+    },
+    {
+      "chart_id": 3743,
+      "title": "Unbelief",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 3361,
+      "title": "Usual Days-remix",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 2013,
+      "title": "Valanga",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 987,
+      "title": "VANESSA",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 2278,
+      "title": "Verflucht",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 4375,
+      "title": "Viridian",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 5233,
+      "title": "VOID",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 5028,
+      "title": "VOLAQUAS",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 3623,
+      "title": "Xlo",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 3433,
+      "title": "Y&Co. is dead or alive",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 1791,
+      "title": "YAKSHA",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 4131,
+      "title": "ZEPHYRANTHES",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.4
+    },
+    {
+      "chart_id": 2028,
+      "title": "Zirkfied",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 4520,
+      "title": "ΕΛΠΙΣ",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.4
+    },
+    {
+      "chart_id": 6120,
+      "title": "≡+≡",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.4
+    },
+    {
+      "chart_id": 3832,
+      "title": "お菓子の王国",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 4081,
+      "title": "がっつり陰キャ!? 怪盗いいんちょの億劫^^;",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 6261,
+      "title": "ちょえちょえまぎか",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.4
+    },
+    {
+      "chart_id": 2849,
+      "title": "めいさいアイドル☆あいむちゃん♪",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 3110,
+      "title": "イザナミノナゲキ",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 881,
+      "title": "カゴノトリ～弐式～",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 2043,
+      "title": "キャトられ恋はモ～モク",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 3423,
+      "title": "シムルグの目醒め",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 6279,
+      "title": "ミュージック・アワー",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.4
+    },
+    {
+      "chart_id": 4992,
+      "title": "儚キ戀ノ幻想譚",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 4825,
+      "title": "天邪鬼",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 1151,
+      "title": "少年A",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 3157,
+      "title": "廿",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.4
+    },
+    {
+      "chart_id": 6522,
+      "title": "恋する☆宇宙戦争っ!! (恋する★ハードコアRemix)",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 5380,
+      "title": "恋する☆宇宙戦争っ！！",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.4
+    },
+    {
+      "chart_id": 5371,
+      "title": "摩天楼",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 6413,
+      "title": "断罪のミメシス",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 2319,
+      "title": "旋律のドグマ～Miserables～",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 3872,
+      "title": "最小三倍完全数",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 3380,
+      "title": "東京神話",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 3146,
+      "title": "津軽雪",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 5622,
+      "title": "海神",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.4
+    },
+    {
+      "chart_id": 1626,
+      "title": "灼熱Beach Side Bunny",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 4783,
+      "title": "烽火連天の刃",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 2315,
+      "title": "疾風迅雷",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 2864,
+      "title": "真 地獄超特急 -HELL or HELL-",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 1818,
+      "title": "聖人の塔",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 6298,
+      "title": "色を喪った街",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 4871,
+      "title": "華爛漫 -Flowers-",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.4
+    },
+    {
+      "chart_id": 2607,
+      "title": "表裏一体！？怪盗いいんちょの悩み",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 4798,
+      "title": "逆月",
+      "difficulty": "ANOTHER",
+      "level": 12.4
+    },
+    {
+      "chart_id": 5127,
+      "title": "龍王の霊廟(Mausoleum Of The Primal Dragon)",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.4
+    },
+    {
+      "chart_id": 4426,
+      "title": "-65℃",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 5494,
+      "title": "Ambivalent Vermilia",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 6126,
+      "title": "Amor∞Fati",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 2097,
+      "title": "Ancient Scapes",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.5
+    },
+    {
+      "chart_id": 4881,
+      "title": "Arkadia",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 4905,
+      "title": "Bad Encryption",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 4458,
+      "title": "Be quiet",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.5
+    },
+    {
+      "chart_id": 5763,
+      "title": "BITTER CHOCOLATE STRIKER",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.5
+    },
+    {
+      "chart_id": 3424,
+      "title": "Blue Rain",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.5
+    },
+    {
+      "chart_id": 5482,
+      "title": "CADENZA",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 5382,
+      "title": "CODE:0",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.5
+    },
+    {
+      "chart_id": 5904,
+      "title": "Cross Fire",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 5556,
+      "title": "Demon March",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 2663,
+      "title": "DIAMOND CROSSING",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 1665,
+      "title": "DIAVOLO",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 6324,
+      "title": "Dolphin Kick",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 3539,
+      "title": "Dr. Chemical & Killing Machine",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 3390,
+      "title": "DUE TOMORROW",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 109,
+      "title": "DXY!",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 2954,
+      "title": "ECHIDNA",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 4134,
+      "title": "Everlasting Message",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 6245,
+      "title": "fixer",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 6149,
+      "title": "FiZZλ_POT!0N",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 6150,
+      "title": "Flashes",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.5
+    },
+    {
+      "chart_id": 2405,
+      "title": "Flashes",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 616,
+      "title": "GENOCIDE",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 5916,
+      "title": "God Mind",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 2702,
+      "title": "Grand Chariot",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 2969,
+      "title": "GuNGNiR",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 4887,
+      "title": "hard-wired",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 5888,
+      "title": "HYENA",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.5
+    },
+    {
+      "chart_id": 5984,
+      "title": "INAZUMA",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.5
+    },
+    {
+      "chart_id": 4040,
+      "title": "Inferno of Fomalhaut",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 5565,
+      "title": "Level 5",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 3500,
+      "title": "Little Little Princess",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.5
+    },
+    {
+      "chart_id": 5445,
+      "title": "Logic Board",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 4408,
+      "title": "MEGAERA",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 132,
+      "title": "minimalian",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 3737,
+      "title": "Necroxis Girl",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 2744,
+      "title": "NZM",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 6198,
+      "title": "PERFECT GREAT!!",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 3501,
+      "title": "QUANTUM TELEPORTATION",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.5
+    },
+    {
+      "chart_id": 2238,
+      "title": "ra'am",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 4838,
+      "title": "RAGE feat.H14 of LEONAIR",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 2474,
+      "title": "Reflux",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 1551,
+      "title": "reunion",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 4806,
+      "title": "REVOLVER",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.5
+    },
+    {
+      "chart_id": 6208,
+      "title": "RUINA",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 4563,
+      "title": "SAMURAI-Scramble",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.5
+    },
+    {
+      "chart_id": 4199,
+      "title": "Smashing Wedge",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 3426,
+      "title": "spiral galaxy",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.5
+    },
+    {
+      "chart_id": 1983,
+      "title": "STULTI",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 6218,
+      "title": "Submerge Serenade",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.5
+    },
+    {
+      "chart_id": 5239,
+      "title": "suspicions",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 4058,
+      "title": "THE F∀UST",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 1770,
+      "title": "The Limbo",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 3602,
+      "title": "The Rebellion of Sequencer",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 1995,
+      "title": "Thor's Hammer",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 4845,
+      "title": "Time to Air",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.5
+    },
+    {
+      "chart_id": 2001,
+      "title": "Timepiece phase II",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 4078,
+      "title": "TITANS RETURN",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.5
+    },
+    {
+      "chart_id": 6415,
+      "title": "TOGAKUSHI",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.5
+    },
+    {
+      "chart_id": 5958,
+      "title": "uen",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 5196,
+      "title": "Violet Pulse",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.5
+    },
+    {
+      "chart_id": 2282,
+      "title": "VOX UP",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 5598,
+      "title": "Vulnerability",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 3511,
+      "title": "waxing and wanding",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.5
+    },
+    {
+      "chart_id": 3808,
+      "title": "Welcome",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.5
+    },
+    {
+      "chart_id": 4819,
+      "title": "WHA",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 5830,
+      "title": "Without Heaven",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 2828,
+      "title": "X",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 6233,
+      "title": "ZED",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.5
+    },
+    {
+      "chart_id": 6260,
+      "title": "⁽⁽ଘ( ˙꒳˙ )ଓ⁾⁾ beyond reason",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 4321,
+      "title": "∀",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 4351,
+      "title": "お米の美味しい炊き方、そしてお米を食べることによるその効果。",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.5
+    },
+    {
+      "chart_id": 5961,
+      "title": "アラビアン ハイパー ナイト",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 6397,
+      "title": "サタデーナイト☆ギャロップ",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 5881,
+      "title": "スキッテイエェエエェ!!!!",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 1442,
+      "title": "ワルツ第17番 ト短調”大犬のワルツ”",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 4484,
+      "title": "二人ノ廃城幽踊宴",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 4487,
+      "title": "伐折羅-vajra-",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 785,
+      "title": "冥",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 1806,
+      "title": "君のハートにロックオン",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 890,
+      "title": "嘆きの樹",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 5860,
+      "title": "天使のカンタータ -Cantata of Angels-",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 2588,
+      "title": "少年は空を辿る",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 5151,
+      "title": "栄冠のカンパネラ",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 2858,
+      "title": "灼熱 Pt.2 Long Train Running",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 3122,
+      "title": "焔極OVERKILL",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 2331,
+      "title": "煉獄のエルフェリア",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 5623,
+      "title": "紫陽花 -AZISAI-",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.5
+    },
+    {
+      "chart_id": 5895,
+      "title": "蛇神",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.5
+    },
+    {
+      "chart_id": 5446,
+      "title": "表裏一体！？怪盗いいんちょの悩み",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.5
+    },
+    {
+      "chart_id": 4381,
+      "title": "閠槞彁の願い",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 2852,
+      "title": "駅猫のワルツ",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 4168,
+      "title": "魅惑のYUMMYスイーツ",
+      "difficulty": "ANOTHER",
+      "level": 12.5
+    },
+    {
+      "chart_id": 5980,
+      "title": "#The_Relentless",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.6
+    },
+    {
+      "chart_id": 4561,
+      "title": "Anisakis -somatic mutation type\"Forza\"-",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.6
+    },
+    {
+      "chart_id": 1297,
+      "title": "Bad Maniacs",
+      "difficulty": "ANOTHER",
+      "level": 12.6
+    },
+    {
+      "chart_id": 5133,
+      "title": "Beyond Evolution",
+      "difficulty": "ANOTHER",
+      "level": 12.6
+    },
+    {
+      "chart_id": 4752,
+      "title": "Binary Black Hole",
+      "difficulty": "ANOTHER",
+      "level": 12.6
+    },
+    {
+      "chart_id": 3746,
+      "title": "Carmina",
+      "difficulty": "ANOTHER",
+      "level": 12.6
+    },
+    {
+      "chart_id": 2647,
+      "title": "CODE:1 [revision1.0.1]",
+      "difficulty": "ANOTHER",
+      "level": 12.6
+    },
+    {
+      "chart_id": 6144,
+      "title": "CoMAAAAAAA",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.6
+    },
+    {
+      "chart_id": 1857,
+      "title": "Confiserie",
+      "difficulty": "ANOTHER",
+      "level": 12.6
+    },
+    {
+      "chart_id": 3381,
+      "title": "CONTRACT",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.6
+    },
+    {
+      "chart_id": 6145,
+      "title": "Do it!! Do it!!",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.6
+    },
+    {
+      "chart_id": 2390,
+      "title": "EBONY & IVORY",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.6
+    },
+    {
+      "chart_id": 5194,
+      "title": "Elektrick U-Phoria",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.6
+    },
+    {
+      "chart_id": 1875,
+      "title": "Elemental Creation",
+      "difficulty": "ANOTHER",
+      "level": 12.6
+    },
+    {
+      "chart_id": 3496,
+      "title": "EMERALDAS",
+      "difficulty": "ANOTHER",
+      "level": 12.6
+    },
+    {
+      "chart_id": 5197,
+      "title": "four pieces of heaven",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.6
+    },
+    {
+      "chart_id": 2695,
+      "title": "GOBBLE",
+      "difficulty": "HYPER",
+      "level": 12.6
+    },
+    {
+      "chart_id": 3408,
+      "title": "HYPE THE CORE",
+      "difficulty": "ANOTHER",
+      "level": 12.6
+    },
+    {
+      "chart_id": 3472,
+      "title": "Initiation",
+      "difficulty": "ANOTHER",
+      "level": 12.6
+    },
+    {
+      "chart_id": 2190,
+      "title": "IX",
+      "difficulty": "ANOTHER",
+      "level": 12.6
+    },
+    {
+      "chart_id": 5764,
+      "title": "LIGHTNING STRIKES",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.6
+    },
+    {
+      "chart_id": 6187,
+      "title": "Lisa-RICCIA",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.6
+    },
+    {
+      "chart_id": 5616,
+      "title": "Lost Souls",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.6
+    },
+    {
+      "chart_id": 6034,
+      "title": "Memoria Obscura",
+      "difficulty": "ANOTHER",
+      "level": 12.6
+    },
+    {
+      "chart_id": 1076,
+      "title": "MENDES",
+      "difficulty": "ANOTHER",
+      "level": 12.6
+    },
+    {
+      "chart_id": 4869,
+      "title": "Override",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.6
+    },
+    {
+      "chart_id": 1536,
+      "title": "PARADISE LOST",
+      "difficulty": "ANOTHER",
+      "level": 12.6
+    },
+    {
+      "chart_id": 1088,
+      "title": "PARANOiA ～HADES～",
+      "difficulty": "ANOTHER",
+      "level": 12.6
+    },
+    {
+      "chart_id": 448,
+      "title": "quasar",
+      "difficulty": "ANOTHER",
+      "level": 12.6
+    },
+    {
+      "chart_id": 5516,
+      "title": "Saturn",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.6
+    },
+    {
+      "chart_id": 3053,
+      "title": "SEQUENCE CAT",
+      "difficulty": "ANOTHER",
+      "level": 12.6
+    },
+    {
+      "chart_id": 2259,
+      "title": "Sigmund",
+      "difficulty": "ANOTHER",
+      "level": 12.6
+    },
+    {
+      "chart_id": 4509,
+      "title": "Sinus Iridum",
+      "difficulty": "ANOTHER",
+      "level": 12.6
+    },
+    {
+      "chart_id": 5940,
+      "title": "Skratch Education Lv-1",
+      "difficulty": "ANOTHER",
+      "level": 12.6
+    },
+    {
+      "chart_id": 1412,
+      "title": "SOLID STATE SQUAD",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.6
+    },
+    {
+      "chart_id": 5617,
+      "title": "SOLID WYVERN",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.6
+    },
+    {
+      "chart_id": 6386,
+      "title": "super double play sessions",
+      "difficulty": "ANOTHER",
+      "level": 12.6
+    },
+    {
+      "chart_id": 4162,
+      "title": "TRANOID",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.6
+    },
+    {
+      "chart_id": 5949,
+      "title": "Uaigh Gealai",
+      "difficulty": "ANOTHER",
+      "level": 12.6
+    },
+    {
+      "chart_id": 6374,
+      "title": "Urban Constellations",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.6
+    },
+    {
+      "chart_id": 988,
+      "title": "VANESSA",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.6
+    },
+    {
+      "chart_id": 2279,
+      "title": "Verflucht",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.6
+    },
+    {
+      "chart_id": 3719,
+      "title": "X-DEN",
+      "difficulty": "ANOTHER",
+      "level": 12.6
+    },
+    {
+      "chart_id": 5175,
+      "title": "Xerulean",
+      "difficulty": "ANOTHER",
+      "level": 12.6
+    },
+    {
+      "chart_id": 5952,
+      "title": "XHRONOXAPSULΞ",
+      "difficulty": "ANOTHER",
+      "level": 12.6
+    },
+    {
+      "chart_id": 6073,
+      "title": "ιgniЯRuina",
+      "difficulty": "ANOTHER",
+      "level": 12.6
+    },
+    {
+      "chart_id": 4466,
+      "title": "ディスコルディア",
+      "difficulty": "ANOTHER",
+      "level": 12.6
+    },
+    {
+      "chart_id": 4152,
+      "title": "ピアノ協奏曲第1番”蠍火” (BlackY Remix)",
+      "difficulty": "ANOTHER",
+      "level": 12.6
+    },
+    {
+      "chart_id": 660,
+      "title": "ピアノ協奏曲第１番”蠍火”",
+      "difficulty": "ANOTHER",
+      "level": 12.6
+    },
+    {
+      "chart_id": 4844,
+      "title": "ピアノ独奏無言歌 \"灰燼\"",
+      "difficulty": "ANOTHER",
+      "level": 12.6
+    },
+    {
+      "chart_id": 2573,
+      "title": "共鳴遊戯の華",
+      "difficulty": "ANOTHER",
+      "level": 12.6
+    },
+    {
+      "chart_id": 4001,
+      "title": "千年ノ理",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.6
+    },
+    {
+      "chart_id": 1276,
+      "title": "卑弥呼",
+      "difficulty": "ANOTHER",
+      "level": 12.6
+    },
+    {
+      "chart_id": 1821,
+      "title": "天空の夜明け",
+      "difficulty": "ANOTHER",
+      "level": 12.6
+    },
+    {
+      "chart_id": 5559,
+      "title": "惑星鉄道",
+      "difficulty": "ANOTHER",
+      "level": 12.6
+    },
+    {
+      "chart_id": 2316,
+      "title": "疾風迅雷",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.6
+    },
+    {
+      "chart_id": 1291,
+      "title": "Almagest",
+      "difficulty": "ANOTHER",
+      "level": 12.7
+    },
+    {
+      "chart_id": 4692,
+      "title": "BroGamer",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.7
+    },
+    {
+      "chart_id": 2367,
+      "title": "CHRONO DIVER -NORNIR-",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.7
+    },
+    {
+      "chart_id": 2370,
+      "title": "Chrono Diver -PENDULUMs-",
+      "difficulty": "ANOTHER",
+      "level": 12.7
+    },
+    {
+      "chart_id": 5256,
+      "title": "Dances with Snow Fairies",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.7
+    },
+    {
+      "chart_id": 5615,
+      "title": "DEATH†ZIGOQ ～怒りの高速爆走野郎～",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.7
+    },
+    {
+      "chart_id": 4193,
+      "title": "EROICA",
+      "difficulty": "ANOTHER",
+      "level": 12.7
+    },
+    {
+      "chart_id": 4213,
+      "title": "GuNGNiR",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.7
+    },
+    {
+      "chart_id": 1061,
+      "title": "ICARUS",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.7
+    },
+    {
+      "chart_id": 4875,
+      "title": "Illegal Function Call",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.7
+    },
+    {
+      "chart_id": 3657,
+      "title": "KAISER PHOENIX",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.7
+    },
+    {
+      "chart_id": 945,
+      "title": "KAMAITACHI",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.7
+    },
+    {
+      "chart_id": 2990,
+      "title": "Mare Nectaris",
+      "difficulty": "ANOTHER",
+      "level": 12.7
+    },
+    {
+      "chart_id": 4831,
+      "title": "n/a",
+      "difficulty": "ANOTHER",
+      "level": 12.7
+    },
+    {
+      "chart_id": 230,
+      "title": "NEMESIS",
+      "difficulty": "ANOTHER",
+      "level": 12.7
+    },
+    {
+      "chart_id": 1542,
+      "title": "perditus†paradisus",
+      "difficulty": "ANOTHER",
+      "level": 12.7
+    },
+    {
+      "chart_id": 4835,
+      "title": "Phoenix",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.7
+    },
+    {
+      "chart_id": 1731,
+      "title": "QUANTUM TELEPORTATION",
+      "difficulty": "ANOTHER",
+      "level": 12.7
+    },
+    {
+      "chart_id": 1393,
+      "title": "quell～the seventh slave～",
+      "difficulty": "ANOTHER",
+      "level": 12.7
+    },
+    {
+      "chart_id": 6363,
+      "title": "Raison d'etre～交差する宿命～",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.7
+    },
+    {
+      "chart_id": 2260,
+      "title": "Sigmund",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.7
+    },
+    {
+      "chart_id": 5157,
+      "title": "Somnidiscotheque",
+      "difficulty": "ANOTHER",
+      "level": 12.7
+    },
+    {
+      "chart_id": 4503,
+      "title": "STEEL NEEDLE",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.7
+    },
+    {
+      "chart_id": 5943,
+      "title": "SμG@R RU$#",
+      "difficulty": "ANOTHER",
+      "level": 12.7
+    },
+    {
+      "chart_id": 6220,
+      "title": "THE BLACK KNIGHT",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.7
+    },
+    {
+      "chart_id": 5033,
+      "title": "The Limbo",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.7
+    },
+    {
+      "chart_id": 1833,
+      "title": "†渚の小悪魔ラヴリィ～レイディオ†(IIDX EDIT)",
+      "difficulty": "ANOTHER",
+      "level": 12.7
+    },
+    {
+      "chart_id": 5992,
+      "title": "聖人の塔",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.7
+    },
+    {
+      "chart_id": 2601,
+      "title": "超青少年ノ為ノ超多幸ナ超古典的超舞曲",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.7
+    }
+  ],
+  "infinitas_only": [
+    {
+      "title": "Holy Snow",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "title": "CaptivAte2～覚醒～",
+      "difficulty": "LEGGENDARIA",
+      "level": 12.1
+    },
+    {
+      "title": "DISAPPEAR feat. koyomin",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "title": "ELECTRIC MASSIVE DIVER",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "title": "Votum stellarum -Hommarju Remix-",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "title": "GET READY!!",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "title": "炸裂！イェーガー電光チョップ！！(JAEGER FINAL ATTACK)",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "title": "Shoot'Em All",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "title": "Mira",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "title": "SIGMA",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "title": "Breakin' Rules",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "title": "Skreaming for Salvation",
+      "difficulty": "ANOTHER",
+      "level": 12.2
+    },
+    {
+      "title": "CALDERA",
+      "difficulty": "ANOTHER",
+      "level": 11.4
+    },
+    {
+      "title": "Fractal",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "title": "All is Wrecked",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "title": "Immortal",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    },
+    {
+      "title": "Stella Sinistra",
+      "difficulty": "ANOTHER",
+      "level": 12
+    },
+    {
+      "title": "Ludus In Tenebris",
+      "difficulty": "ANOTHER",
+      "level": 12.1
+    },
+    {
+      "title": "Hollywood Galaxy(DJ NAGAI Remix)",
+      "difficulty": "ANOTHER",
+      "level": 12.3
+    }
+  ]
+}

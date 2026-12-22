@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import aliases from "../data/aliases.json";
 import infinitasCharts from "../data/infinitas_charts.json";
+import unofficialLevels from "../data/unofficial_levels.json";
 import { LAMPS } from "../src/core/types";
 import { App } from "../src/ui/App";
 import { matchSettings } from "../src/ui/settings";
@@ -115,13 +116,17 @@ describe("画面", () => {
     const single = params.charts.filter((c) => params.charts.filter((d) => d.title === c.title).length === 1);
     // 難易度の並びと曲名の並び、ランプの並びが互いに違うように選ぶ
     const picked = LAMPS.slice(1).map((_, i) => ({ chart: single[i * 37]!, code: ((i * 3) % 7) + 1 }));
+    const unofficialOf = (id: number) => unofficialLevels.charts.find((c) => c.chart_id === id)!.level;
     await upload(file(csvFromLamps(picked.map(({ chart, code }): [number, number] => [chart.chart_id, code]))));
 
     const table = await screen.findByRole("table", { name: "計算に使用した譜面" });
     for (const row of rowsOf(table)) {
       const { chart } = picked.find((x) => x.chart.title === row.querySelector(".title")!.textContent)!;
       const levels = [...row.querySelectorAll(".level")].map((e) => e.textContent);
-      expect(levels, chart.title).toEqual([chart.ec, chart.hc, chart.exh].map((v) => v.toFixed(2)));
+      expect(levels, chart.title).toEqual([
+        unofficialOf(chart.chart_id).toFixed(1),
+        ...[chart.ec, chart.hc, chart.exh].map((v) => v.toFixed(2)),
+      ]);
     }
 
     const collator = new Intl.Collator("ja", { numeric: true });
@@ -132,22 +137,26 @@ describe("画面", () => {
       EXH: (a, b) => a.chart.exh - b.chart.exh,
       曲名: (a, b) => collator.compare(a.chart.title, b.chart.title),
       クリア: (a, b) => a.code - b.code,
+      非公式: (a, b) => unofficialOf(a.chart.chart_id) - unofficialOf(b.chart.chart_id),
     };
-    const sorted = (name: string) => [...picked].sort(orders[name]).map((x) => x.chart.title);
+    const sorted = (name: string, descending = false) =>
+      [...picked]
+        .sort((a, b) => (descending ? -1 : 1) * orders[name]!(a, b) || orders["曲名"]!(a, b))
+        .map((x) => x.chart.title);
     const header = (name: string) => within(table).getByRole("columnheader", { name });
 
     // 最初は EC の昇順
     expect(titlesOf(table)).toEqual(sorted("EC"));
     expect(header("EC").getAttribute("aria-sort")).toBe("ascending");
 
-    for (const name of ["HC", "EXH", "曲名", "クリア", "EC"]) {
+    for (const name of ["HC", "EXH", "曲名", "クリア", "非公式", "EC"]) {
       await userEvent.click(within(table).getByRole("button", { name }));
       expect(titlesOf(table), name).toEqual(sorted(name));
       expect(header(name).getAttribute("aria-sort")).toBe("ascending");
       expect(table.querySelectorAll("[aria-sort]")).toHaveLength(1);
       // もう一度押すと降順
       await userEvent.click(within(table).getByRole("button", { name }));
-      expect(titlesOf(table), `${name} 降順`).toEqual(sorted(name).reverse());
+      expect(titlesOf(table), `${name} 降順`).toEqual(sorted(name, true));
       expect(header(name).getAttribute("aria-sort")).toBe("descending");
     }
   });
@@ -336,11 +345,39 @@ describe("本番の設定", () => {
     await upload(file(csvFromLamps([[chart.chart_id, 4]])));
     const columns = async (name: string) =>
       [...(await screen.findByRole("table", { name })).querySelectorAll("thead th")].map((e) => e.textContent);
-    expect(await columns("計算に使用した譜面")).toEqual(["曲名", "譜面", "クリア", "EC", "HC", "EXH"]);
-    expect(await columns("未プレイの譜面")).toEqual(["曲名", "譜面", "EC", "HC", "EXH"]);
-    expect(await columns("AC 専用の譜面")).toEqual(["曲名", "譜面", "EC", "HC", "EXH"]);
+    expect(await columns("計算に使用した譜面")).toEqual(["曲名", "譜面", "クリア", "非公式", "EC", "HC", "EXH"]);
+    expect(await columns("未プレイの譜面")).toEqual(["曲名", "譜面", "非公式", "EC", "HC", "EXH"]);
+    expect(await columns("AC 専用の譜面")).toEqual(["曲名", "譜面", "非公式", "EC", "HC", "EXH"]);
     // ereter の難易度表にないため、難易度の列はない
-    expect(await columns("INFINITAS 専用の ☆12")).toEqual(["曲名", "譜面", "クリア"]);
+    expect(await columns("INFINITAS 専用の ☆12")).toEqual(["曲名", "譜面", "クリア", "非公式"]);
+  });
+
+  it("非公式難易度のない INFINITAS 専用の譜面は「—」とし、昇順でも降順でも最後に曲名順で並べる", async () => {
+    const chart = params.charts.find((c) => !infinitasCharts.ac_only.some((a) => a.chart_id === c.chart_id))!;
+    await upload(file(csvFromLamps([[chart.chart_id, 4]])));
+    const table = await screen.findByRole("table", { name: "INFINITAS 専用の ☆12" });
+    const values = () => rowsOf(table).map((e) => e.querySelector(".level")!.textContent);
+    const collator = new Intl.Collator("ja", { numeric: true });
+    const key = (e: { title: string; difficulty: string }) => `${e.title}\t${e.difficulty}`;
+    const known = new Set(unofficialLevels.infinitas_only.map(key));
+    const missing = infinitasCharts.infinitas_only
+      .filter((e) => !known.has(key(e)))
+      .map((e) => e.title)
+      .sort(collator.compare);
+    const levels = unofficialLevels.infinitas_only.map((e) => e.level).sort((a, b) => a - b);
+
+    for (const expected of [levels, [...levels].reverse()]) {
+      await userEvent.click(within(table).getByRole("button", { name: "非公式" }));
+      expect(values()).toEqual([...expected.map((v) => v.toFixed(1)), ...missing.map(() => "—")]);
+      expect(titlesOf(table).slice(levels.length)).toEqual(missing);
+    }
+  });
+
+  it("非公式難易度の出典とデータの時点を示す", () => {
+    const link = screen.getByRole("link", { name: /非公式難易度表/ });
+    expect(link.getAttribute("href")).toBe("https://zasa.sakura.ne.jp/dp/rank.php");
+    const { data_snapshot: s } = unofficialLevels;
+    expect(link.closest("li")!.textContent).toContain(`${s.slice(0, 4)}年${Number(s.slice(4, 6))}月`);
   });
 
   it("ランプの背景色は互いに違い、文字色とのコントラスト比は 4.5 以上", () => {
