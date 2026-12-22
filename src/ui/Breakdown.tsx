@@ -1,11 +1,25 @@
 import type { ChartMatch, InfinitasOnlyMatch, MatchStatus } from "../core/matching/match";
-import type { Difficulty } from "../core/types";
+import type { Difficulty, Lamp } from "../core/types";
+
+/** ゲーム内で使われる短い表記 */
+const LAMP_LABELS: Record<Lamp, string> = {
+  "NO PLAY": "NO PLAY",
+  FAILED: "FAILED",
+  "ASSIST CLEAR": "A-CLEAR",
+  "EASY CLEAR": "E-CLEAR",
+  CLEAR: "CLEAR",
+  "HARD CLEAR": "H-CLEAR",
+  "EX HARD CLEAR": "EXH-CLEAR",
+  "FULLCOMBO CLEAR": "F-COMBO",
+};
 
 interface ListItem {
   key: string;
   title: string;
   difficulty: Difficulty;
   note: string | null;
+  /** クリア状況を表示する項目だけに付ける */
+  lamp?: Lamp;
 }
 
 export function Breakdown({ matches, infinitasOnly }: { matches: ChartMatch[]; infinitasOnly: InfinitasOnlyMatch[] }) {
@@ -16,12 +30,10 @@ export function Breakdown({ matches, infinitasOnly }: { matches: ChartMatch[]; i
   const unplayed = select("unplayed");
   const acOnly = select("ac-only");
   const excluded = select("excluded");
-  const infinitas = infinitasOnly.map(({ title, difficulty, lamp }) => ({
-    key: `${title}\t${difficulty}`,
-    title,
-    difficulty,
-    note: lamp === null || lamp === "NO PLAY" ? "未プレイ" : lamp,
-  }));
+  const infinitas = infinitasOnly.map(({ title, difficulty, lamp: csvLamp }): ListItem => {
+    const lamp = csvLamp ?? "NO PLAY";
+    return { key: `${title}\t${difficulty}`, title, difficulty, note: LAMP_LABELS[lamp], lamp };
+  });
   const rows: [label: string, english: string, count: number][] = [
     ["計算に使用", "USED", select("used").length],
     ["未プレイ", "UNPLAYED", unplayed.length],
@@ -76,13 +88,17 @@ function ChartList({ label, description, items }: { label: string; description: 
       </summary>
       <p className="note">{description}</p>
       <ul aria-label={label}>
-        {items.map(({ key, title, difficulty, note }) => (
+        {items.map(({ key, title, difficulty, note, lamp }) => (
           <li key={key}>
             <span className="title">{title}</span>
             <span className="difficulty" data-difficulty={difficulty}>
               {difficulty}
             </span>
-            {note && <small className="reason">{note}</small>}
+            {note && (
+              <small className={lamp ? "lamp" : "reason"} data-lamp={lamp}>
+                {note}
+              </small>
+            )}
           </li>
         ))}
       </ul>

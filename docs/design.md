@@ -279,7 +279,7 @@ HANDOFF 5.2〜5.4 のとおりに実装する。特に注意する点:
 
 1 画面で、読み込み前は入力欄と説明、読み込み後は結果を表示する。スマートフォンの幅でも使えるようにする。
 
-見た目は [IIDX Input Visualizer](https://ryowatanabe.github.io/iidx-input-visualizer/) と同じトーンにそろえる(濃紺の背景、角丸のパネル、シアンの英字の見出し、ミントグリーンの数値)。譜面の一覧では曲名を左、譜面種別のバッジを右にそろえ、バッジは IIDX の慣例どおり色分けする(HYPER は黄、ANOTHER は赤、LEGGENDARIA は紫)。
+見た目は [IIDX Input Visualizer](https://ryowatanabe.github.io/iidx-input-visualizer/) と同じトーンにそろえる(濃紺の背景、角丸のパネル、シアンの英字の見出し、ミントグリーンの数値)。譜面の一覧では曲名を左、譜面種別のバッジを右にそろえ、バッジは IIDX の慣例どおり色分けする(HYPER は黄、ANOTHER は赤、LEGGENDARIA は紫)。INFINITAS 専用の ☆12 のクリア状況は、ゲーム内の短い表記(NO PLAY / FAILED / A-CLEAR / E-CLEAR / CLEAR / H-CLEAR / EXH-CLEAR / F-COMBO)で示し、背景を IIDX のクリアランプの色にする(順に灰、赤、紫、緑、青、白、黄、水色)。文字色は背景とのコントラスト比が 4.5 以上になる方を使う。
 
 1. **入力**: ファイル選択とドラッグ&ドロップ。CSV を外部に送信しないことを明記する。
 2. **推定結果**: レーティング(小数 2 桁)と誤差の目安(`±0.15 程度(9 割の人がこの範囲)`。`abs_error_p90` を使う)。below_range のときは「0.5 以下」とし、± は表示しない。

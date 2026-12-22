@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import aliases from "../data/aliases.json";
 import infinitasCharts from "../data/infinitas_charts.json";
@@ -218,10 +219,54 @@ describe("本番の設定", () => {
 
     const list = await screen.findByRole("list", { name: "INFINITAS 専用の ☆12" });
     const item = (title: string) => within(list).getAllByRole("listitem").find((e) => e.textContent!.includes(title))!;
-    expect(item(played!.title).textContent).toContain("HARD CLEAR");
-    expect(item(unplayed!.title).textContent).toContain("未プレイ");
+    expect(item(played!.title).textContent).toContain("H-CLEAR");
+    expect(item(unplayed!.title).textContent).toContain("NO PLAY");
     const counts = within(screen.getByRole("region", { name: "譜面の内訳" })).getAllByRole("term");
     const infCount = counts.find((t) => t.textContent === "INFINITAS 専用")!.nextElementSibling!.textContent!;
     expect(parseInt(infCount, 10)).toBe(infinitasCharts.infinitas_only.length);
+  });
+
+  it("INFINITAS 専用の ☆12 のクリア状況は、ゲーム内の短い表記でランプごとに色分けする", async () => {
+    // 1 曲に 1 譜面の曲を使い、LAMPS を 1 つずつ割り当てる。最後の 1 曲は CSV に載せない
+    const singles = infinitasCharts.infinitas_only.filter(
+      (e, _, all) => all.filter((x) => x.title === e.title).length === 1,
+    );
+    const labels = ["NO PLAY", "FAILED", "A-CLEAR", "E-CLEAR", "CLEAR", "H-CLEAR", "EXH-CLEAR", "F-COMBO"];
+    const assigned = LAMPS.map((lamp, i) => ({ ...singles[i]!, lamp, label: labels[i] }));
+    const missing = singles[LAMPS.length]!;
+    await upload(file(infinitasCsv(assigned.map((e) => infinitasRow(e.title, { [e.difficulty]: e.lamp })))));
+
+    const list = await screen.findByRole("list", { name: "INFINITAS 専用の ☆12" });
+    const status = (title: string) =>
+      within(list)
+        .getAllByRole("listitem")
+        .find((e) => e.querySelector(".title")!.textContent === title)!
+        .querySelector<HTMLElement>("[data-lamp]")!;
+    for (const { title, lamp, label } of assigned) {
+      expect(status(title).dataset.lamp).toBe(lamp);
+      expect(status(title).textContent).toBe(label);
+    }
+    expect(status(missing.title).dataset.lamp).toBe("NO PLAY");
+    expect(status(missing.title).textContent).toBe("NO PLAY");
+  });
+
+  it("ランプの背景色は互いに違い、文字色とのコントラスト比は 4.5 以上", () => {
+    const css = readFileSync("src/ui/style.css", "utf8");
+    const luminance = (hex: string) => {
+      const [r, g, b] = [1, 3, 5]
+        .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+        .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+    };
+    const backgrounds = LAMPS.map((lamp) => {
+      const rule = css.match(new RegExp(`\\.lamp\\[data-lamp="${lamp}"\\] \\{([^}]*)\\}`))?.[1] ?? "";
+      const background = rule.match(/background: (#[0-9a-f]{6});/)?.[1];
+      const color = rule.match(/[^-]color: (#[0-9a-f]{6});/)?.[1];
+      if (!background || !color) throw new Error(`${lamp} の色がない`);
+      const [light, dark] = [luminance(background), luminance(color)].sort((a, b) => b - a);
+      expect((light! + 0.05) / (dark! + 0.05), lamp).toBeGreaterThanOrEqual(4.5);
+      return background;
+    });
+    expect(new Set(backgrounds).size).toBe(LAMPS.length);
   });
 });
