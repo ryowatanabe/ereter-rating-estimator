@@ -22,20 +22,28 @@ interface ListItem {
   lamp?: Lamp;
 }
 
+/** クリア状況付きの項目。CSV に曲がなければ (null) NO PLAY とする */
+function lampItem(key: string, title: string, difficulty: Difficulty, csvLamp: Lamp | null): ListItem {
+  const lamp = csvLamp ?? "NO PLAY";
+  return { key, title, difficulty, note: LAMP_LABELS[lamp], lamp };
+}
+
 export function Breakdown({ matches, infinitasOnly }: { matches: ChartMatch[]; infinitasOnly: InfinitasOnlyMatch[] }) {
   const select = (status: MatchStatus): ListItem[] =>
     matches
       .filter((m) => m.status === status)
       .map(({ chart, reason }) => ({ key: String(chart.chart_id), title: chart.title, difficulty: chart.difficulty, note: reason }));
+  const used = matches
+    .filter((m) => m.status === "used")
+    .map(({ chart, lamp }) => lampItem(String(chart.chart_id), chart.title, chart.difficulty, lamp));
   const unplayed = select("unplayed");
   const acOnly = select("ac-only");
   const excluded = select("excluded");
-  const infinitas = infinitasOnly.map(({ title, difficulty, lamp: csvLamp }): ListItem => {
-    const lamp = csvLamp ?? "NO PLAY";
-    return { key: `${title}\t${difficulty}`, title, difficulty, note: LAMP_LABELS[lamp], lamp };
-  });
+  const infinitas = infinitasOnly.map(({ title, difficulty, lamp }) =>
+    lampItem(`${title}\t${difficulty}`, title, difficulty, lamp),
+  );
   const rows: [label: string, english: string, count: number][] = [
-    ["計算に使用", "USED", select("used").length],
+    ["計算に使用", "USED", used.length],
     ["未プレイ", "UNPLAYED", unplayed.length],
     ["AC 専用", "AC ONLY", acOnly.length],
     // 個別の除外は普段は登録がないため、あるときだけ出す
@@ -59,6 +67,11 @@ export function Breakdown({ matches, infinitasOnly }: { matches: ChartMatch[]; i
           </div>
         ))}
       </dl>
+      <ChartList
+        label="計算に使用した譜面"
+        description="プレイ済みで、レーティングの推定に使った譜面です。FAILED の譜面も含みます。"
+        items={used}
+      />
       <ChartList
         label="未プレイの譜面"
         description="INFINITAS に収録されていて、まだプレイしていない譜面です。CSV に曲がない (曲ごと未プレイの) 譜面も含みます。"

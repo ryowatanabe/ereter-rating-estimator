@@ -88,6 +88,31 @@ describe("画面", () => {
     expect(titles).toHaveLength(params.charts.length - 1);
   });
 
+  it("計算に使用した譜面を、クリア状況付きで一覧に出す", async () => {
+    // ☆12 の譜面が 1 つだけの曲に、すべてのランプを 1 つずつ割り当てる (NO PLAY は計算に使わない)
+    const single = params.charts.filter((c) => params.charts.filter((d) => d.title === c.title).length === 1);
+    await upload(file(csvFromLamps(LAMPS.map((_, code): [number, number] => [single[code]!.chart_id, code]))));
+
+    const breakdown = await screen.findByRole("region", { name: "譜面の内訳" });
+    const items = within(within(breakdown).getByRole("list", { name: "計算に使用した譜面" })).getAllByRole("listitem");
+    const shown = Object.fromEntries(
+      items.map((e) => {
+        const badge = e.querySelector<HTMLElement>("[data-lamp]")!;
+        return [e.querySelector(".title")!.textContent, [badge.dataset.lamp, badge.textContent]];
+      }),
+    );
+    const labels = ["NO PLAY", "FAILED", "A-CLEAR", "E-CLEAR", "CLEAR", "H-CLEAR", "EXH-CLEAR", "F-COMBO"];
+    expect(shown).toEqual(
+      Object.fromEntries(LAMPS.slice(1).map((lamp, i) => [single[i + 1]!.title, [lamp, labels[i + 1]]])),
+    );
+  });
+
+  it("計算に使用した譜面がなければ、その一覧を出さない", async () => {
+    await upload(file(csvFromLamps([[params.charts[0]!.chart_id, 0]])));
+    const breakdown = await screen.findByRole("region", { name: "譜面の内訳" });
+    expect(within(breakdown).queryByRole("list", { name: "計算に使用した譜面" })).toBeNull();
+  });
+
   it("譜面の一覧では、譜面種別ごとに色分けするバッジを付ける", async () => {
     // HYPER・ANOTHER・LEGGENDARIA を 1 譜面ずつ NO PLAY にする
     const picks = (["HYPER", "ANOTHER", "LEGGENDARIA"] as const).map(
