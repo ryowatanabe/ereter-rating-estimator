@@ -140,6 +140,7 @@ h2 {
 
 .button:focus-within,
 summary:focus-visible,
+select:focus-visible,
 th button:focus-visible,
 a:focus-visible {
   outline: 2px solid var(--focus);
@@ -191,6 +192,28 @@ a:focus-visible {
   color: #ffb3bf;
   margin: 0 0 20px;
   padding: 14px 20px;
+}
+
+/* 課題ランプと会心のランプ */
+
+.heading {
+  align-items: baseline;
+  display: flex;
+  justify-content: space-between;
+}
+
+.heading label {
+  color: var(--label);
+  font-size: 13px;
+}
+
+.heading select {
+  background: var(--button);
+  border: 1px solid var(--button-line);
+  border-radius: 6px;
+  color: inherit;
+  font: inherit;
+  padding: 3px 6px;
 }
 
 /* 譜面の内訳 */

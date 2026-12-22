@@ -1,20 +1,9 @@
 import { useState } from "react";
 import type { ChartMatch, InfinitasOnlyMatch, MatchStatus } from "../core/matching/match";
 import { GAUGES, type Gauge } from "../core/rating/params";
-import type { UnofficialLevelLookup } from "./settings";
 import { DIFFICULTIES, LAMPS, type Difficulty, type Lamp } from "../core/types";
-
-/** ゲーム内で使われる短い表記 */
-const LAMP_LABELS: Record<Lamp, string> = {
-  "NO PLAY": "NO PLAY",
-  FAILED: "FAILED",
-  "ASSIST CLEAR": "A-CLEAR",
-  "EASY CLEAR": "E-CLEAR",
-  CLEAR: "CLEAR",
-  "HARD CLEAR": "H-CLEAR",
-  "EX HARD CLEAR": "EXH-CLEAR",
-  "FULLCOMBO CLEAR": "F-COMBO",
-};
+import { DifficultyBadge, LampBadge } from "./badges";
+import type { UnofficialLevelLookup } from "./settings";
 
 interface Row {
   key: string;
@@ -183,19 +172,9 @@ function ChartTable({ label, rows }: { label: string; rows: Row[] }) {
           <tr key={key}>
             <td className="title">{title}</td>
             <td>
-              <span className="difficulty" data-difficulty={difficulty}>
-                {difficulty}
-              </span>
+              <DifficultyBadge difficulty={difficulty} />
             </td>
-            {hasLamp && (
-              <td>
-                {lamp && (
-                  <span className="lamp" data-lamp={lamp}>
-                    {LAMP_LABELS[lamp]}
-                  </span>
-                )}
-              </td>
-            )}
+            {hasLamp && <td>{lamp && <LampBadge lamp={lamp} />}</td>}
             <td className="level">{unofficial?.toFixed(1) ?? "—"}</td>
             {hasLevels &&
               GAUGES.map((g) => (

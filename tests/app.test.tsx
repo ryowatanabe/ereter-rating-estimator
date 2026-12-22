@@ -396,6 +396,52 @@ describe("本番の設定", () => {
     ]);
   });
 
+  it("課題ランプと会心のランプを、件数を変えて表示できる", async () => {
+    // INFINITAS にある譜面を EC の低い順に並べ、易しい 40 譜面を HARD CLEAR、次の 40 譜面を FAILED にする
+    const charts = params.charts
+      .filter((c) => !infinitasCharts.ac_only.some((a) => a.chart_id === c.chart_id))
+      .sort((a, b) => a.ec - b.ec);
+    const code = new Map(charts.map((c, i): [number, number] => [c.chart_id, i < 40 ? 5 : i < 80 ? 1 : 0]));
+    await upload(file(csvFromLamps([...code].filter(([, lamp]) => lamp > 0))));
+
+    const section = await screen.findByRole("region", { name: "課題ランプと会心のランプ" });
+    const cells = (name: string) =>
+      rowsOf(within(section).getByRole("table", { name })).map((row) => [...row.querySelectorAll("td")].map((e) => e.textContent));
+    const unofficialOf = (id: number) => unofficialLevels.charts.find((c) => c.chart_id === id)!.level.toFixed(1);
+    const goals = charts
+      .flatMap((c) => [
+        ...(code.get(c.chart_id) === 5 ? [] : [{ c, label: "E-CLEAR", level: c.ec }, { c, label: "H-CLEAR", level: c.hc }]),
+        { c, label: "EXH-CLEAR", level: c.exh },
+      ])
+      .sort((a, b) => a.level - b.level || a.c.chart_id - b.c.chart_id)
+      .map(({ c, label, level }) => [
+        c.title, c.difficulty, { 5: "H-CLEAR", 1: "FAILED", 0: "NO PLAY" }[code.get(c.chart_id)!], label, level.toFixed(2), unofficialOf(c.chart_id),
+      ]);
+    const bests = charts
+      .slice(0, 40)
+      .flatMap((c) => [{ c, label: "E-CLEAR", level: c.ec }, { c, label: "H-CLEAR", level: c.hc }])
+      .sort((a, b) => b.level - a.level || a.c.chart_id - b.c.chart_id)
+      .map(({ c, label, level }) => [c.title, c.difficulty, label, level.toFixed(2), unofficialOf(c.chart_id)]);
+
+    // 最初は 20 件
+    expect(cells("課題ランプ")).toEqual(goals.slice(0, 20));
+    expect(cells("会心のランプ")).toEqual(bests.slice(0, 20));
+    for (const count of [10, 15, 25, 30]) {
+      await userEvent.selectOptions(within(section).getByRole("combobox", { name: "表示件数" }), String(count));
+      expect(cells("課題ランプ")).toEqual(goals.slice(0, count));
+      expect(cells("会心のランプ")).toEqual(bests.slice(0, count));
+    }
+  });
+
+  it("獲得したランプがなければ、会心のランプは表の代わりにその旨を出す", async () => {
+    const chart = params.charts.find((c) => !infinitasCharts.ac_only.some((a) => a.chart_id === c.chart_id))!;
+    await upload(file(csvFromLamps([[chart.chart_id, 1]])));
+    const section = await screen.findByRole("region", { name: "課題ランプと会心のランプ" });
+    expect(within(section).queryByRole("table", { name: "会心のランプ" })).toBeNull();
+    expect(section.textContent).toContain("まだありません");
+    expect(within(section).getByRole("table", { name: "課題ランプ" })).toBeTruthy();
+  });
+
   it("ランプの背景色は互いに違い、文字色とのコントラスト比は 4.5 以上", () => {
     const css = readFileSync("src/ui/style.css", "utf8");
     const luminance = (hex: string) => {
