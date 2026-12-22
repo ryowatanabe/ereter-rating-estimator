@@ -571,6 +571,16 @@ describe("本番の設定", () => {
     );
   });
 
+  it("省略されても読めるよう、すべての一覧の曲名に全文を付ける", async () => {
+    const chart = params.charts.find((c) => !infinitasCharts.ac_only.some((a) => a.chart_id === c.chart_id))!;
+    await upload(file(csvFromLamps([[chart.chart_id, 5]])));
+    await screen.findByRole("region", { name: "譜面の内訳" });
+    const cells = [...document.querySelectorAll<HTMLElement>("td.title")];
+    // 課題ランプ・会心のランプ・内訳の 4 つの一覧
+    expect(new Set(cells.map((e) => e.closest("table")!.getAttribute("aria-label"))).size).toBe(6);
+    for (const cell of cells) expect(cell.title).toBe(cell.textContent);
+  });
+
   it("ランプの背景色は互いに違い、文字色とのコントラスト比は 4.5 以上", () => {
     const css = readFileSync("src/ui/style.css", "utf8");
     const luminance = (hex: string) => {

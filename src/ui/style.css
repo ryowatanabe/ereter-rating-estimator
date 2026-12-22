@@ -505,8 +505,11 @@ a:focus-visible {
   content: "▼" / "";
 }
 
+/* 残りの幅をすべて使い、収まらない曲名は省略する (max-width: 0 で、曲名の長さが列の幅に影響しないようにする) */
 .chart-list td.title {
-  white-space: normal;
+  max-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   width: 100%;
 }
 
