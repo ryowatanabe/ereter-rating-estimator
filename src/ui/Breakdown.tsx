@@ -170,7 +170,9 @@ function ChartTable({ label, rows }: { label: string; rows: Row[] }) {
       <tbody>
         {sortRows(rows, sort.key, sort.descending).map(({ key, title, difficulty, lamp, unofficial, levels, reason }) => (
           <tr key={key}>
-            <td className="title">{title}</td>
+            <td className="title" title={title}>
+              {title}
+            </td>
             <td>
               <DifficultyBadge difficulty={difficulty} />
             </td>

@@ -83,7 +83,9 @@ function LampList({ label, description, entries, lampHeader, showCurrent = false
           <tbody>
             {entries.map(({ match: { chart, lamp }, gauge, level }) => (
               <tr key={`${chart.chart_id}-${gauge}`}>
-                <td className="title">{chart.title}</td>
+                <td className="title" title={chart.title}>
+                  {chart.title}
+                </td>
                 <td>
                   <DifficultyBadge difficulty={chart.difficulty} />
                 </td>
