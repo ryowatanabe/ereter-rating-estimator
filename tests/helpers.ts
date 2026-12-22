@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { parseRatingParams } from "../src/core/rating/params";
+import { parseRatingParams, type Gauge } from "../src/core/rating/params";
 
 const read = (name: string): unknown =>
   JSON.parse(readFileSync(join(import.meta.dirname, "../data", name), "utf8"));
@@ -23,6 +23,7 @@ export interface TestVectors {
       abs_error_p90: number;
     };
   }[];
+  clear_probability_vectors: { chart_id: number; gauge: Gauge; rating: number; expected: number }[];
 }
 
 export const loadRawParams = () => read("rating_params.json") as Record<string, unknown>;
