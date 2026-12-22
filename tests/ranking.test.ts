@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ChartMatch, MatchStatus } from "../src/core/matching/match";
-import { countByLevel } from "../src/core/ranking/distribution";
+import { countByLevel, countLampsByLevel } from "../src/core/ranking/distribution";
 import { rankLamps } from "../src/core/ranking/lamps";
 import type { Lamp } from "../src/core/types";
 import { loadParams } from "./helpers";
@@ -81,5 +81,26 @@ describe("難易度帯ごとの獲得状況", () => {
 
   it("AC 専用と除外の譜面は数えず、対象がなければ空を返す", () => {
     expect(countByLevel([match(1, [1, 2, 3], "CLEAR", "ac-only"), match(2, [1, 2, 3], "CLEAR", "excluded")], threshold, 1)).toEqual([]);
+  });
+});
+
+describe("非公式難易度ごとのクリアランプ", () => {
+  it("難易度ごとにランプの譜面数を数え、難易度の昇順で返す。値のない譜面は数えない", () => {
+    const rows = countLampsByLevel([
+      { level: 12.3, lamp: "CLEAR" },
+      { level: 11.8, lamp: null },
+      { level: 12.3, lamp: "CLEAR" },
+      { level: undefined, lamp: "HARD CLEAR" },
+      { level: 12.3, lamp: "FULLCOMBO CLEAR" },
+      { level: 11.8, lamp: "NO PLAY" },
+    ]);
+    expect(rows.map((r) => [r.level, r.total])).toEqual([[11.8, 2], [12.3, 3]]);
+    // CSV に曲がない (null) 譜面は NO PLAY に数える
+    expect(rows[0]!.counts).toMatchObject({ "NO PLAY": 2, CLEAR: 0 });
+    expect(rows[1]!.counts).toMatchObject({ "NO PLAY": 0, CLEAR: 2, "HARD CLEAR": 0, "FULLCOMBO CLEAR": 1 });
+  });
+
+  it("対象がなければ空を返す", () => {
+    expect(countLampsByLevel([{ level: undefined, lamp: "CLEAR" }])).toEqual([]);
   });
 });

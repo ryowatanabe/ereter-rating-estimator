@@ -1,5 +1,6 @@
 import type { ChartMatch } from "../matching/match";
 import type { Gauge } from "../rating/params";
+import { LAMPS, type Lamp } from "../types";
 import { listLamps } from "./lamps";
 
 export type GaugeCounts = Record<Gauge, number>;
@@ -45,4 +46,33 @@ export function countByLevel(
     target.total += 1;
   }
   return bands;
+}
+
+export interface LevelLamps {
+  level: number;
+  counts: Record<Lamp, number>;
+  total: number;
+}
+
+/** 難易度ごとに、クリアランプ別の譜面数を数える。難易度の値のない譜面は数えない */
+export function countLampsByLevel(
+  charts: readonly {
+    level: number | undefined;
+    /** CSV に曲がなければ null (NO PLAY に数える) */
+    lamp: Lamp | null;
+  }[],
+): LevelLamps[] {
+  const rows = new Map<number, LevelLamps>();
+  for (const { level, lamp } of charts) {
+    if (level === undefined) continue;
+    const row = rows.get(level) ?? {
+      level,
+      counts: Object.fromEntries(LAMPS.map((l) => [l, 0])) as Record<Lamp, number>,
+      total: 0,
+    };
+    row.counts[lamp ?? "NO PLAY"] += 1;
+    row.total += 1;
+    rows.set(level, row);
+  }
+  return [...rows.values()].sort((a, b) => a.level - b.level);
 }
