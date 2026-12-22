@@ -20,15 +20,6 @@
   --hyper: #ffd45e;
   --another: #ff6f7d;
   --leggendaria: #c99bff;
-  /* クリア状況。IIDX のクリアランプの色に合わせる */
-  --lamp-no-play: #8494a8;
-  --lamp-failed: #d9776a;
-  --lamp-assist: #c08cf0;
-  --lamp-easy: #6fdc7c;
-  --lamp-clear: #6aa9ff;
-  --lamp-hard: #ffffff;
-  --lamp-ex-hard: #ffe14d;
-  --lamp-full-combo: #5ff0f0;
   font-family: "Segoe UI", system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif;
   line-height: 1.7;
   background: var(--bg);
@@ -281,6 +272,7 @@ a:focus-visible {
 
 /* 曲名を左、譜面種別を右にそろえる。長い曲名はバッジの左で折り返す */
 .chart-list li {
+  align-content: start;
   align-items: baseline;
   column-gap: 8px;
   display: grid;
@@ -316,40 +308,58 @@ a:focus-visible {
   grid-column: 1 / -1;
 }
 
+/* クリア状況。背景を IIDX のクリアランプの色に合わせ、文字は背景ごとに読みやすい方 (白か濃紺) にする */
 .lamp {
+  border-radius: 4px;
+  font-size: 10px;
   font-weight: 700;
+  grid-column: 1 / -1;
+  justify-self: start;
+  letter-spacing: 0.06em;
+  line-height: 1.7;
+  min-width: 5.5rem;
+  padding: 0 7px;
+  text-align: center;
 }
 
 .lamp[data-lamp="NO PLAY"] {
-  color: var(--lamp-no-play);
+  background: #3a4657;
+  color: #dbe4f0;
 }
 
 .lamp[data-lamp="FAILED"] {
-  color: var(--lamp-failed);
+  background: #a32a2a;
+  color: #ffffff;
 }
 
 .lamp[data-lamp="ASSIST CLEAR"] {
-  color: var(--lamp-assist);
+  background: #8a4fc4;
+  color: #ffffff;
 }
 
 .lamp[data-lamp="EASY CLEAR"] {
-  color: var(--lamp-easy);
+  background: #4fc963;
+  color: #0b1220;
 }
 
 .lamp[data-lamp="CLEAR"] {
-  color: var(--lamp-clear);
+  background: #2566cc;
+  color: #ffffff;
 }
 
 .lamp[data-lamp="HARD CLEAR"] {
-  color: var(--lamp-hard);
+  background: #ffffff;
+  color: #0b1220;
 }
 
 .lamp[data-lamp="EX HARD CLEAR"] {
-  color: var(--lamp-ex-hard);
+  background: #ffd91f;
+  color: #0b1220;
 }
 
 .lamp[data-lamp="FULLCOMBO CLEAR"] {
-  color: var(--lamp-full-combo);
+  background: #4fe3ea;
+  color: #0b1220;
 }
 
 /* フッター */

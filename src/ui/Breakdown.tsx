@@ -1,6 +1,18 @@
 import type { ChartMatch, InfinitasOnlyMatch, MatchStatus } from "../core/matching/match";
 import type { Difficulty, Lamp } from "../core/types";
 
+/** ゲーム内で使われる短い表記 */
+const LAMP_LABELS: Record<Lamp, string> = {
+  "NO PLAY": "NO PLAY",
+  FAILED: "FAILED",
+  "ASSIST CLEAR": "A-CLEAR",
+  "EASY CLEAR": "E-CLEAR",
+  CLEAR: "CLEAR",
+  "HARD CLEAR": "H-CLEAR",
+  "EX HARD CLEAR": "EXH-CLEAR",
+  "FULLCOMBO CLEAR": "F-COMBO",
+};
+
 interface ListItem {
   key: string;
   title: string;
@@ -20,7 +32,7 @@ export function Breakdown({ matches, infinitasOnly }: { matches: ChartMatch[]; i
   const excluded = select("excluded");
   const infinitas = infinitasOnly.map(({ title, difficulty, lamp: csvLamp }): ListItem => {
     const lamp = csvLamp ?? "NO PLAY";
-    return { key: `${title}\t${difficulty}`, title, difficulty, note: lamp === "NO PLAY" ? "未プレイ" : lamp, lamp };
+    return { key: `${title}\t${difficulty}`, title, difficulty, note: LAMP_LABELS[lamp], lamp };
   });
   const rows: [label: string, english: string, count: number][] = [
     ["計算に使用", "USED", select("used").length],
@@ -83,7 +95,7 @@ function ChartList({ label, description, items }: { label: string; description: 
               {difficulty}
             </span>
             {note && (
-              <small className={lamp ? "reason lamp" : "reason"} data-lamp={lamp}>
+              <small className={lamp ? "lamp" : "reason"} data-lamp={lamp}>
                 {note}
               </small>
             )}
