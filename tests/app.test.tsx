@@ -389,10 +389,10 @@ describe("本番の設定", () => {
 
     const breakdown = await screen.findByRole("region", { name: "譜面の内訳" });
     expect(within(breakdown).getAllByRole("term").map((e) => e.textContent)).toEqual([
-      "計算に使用", "未プレイ", "AC 専用", "除外", "INFINITAS 専用",
+      "計算に使用", "未プレイ", "AC 専用", "INFINITAS 専用", "除外",
     ]);
     expect(within(breakdown).getAllByRole("table").map((e) => e.getAttribute("aria-label"))).toEqual([
-      "計算に使用した譜面", "未プレイの譜面", "AC 専用の譜面", "除外した譜面", "INFINITAS 専用の ☆12",
+      "計算に使用した譜面", "未プレイの譜面", "AC 専用の譜面", "INFINITAS 専用の ☆12", "除外した譜面",
     ]);
   });
 

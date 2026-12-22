@@ -82,9 +82,9 @@ export function Breakdown({ matches, infinitasOnly, unofficialLevels }: Props) {
     ["計算に使用", "USED", used.length],
     ["未プレイ", "UNPLAYED", unplayed.length],
     ["AC 専用", "AC ONLY", acOnly.length],
+    ["INFINITAS 専用", "INFINITAS ONLY", infinitas.length],
     // 個別の除外は普段は登録がないため、あるときだけ出す
     ...(excluded.length > 0 ? [["除外", "EXCLUDED", excluded.length] as [string, string, number]] : []),
-    ["INFINITAS 専用", "INFINITAS ONLY", infinitas.length],
   ];
 
   return (
@@ -118,12 +118,12 @@ export function Breakdown({ matches, infinitasOnly, unofficialLevels }: Props) {
         description="ereter.net の難易度表にあり、INFINITAS には ☆12 として収録されていない譜面です。INFINITAS で別のレベルの旧譜面をプレイしていても、計算には使いません。"
         rows={acOnly}
       />
-      <ChartList label="除外した譜面" description="個別の理由で計算に使っていない譜面です。" rows={excluded} />
       <ChartList
         label="INFINITAS 専用の ☆12"
         description="INFINITAS では ☆12 ですが、ereter.net の難易度表にない譜面です。EC / HC / EXH の値がないため、計算には使いません。「非公式」は、非公式難易度表に載っている譜面だけに出します。"
         rows={infinitas}
       />
+      <ChartList label="除外した譜面" description="個別の理由で計算に使っていない譜面です。" rows={excluded} />
     </section>
   );
 }
