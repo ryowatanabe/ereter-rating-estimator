@@ -20,6 +20,15 @@
   --hyper: #ffd45e;
   --another: #ff6f7d;
   --leggendaria: #c99bff;
+  /* クリア状況。IIDX のクリアランプの色に合わせる */
+  --lamp-no-play: #8494a8;
+  --lamp-failed: #d9776a;
+  --lamp-assist: #c08cf0;
+  --lamp-easy: #6fdc7c;
+  --lamp-clear: #6aa9ff;
+  --lamp-hard: #ffffff;
+  --lamp-ex-hard: #ffe14d;
+  --lamp-full-combo: #5ff0f0;
   font-family: "Segoe UI", system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif;
   line-height: 1.7;
   background: var(--bg);
@@ -305,6 +314,42 @@ a:focus-visible {
 .reason {
   color: var(--muted);
   grid-column: 1 / -1;
+}
+
+.lamp {
+  font-weight: 700;
+}
+
+.lamp[data-lamp="NO PLAY"] {
+  color: var(--lamp-no-play);
+}
+
+.lamp[data-lamp="FAILED"] {
+  color: var(--lamp-failed);
+}
+
+.lamp[data-lamp="ASSIST CLEAR"] {
+  color: var(--lamp-assist);
+}
+
+.lamp[data-lamp="EASY CLEAR"] {
+  color: var(--lamp-easy);
+}
+
+.lamp[data-lamp="CLEAR"] {
+  color: var(--lamp-clear);
+}
+
+.lamp[data-lamp="HARD CLEAR"] {
+  color: var(--lamp-hard);
+}
+
+.lamp[data-lamp="EX HARD CLEAR"] {
+  color: var(--lamp-ex-hard);
+}
+
+.lamp[data-lamp="FULLCOMBO CLEAR"] {
+  color: var(--lamp-full-combo);
 }
 
 /* フッター */

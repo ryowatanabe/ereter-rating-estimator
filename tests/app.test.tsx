@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import aliases from "../data/aliases.json";
 import infinitasCharts from "../data/infinitas_charts.json";
@@ -223,5 +224,38 @@ describe("本番の設定", () => {
     const counts = within(screen.getByRole("region", { name: "譜面の内訳" })).getAllByRole("term");
     const infCount = counts.find((t) => t.textContent === "INFINITAS 専用")!.nextElementSibling!.textContent!;
     expect(parseInt(infCount, 10)).toBe(infinitasCharts.infinitas_only.length);
+  });
+
+  it("INFINITAS 専用の ☆12 のクリア状況は、ランプごとに色分けする", async () => {
+    // 1 曲に 1 譜面の曲を使い、LAMPS を 1 つずつ割り当てる。最後の 1 曲は CSV に載せない
+    const singles = infinitasCharts.infinitas_only.filter(
+      (e, _, all) => all.filter((x) => x.title === e.title).length === 1,
+    );
+    const assigned = LAMPS.map((lamp, i) => ({ ...singles[i]!, lamp }));
+    const missing = singles[LAMPS.length]!;
+    await upload(file(infinitasCsv(assigned.map((e) => infinitasRow(e.title, { [e.difficulty]: e.lamp })))));
+
+    const list = await screen.findByRole("list", { name: "INFINITAS 専用の ☆12" });
+    const status = (title: string) =>
+      within(list)
+        .getAllByRole("listitem")
+        .find((e) => e.querySelector(".title")!.textContent === title)!
+        .querySelector<HTMLElement>("[data-lamp]")!;
+    for (const { title, lamp } of assigned) {
+      expect(status(title).dataset.lamp).toBe(lamp);
+      expect(status(title).textContent).toBe(lamp === "NO PLAY" ? "未プレイ" : lamp);
+    }
+    expect(status(missing.title).dataset.lamp).toBe("NO PLAY");
+    expect(status(missing.title).textContent).toBe("未プレイ");
+  });
+
+  it("すべてのランプに、互いに違う色を定義している", () => {
+    const css = readFileSync("src/ui/style.css", "utf8");
+    const colors = LAMPS.map((lamp) => {
+      const name = css.match(new RegExp(`\\.lamp\\[data-lamp="${lamp}"\\] \\{\\s*color: var\\((--[a-z-]+)\\);`))?.[1];
+      return css.match(new RegExp(`${name}: (#[0-9a-f]{6});`))?.[1];
+    });
+    expect(colors).not.toContain(undefined);
+    expect(new Set(colors).size).toBe(LAMPS.length);
   });
 });
