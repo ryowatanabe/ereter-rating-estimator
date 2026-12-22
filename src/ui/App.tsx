@@ -2,6 +2,7 @@ import { useState, type DragEvent } from "react";
 import { CsvError } from "../core/csv/parse";
 import { evaluateCsv, type Evaluation } from "../core/evaluate";
 import { Breakdown } from "./Breakdown";
+import { Highlights } from "./Highlights";
 import { Result } from "./Result";
 import type { MatchSettings } from "../core/matching/match";
 import { matchSettings as defaultSettings, params, unofficialLevels } from "./settings";
@@ -87,7 +88,14 @@ export function App({ settings = defaultSettings }: { settings?: MatchSettings }
         )}
         {state.kind === "done" &&
           (state.evaluation.estimate ? (
-            <Result estimate={state.evaluation.estimate} fileName={state.fileName} params={params} />
+            <>
+              <Result estimate={state.evaluation.estimate} fileName={state.fileName} params={params} />
+              <Highlights
+                matches={state.evaluation.matches}
+                threshold={params.features.gauge_threshold}
+                unofficialLevels={unofficialLevels}
+              />
+            </>
           ) : (
             <p role="alert" className="error">
               {NO_CHARTS_MESSAGE}
