@@ -216,6 +216,163 @@ a:focus-visible {
   padding: 3px 6px;
 }
 
+/* 難易度別の獲得状況 */
+
+/* 獲得済みはクリアランプの色。未獲得は同じ系統の暗い色に斜線を重ねる。
+   6 色は、色覚の違いがあっても互いに見分けられることを確かめて選んだ */
+[data-fill="earned-ec"] {
+  background: #4fc963;
+}
+
+[data-fill="earned-hc"] {
+  background: #ffffff;
+}
+
+[data-fill="earned-exh"] {
+  background: #ffd91f;
+}
+
+[data-fill^="unearned"] {
+  background-image: repeating-linear-gradient(135deg, transparent 0 4px, #0c142266 4px 6px);
+}
+
+[data-fill="unearned-ec"] {
+  background-color: #1c6040;
+}
+
+[data-fill="unearned-hc"] {
+  background-color: #7d8aa0;
+}
+
+[data-fill="unearned-exh"] {
+  background-color: #946400;
+}
+
+.legend,
+.tooltip ul {
+  display: grid;
+  font-size: 12px;
+  gap: 2px 18px;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(3, auto);
+  justify-content: start;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.legend {
+  color: var(--label);
+  margin: 12px 0;
+}
+
+.swatch {
+  border-radius: 3px;
+  display: inline-block;
+  height: 12px;
+  margin-right: 6px;
+  vertical-align: -1px;
+  width: 18px;
+}
+
+.distribution {
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 14px;
+  width: 100%;
+}
+
+.distribution th,
+.distribution td {
+  color: var(--label);
+  font-weight: 400;
+  padding: 0;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.distribution thead th {
+  font-size: 11px;
+}
+
+.distribution th:nth-child(2) {
+  width: 100%;
+}
+
+.distribution .level {
+  color: var(--text);
+  text-align: right;
+}
+
+.distribution thead .level {
+  color: var(--label);
+}
+
+.scale {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* 触れやすいよう、棒より広い範囲で反応させる */
+.bar {
+  padding: 5px 0;
+  position: relative;
+}
+
+.distribution .scale,
+.distribution .bar {
+  margin: 0 14px;
+}
+
+.stack {
+  border-radius: 4px;
+  display: flex;
+  gap: 2px;
+  height: 16px;
+  overflow: hidden;
+}
+
+/* 幅は件数だけで決める */
+.stack > span {
+  flex-basis: 0;
+  min-width: 0;
+}
+
+.tooltip {
+  background: var(--panel-inset);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px #0008;
+  color: var(--label);
+  left: 50%;
+  padding: 8px 12px;
+  pointer-events: none;
+  position: absolute;
+  top: 100%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.tooltip.above {
+  bottom: 100%;
+  top: auto;
+}
+
+.tooltip p {
+  color: var(--text);
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+.tooltip b {
+  color: var(--text);
+}
+
+.chart-list .line {
+  display: block;
+}
+
 /* 譜面の内訳 */
 
 .counters {

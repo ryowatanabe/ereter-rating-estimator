@@ -8,15 +8,30 @@ export interface RankedLamp {
   gauge: Gauge;
   /** そのランプの ereter の難易度 */
   level: number;
+  /** 獲得済みか */
+  earned: boolean;
 }
 
 /**
- * INFINITAS にある譜面のランプを獲得済みと未獲得に分け、ereter の難易度で並べる。
+ * INFINITAS にある譜面 (未プレイを含む) のランプを、獲得済みかどうかを付けて並べる。
  * フルコンボには難易度の値がないため、対象にしない。
  */
-export function rankLamps(
+export function listLamps(
   matches: readonly ChartMatch[],
   /** ランプを獲得したとみなす最小のランプコード */
+  threshold: Readonly<Record<Gauge, number>>,
+): RankedLamp[] {
+  return matches
+    .filter((m) => m.status === "used" || m.status === "unplayed")
+    .flatMap((match) => {
+      const code = LAMPS.indexOf(match.lamp ?? "NO PLAY");
+      return GAUGES.map((gauge) => ({ match, gauge, level: match.chart[gauge], earned: code >= threshold[gauge] }));
+    });
+}
+
+/** 獲得済みと未獲得のランプを、それぞれ ereter の難易度で並べる */
+export function rankLamps(
+  matches: readonly ChartMatch[],
   threshold: Readonly<Record<Gauge, number>>,
 ): {
   /** 難易度の低い順。未プレイの譜面も含む */
@@ -24,13 +39,10 @@ export function rankLamps(
   /** 難易度の高い順 */
   earned: RankedLamp[];
 } {
-  const entries = matches
-    .filter((m) => m.status === "used" || m.status === "unplayed")
-    .flatMap((match) => GAUGES.map((gauge): RankedLamp => ({ match, gauge, level: match.chart[gauge] })));
-  const isEarned = ({ match, gauge }: RankedLamp) => LAMPS.indexOf(match.lamp ?? "NO PLAY") >= threshold[gauge];
+  const lamps = listLamps(matches, threshold);
   const byId = (a: RankedLamp, b: RankedLamp) => a.match.chart.chart_id - b.match.chart.chart_id;
   return {
-    unearned: entries.filter((e) => !isEarned(e)).sort((a, b) => a.level - b.level || byId(a, b)),
-    earned: entries.filter(isEarned).sort((a, b) => b.level - a.level || byId(a, b)),
+    unearned: lamps.filter((e) => !e.earned).sort((a, b) => a.level - b.level || byId(a, b)),
+    earned: lamps.filter((e) => e.earned).sort((a, b) => b.level - a.level || byId(a, b)),
   };
 }
