@@ -6,6 +6,8 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import aliases from "../data/aliases.json";
 import infinitasCharts from "../data/infinitas_charts.json";
 import unofficialLevels from "../data/unofficial_levels.json";
+import { estimateRating } from "../src/core/rating/estimate";
+import { clearProbabilities } from "../src/core/rating/probability";
 import { LAMPS } from "../src/core/types";
 import { App } from "../src/ui/App";
 import { matchSettings } from "../src/ui/settings";
@@ -401,8 +403,11 @@ describe("本番の設定", () => {
     await upload(file(csvFromLamps([...code].filter(([, lamp]) => lamp > 0))));
 
     const section = await screen.findByRole("region", { name: "課題ランプと会心のランプ" });
+    // 獲得率の列 (最後) は、別のテストで確かめる
     const cells = (name: string) =>
-      rowsOf(within(section).getByRole("table", { name })).map((row) => [...row.querySelectorAll("td")].map((e) => e.textContent));
+      rowsOf(within(section).getByRole("table", { name })).map((row) =>
+        [...row.querySelectorAll("td")].slice(0, -1).map((e) => e.textContent),
+      );
     const goals = charts
       .flatMap((c) => [
         ...(code.get(c.chart_id) === 5 ? [] : [{ c, label: "E-CLEAR", level: c.ec }, { c, label: "H-CLEAR", level: c.hc }]),
@@ -420,8 +425,8 @@ describe("本番の設定", () => {
 
     const columns = (name: string) =>
       [...within(section).getByRole("table", { name }).querySelectorAll("thead th")].map((e) => e.textContent);
-    expect(columns("課題ランプ")).toEqual(["曲名", "譜面", "現在", "目標", "難易度"]);
-    expect(columns("会心のランプ")).toEqual(["曲名", "譜面", "獲得ランプ", "難易度"]);
+    expect(columns("課題ランプ")).toEqual(["曲名", "譜面", "現在", "目標", "難易度", "登録者の獲得率"]);
+    expect(columns("会心のランプ")).toEqual(["曲名", "譜面", "獲得ランプ", "難易度", "登録者の獲得率"]);
 
     // 最初は 20 件
     expect(cells("課題ランプ")).toEqual(goals.slice(0, 20));
@@ -431,6 +436,93 @@ describe("本番の設定", () => {
       expect(cells("課題ランプ")).toEqual(goals.slice(0, count));
       expect(cells("会心のランプ")).toEqual(bests.slice(0, count));
     }
+  });
+
+  describe("登録者の獲得率", () => {
+    const charts = params.charts
+      .filter((c) => !infinitasCharts.ac_only.some((a) => a.chart_id === c.chart_id))
+      .sort((a, b) => a.ec - b.ec);
+    /** 易しい順に count 譜面をプレイ済みにして読み込む */
+    const load = async (count: number, code: number) => {
+      const lamps = charts.slice(0, count).map((c): [number, number] => [c.chart_id, code]);
+      await upload(file(csvFromLamps(lamps)));
+      const section = await screen.findByRole("region", { name: "課題ランプと会心のランプ" });
+      await userEvent.selectOptions(within(section).getByRole("combobox", { name: "表示件数" }), "30");
+      return { section, estimate: estimateRating(params, lamps) };
+    };
+    const columns = (section: HTMLElement) =>
+      within(section).getAllByRole("columnheader").map((e) => e.textContent);
+
+    it("各ランプに、推定レーティングで計算した割合を整数の % で出す", async () => {
+      const { section, estimate } = await load(100, 5);
+      expect(estimate).toMatchObject({ belowRange: false, aboveRange: false, fewCharts: false });
+      const gauges = { "E-CLEAR": "ec", "H-CLEAR": "hc", "EXH-CLEAR": "exh" } as const;
+      for (const name of ["課題ランプ", "会心のランプ"]) {
+        const rows = rowsOf(within(section).getByRole("table", { name }));
+        expect(rows).toHaveLength(30);
+        for (const row of rows) {
+          const title = row.querySelector(".title")!.textContent;
+          const difficulty = row.querySelector("[data-difficulty]")!.textContent;
+          const chart = charts.find((c) => c.title === title && c.difficulty === difficulty)!;
+          const badges = [...row.querySelectorAll("[data-lamp]")];
+          const gauge = gauges[badges.at(-1)!.textContent as keyof typeof gauges];
+          const item = params.clear_probability.items.find((i) => i.chart_id === chart.chart_id)!;
+          const p = clearProbabilities(params.clear_probability, item, estimate.rating)[gauge]!;
+          const text = p < 0.01 ? "<1%" : p > 0.99 ? ">99%" : `${Math.round(p * 100)}%`;
+          const cell = row.querySelector<HTMLElement>(".probability")!;
+          expect(cell.textContent, title).toBe(item[gauge]!.low_confidence ? `参考値${text}` : text);
+          expect(cell.title).toBe(`同じレーティングの登録者の ${text} が獲得済み`);
+        }
+      }
+    });
+
+    it("割合の意味、難易度値との関係、EXH-CLEAR が低めに出ることを注記し、成功率とは書かない", async () => {
+      const { section } = await load(100, 5);
+      expect(section.textContent).toContain("同じレーティングの ereter.net 登録者");
+      expect(section.textContent).toContain("1 回のプレイで獲得できる確率でも、あなたがこれから獲得できる見込みでもありません");
+      expect(section.textContent).toContain("ereter の難易度値とは別に推定しています");
+      expect(section.textContent).toContain("挑戦していない人も母数に含む");
+      expect(section.textContent).not.toMatch(/成功率|クリアできる確率/);
+    });
+
+    it("プレイ 99 譜面ならすべてに「参考値」と付ける", async () => {
+      const { section } = await load(99, 5);
+      const cells = [...section.querySelectorAll(".probability")].filter((e) => e.tagName === "TD");
+      expect(cells).toHaveLength(60);
+      for (const cell of cells) expect(cell.textContent).toMatch(/^参考値/);
+    });
+
+    it("プレイ 29 譜面なら列ごと出さず、理由を示す", async () => {
+      const { section } = await load(29, 5);
+      expect(columns(section)).not.toContain("登録者の獲得率");
+      expect(section.textContent).toContain("プレイ譜面が 30 未満のため、登録者の獲得率は表示しません");
+    });
+
+    it("レーティングが下限より低ければ列ごと出さず、理由を示す", async () => {
+      const { section, estimate } = await load(100, 1);
+      expect(estimate.belowRange).toBe(true);
+      expect(columns(section)).not.toContain("登録者の獲得率");
+      expect(section.textContent).toContain("レーティングが下限付近のため、登録者の獲得率は表示しません");
+    });
+
+    it("登録者の上位 1% を超えるなら、EXH-CLEAR だけ「—」にして理由を示す", async () => {
+      // 易しい 20 譜面だけ FAILED、残りはフルコンボにして、両方の一覧にランプを並べる
+      const lamps = charts.map((c, i): [number, number] => [c.chart_id, i < 20 ? 1 : 7]);
+      expect(estimateRating(params, lamps).aboveRange).toBe(true);
+      await upload(file(csvFromLamps(lamps)));
+      const section = await screen.findByRole("region", { name: "課題ランプと会心のランプ" });
+      const shown = [...section.querySelectorAll("tbody tr")].map((row) => ({
+        lamp: [...row.querySelectorAll("[data-lamp]")].at(-1)!.textContent,
+        text: row.querySelector(".probability")!.textContent,
+      }));
+      const exh = shown.filter((e) => e.lamp === "EXH-CLEAR");
+      const others = shown.filter((e) => e.lamp !== "EXH-CLEAR");
+      expect(exh.length).toBeGreaterThan(0);
+      expect(others.length).toBeGreaterThan(0);
+      for (const e of exh) expect(e.text).toBe("—");
+      for (const e of others) expect(e.text).toMatch(/%/);
+      expect(section.textContent).toContain("EXH-CLEAR の獲得率は表示しません");
+    });
   });
 
   it("獲得したランプがなければ、会心のランプは表の代わりにその旨を出す", async () => {
