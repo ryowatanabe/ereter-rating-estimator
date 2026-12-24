@@ -59,6 +59,61 @@ describe("画面", () => {
     expect(within(await screen.findByRole("region", { name: "推定結果" })).getByText(expected.rating.toFixed(2))).toBeTruthy();
   });
 
+  describe("貼り付け", () => {
+    const textarea = () => screen.getByRole<HTMLTextAreaElement>("textbox", { name: /スコアデータを.*貼り付け/ });
+    const analyze = () => screen.getByRole<HTMLButtonElement>("button", { name: "分析する" });
+    const paste = async (text: string) => {
+      await userEvent.clear(textarea());
+      await userEvent.click(textarea());
+      await userEvent.paste(text);
+    };
+
+    it("CSV のテキストを貼り付けて「分析する」を押すと、ファイルと同じ推定値を表示する", async () => {
+      const { lamps, expected } = vector(/θ=4\.0/);
+      await paste(csvFromLamps(lamps));
+      // 押すまでは分析しない
+      expect(screen.queryByRole("region", { name: "推定結果" })).toBeNull();
+      await userEvent.click(analyze());
+      const result = await screen.findByRole("region", { name: "推定結果" });
+      expect(within(result).getByText(expected.rating.toFixed(2))).toBeTruthy();
+      expect(screen.queryByRole("list", { name: "注意" })).toBeNull();
+    });
+
+    it("前後に余分な改行や空白が付いていても読み込める", async () => {
+      const { lamps, expected } = vector(/θ=4\.0/);
+      await paste(`\n  ${csvFromLamps(lamps).replace("\uFEFF", "")}\n  \n`);
+      await userEvent.click(analyze());
+      expect(within(await screen.findByRole("region", { name: "推定結果" })).getByText(expected.rating.toFixed(2))).toBeTruthy();
+    });
+
+    it("空か空白だけのときは「分析する」を押せない", async () => {
+      expect(analyze().disabled).toBe(true);
+      await paste(" \n ");
+      expect(analyze().disabled).toBe(true);
+      await paste("a");
+      expect(analyze().disabled).toBe(false);
+    });
+
+    it("途中で切れた内容は、前の結果を残さず行番号を示してエラーにし、貼り付けた内容は残す", async () => {
+      await upload(file(csvFromLamps(vector(/θ=4\.0/).lamps)));
+      await screen.findByRole("region", { name: "推定結果" });
+      const cut = infinitasCsv([infinitasRow("曲A"), infinitasRow("曲B")]).slice(1, -30);
+      await paste(cut);
+      await userEvent.click(analyze());
+      expect((await screen.findByRole("alert")).textContent).toMatch(/3 行目.*列の数/);
+      expect(screen.queryByRole("region", { name: "推定結果" })).toBeNull();
+      expect(textarea().value).toBe(cut);
+    });
+
+    it("CSV でない内容は、ファイルに限らない言い方で案内する", async () => {
+      await paste("https://p.eagate.573.jp/");
+      await userEvent.click(analyze());
+      const message = (await screen.findByRole("alert")).textContent;
+      expect(message).toContain("対応していない形式");
+      expect(message).not.toContain("ファイル");
+    });
+  });
+
   it("下限より弱い入力では「0.5 以下」と表示する", async () => {
     await upload(file(csvFromLamps(vector(/θ=-3\.0/).lamps)));
     const result = await screen.findByRole("region", { name: "推定結果" });

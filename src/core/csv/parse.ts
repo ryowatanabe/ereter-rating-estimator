@@ -31,13 +31,13 @@ export function parseScoreCsv(text: string): PlayData {
   if (header.includes("ANOTHER クリアタイプ") && header.includes("ANOTHER 難易度")) {
     throw new CsvError(
       "ac-unsupported",
-      "AC 版のスコアデータには、まだ対応していません。INFINITAS 版のスコアデータ CSV(DP)を選んでください。",
+      "AC 版のスコアデータには、まだ対応していません。INFINITAS 版のスコアデータ CSV(DP)を使ってください。",
     );
   }
   if (INFINITAS_COLUMNS.some((name) => !header.includes(name))) {
     throw new CsvError(
       "unknown-format",
-      "対応していない形式のファイルです。INFINITAS 公式サイトのスコアデータ CSV(DP)を選んでください。",
+      "対応していない形式のデータです。INFINITAS 公式サイトのスコアデータ CSV(DP)を使ってください。",
     );
   }
 

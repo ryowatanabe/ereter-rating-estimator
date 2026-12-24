@@ -4,6 +4,7 @@ import { evaluateCsv, type Evaluation } from "../core/evaluate";
 import { Breakdown } from "./Breakdown";
 import { EreterDistribution, UnofficialDistribution } from "./Distribution";
 import { Highlights } from "./Highlights";
+import { PasteForm } from "./PasteForm";
 import { Result } from "./Result";
 import type { MatchSettings } from "../core/matching/match";
 import { matchSettings as defaultSettings, params, unofficialLevels } from "./settings";
@@ -11,19 +12,20 @@ import { matchSettings as defaultSettings, params, unofficialLevels } from "./se
 type State =
   | { kind: "idle" }
   | { kind: "error"; message: string }
-  | { kind: "done"; fileName: string; evaluation: Evaluation };
+  | { kind: "done"; /** 貼り付けたときは null */ fileName: string | null; evaluation: Evaluation };
 
 const NO_CHARTS_MESSAGE =
   "計算に使える ☆12 のプレイ記録が見つかりません。DP のスコアデータか確認してください。";
 
-async function load(file: File, settings: MatchSettings): Promise<State> {
+/** source はファイルか、貼り付けたテキスト */
+async function load(source: File | string, settings: MatchSettings): Promise<State> {
   try {
-    const evaluation = evaluateCsv(params, settings, await file.text());
-    return { kind: "done", fileName: file.name, evaluation };
+    const [text, fileName] = typeof source === "string" ? [source, null] : [await source.text(), source.name];
+    return { kind: "done", fileName, evaluation: evaluateCsv(params, settings, text) };
   } catch (e) {
     if (e instanceof CsvError) return { kind: "error", message: e.message };
     console.error(e);
-    return { kind: "error", message: "ファイルを読み込めませんでした。もう一度選び直してください。" };
+    return { kind: "error", message: "スコアデータを読み込めませんでした。もう一度やり直してください。" };
   }
 }
 
@@ -35,15 +37,14 @@ export function App({ settings = defaultSettings }: { settings?: MatchSettings }
   const [state, setState] = useState<State>({ kind: "idle" });
   const [dragging, setDragging] = useState(false);
 
-  const open = async (file: File | undefined) => {
-    if (file) setState(await load(file, settings));
+  const open = async (source: File | string | undefined) => {
+    if (source !== undefined) setState(await load(source, settings));
   };
   const onDrop = (e: DragEvent) => {
     e.preventDefault();
     setDragging(false);
     void open(e.dataTransfer.files[0]);
   };
-
 
   return (
     <>
@@ -64,22 +65,27 @@ export function App({ settings = defaultSettings }: { settings?: MatchSettings }
           </p>
         </header>
 
-        <section className={dragging ? "panel drop dragging" : "panel drop"} aria-label="スコアデータの読み込み">
-          <label className="button">
-            CSV ファイルを選ぶ
-            <input
-              type="file"
-              accept=".csv,text/csv"
-              onChange={(e) => {
-                void open(e.target.files?.[0]);
-                e.target.value = ""; // 同じファイルを選び直しても読み込めるようにする
-              }}
-            />
-          </label>
-          <p>
-            INFINITAS 公式サイトの <strong>DP</strong> のスコアデータ CSV を選ぶか、ここにドロップしてください。
+        <section className="inputs" aria-label="スコアデータの読み込み">
+          <div className={dragging ? "panel drop dragging" : "panel drop"}>
+            <label className="button">
+              CSV ファイルを選ぶ
+              <input
+                type="file"
+                accept=".csv,text/csv"
+                onChange={(e) => {
+                  void open(e.target.files?.[0]);
+                  e.target.value = ""; // 同じファイルを選び直しても読み込めるようにする
+                }}
+              />
+            </label>
+            <p>
+              INFINITAS 公式サイトの <strong>DP</strong> のスコアデータ CSV を選ぶか、ここにドロップしてください。
+            </p>
+          </div>
+          <PasteForm onSubmit={(text) => void open(text)} />
+          <p className="note">
+            スコアデータはこのブラウザの中だけで処理します。外部への送信や保存はしません。
           </p>
-          <p className="note">ファイルはこのブラウザの中だけで処理します。外部への送信や保存はしません。</p>
         </section>
 
         {state.kind === "error" && (
