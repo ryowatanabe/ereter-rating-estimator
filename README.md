@@ -5,6 +5,7 @@ ereter.net に登録できない九段以下や INFINITAS のプレイヤーが�
 
 **公開ページ: https://ryowatanabe.github.io/ereter-rating-estimator/**
 
+- CSV はファイルで選ぶか、テキストを貼り付けて読み込みます(スマートフォンでは公式サイトの CSV がコピーになるため)。
 - CSV はブラウザの中だけで処理し、送信も保存もしません。
 - AC 版の CSV には、まだ対応していません。
 - ereter.net の公式ツールではありません。計算式は公開されていないため、統計的に推定しています。

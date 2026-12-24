@@ -3,14 +3,16 @@ import type { RatingParams } from "../core/rating/params";
 
 interface Props {
   estimate: RatingEstimate;
-  fileName: string;
+  /** 貼り付けたときは null */
+  fileName: string | null;
   params: RatingParams;
 }
 
 export function Result({ estimate, fileName, params }: Props) {
   const { floor } = params.output;
   const notes = [
-    /sp_score/i.test(fileName) &&
+    fileName !== null &&
+      /sp_score/i.test(fileName) &&
       "ファイル名が SP のスコアデータのようです。DP のスコアデータか確認してください。",
     estimate.belowRange &&
       `ereter のレーティングの下限(${floor})付近です。これより下は ereter の尺度では表せません。`,
